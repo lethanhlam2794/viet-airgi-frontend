@@ -1,0 +1,11 @@
+{
+  "home": {
+    "title": "Home",
+    "description": "Welcome to the store"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Retry"
+  }
+}

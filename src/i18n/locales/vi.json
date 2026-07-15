@@ -1,0 +1,11 @@
+{
+  "home": {
+    "title": "Trang chủ",
+    "description": "Chào mừng đến với cửa hàng"
+  },
+  "common": {
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi",
+    "retry": "Thử lại"
+  }
+}
