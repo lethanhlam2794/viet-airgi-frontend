@@ -1,6 +1,7 @@
 export const ROUTES = {
   HOME: '/',
   PRODUCTS: '/products',
+  GENRES: '/genres',
   CART: '/cart',
   CHECKOUT: '/checkout',
   ACCOUNT: '/account',

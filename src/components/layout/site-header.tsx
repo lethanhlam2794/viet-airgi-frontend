@@ -1,11 +1,12 @@
 'use client'
 
 import { useCallback, useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { ChevronDown, FileText, Menu, Search, ShoppingCart, Smartphone, User } from 'lucide-react'
 import { MobileNavigation } from '@/components/layout/mobile-navigation'
 
 export function SiteHeader() {
+  const locale = useLocale()
   const t = useTranslations('header')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -123,7 +124,10 @@ export function SiteHeader() {
           className="border-border hidden h-11 items-center justify-between border-t lg:flex"
           aria-label={t('mainNavigation')}
         >
-          <a href="#" className="flex h-full items-center gap-2 text-sm font-medium">
+          <a
+            href={`/${locale}/genres`}
+            className="flex h-full items-center gap-2 text-sm font-medium"
+          >
             <Menu className="h-4 w-4" aria-hidden="true" />
             {t('allCategories')}
             <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />

@@ -96,6 +96,26 @@
     "privacy": "Chính sách bảo mật",
     "terms": "Điều khoản sử dụng"
   },
+  "genres": {
+    "breadcrumbHome": "Trang chủ",
+    "breadcrumbCurrent": "Danh mục sản phẩm",
+    "pageTitle": "Danh mục sản phẩm nông nghiệp",
+    "macroGroupTitleSeedsGrains": "Giống & lương thực",
+    "macroGroupTitleFruitsSpecialty": "Rau quả & cây đặc sản",
+    "macroGroupTitleSpicesIndustrial": "Gia vị & cây công nghiệp",
+    "macroGroupTitleLivestockAquaculture": "Chăn nuôi & thủy sản",
+    "macroGroupTitleSuppliesMachinery": "Vật tư & thiết bị nông nghiệp",
+    "macroGroupTitleProcessedProduce": "Nông sản chế biến",
+    "moreGenres": "Xem thêm",
+    "hotSearchesTitle": "Tìm kiếm phổ biến",
+    "ctaBandTitle": "Bạn chưa tìm thấy sản phẩm mong muốn?",
+    "sourcingRequestTitle": "Yêu cầu tìm nguồn hàng",
+    "sourcingRequestDescription": "Một yêu cầu, nhiều báo giá từ nhà cung cấp đã xác minh phù hợp với nhu cầu của bạn.",
+    "sourcingRequestCta": "Đăng yêu cầu tìm nguồn hàng",
+    "productAlertTitle": "Thông báo sản phẩm",
+    "productAlertDescription": "Luôn cập nhật sản phẩm mới, giảm giá và hàng mới về.",
+    "productAlertCta": "Đặt thông báo"
+  },
   "common": {
     "loading": "Đang tải...",
     "error": "Đã xảy ra lỗi",

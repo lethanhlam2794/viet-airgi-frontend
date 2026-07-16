@@ -96,6 +96,26 @@
     "privacy": "Privacy Policy",
     "terms": "Terms of Use"
   },
+  "genres": {
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Products Directory",
+    "pageTitle": "Agricultural Products Directory",
+    "macroGroupTitleSeedsGrains": "Seeds & Grains",
+    "macroGroupTitleFruitsSpecialty": "Fruits & Specialty Crops",
+    "macroGroupTitleSpicesIndustrial": "Spices & Industrial Crops",
+    "macroGroupTitleLivestockAquaculture": "Livestock & Aquaculture",
+    "macroGroupTitleSuppliesMachinery": "Agricultural Supplies & Machinery",
+    "macroGroupTitleProcessedProduce": "Processed Agricultural Products",
+    "moreGenres": "More",
+    "hotSearchesTitle": "Hot Searches",
+    "ctaBandTitle": "Haven't found what you want?",
+    "sourcingRequestTitle": "Sourcing Request",
+    "sourcingRequestDescription": "One request, multiple quotes from verified suppliers matched to your needs.",
+    "sourcingRequestCta": "Post Sourcing Request",
+    "productAlertTitle": "Product Alert",
+    "productAlertDescription": "Stay informed about new products, price drops and fresh arrivals.",
+    "productAlertCta": "Set Alert"
+  },
   "common": {
     "loading": "Loading...",
     "error": "An error occurred",
