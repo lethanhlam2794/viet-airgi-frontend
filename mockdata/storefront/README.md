@@ -42,7 +42,7 @@ pnpm mock:storefront:check
 
 | File | Description |
 |------|-------------|
-| `products.json` | 19 sản phẩm nông nghiệp với giá VND, tồn kho, seller, rating |
+| `products.json` | Sản phẩm nông nghiệp với giá VND, tồn kho, seller, rating. Mỗi active genre có tối thiểu 4 active product riêng |
 | `sellers.json` | 6 nhà cung cấp nông nghiệp (HTX giống, nông sản, cà phê/gia vị, chế biến, chăn nuôi/thủy sản, máy nông nghiệp) |
 | `banners.json` | 3 banner chiến dịch nông nghiệp |
 
@@ -69,9 +69,13 @@ pnpm mock:storefront:check
 
 ## Validation rules (enforced by generator)
 
-- **Cardinality**: 12 categories, 36 genres, 19 products, 6 sellers, 3 banners
+- **Cardinality**: 12 categories, 36 genres, 6 sellers, 3 banners
+- **Genre coverage**: Mỗi active genre có tối thiểu 4 active product
 - **Taxonomy**: Mỗi category có đúng 3 active genres
 - **Referential integrity**: Tất cả product tham chiếu category/genre/seller hợp lệ
 - **Inventory**: `available = quantity - reserved`
 - **Sections**: Tất cả productIds và genreIds trong home-sections tồn tại
 - **Duplicate IDs**: Không có ID trùng trong cùng một collection
+- **Global uniqueness**: `id`, `sku`, `slug` unique toàn catalog
+- **Per-genre uniqueness**: normalized localized title và primary image URL không trùng trong cùng genre
+- **No lặp (no repetition)**: Mỗi genre trả về tập product ID unique, title và ảnh không trùng trong cùng genre

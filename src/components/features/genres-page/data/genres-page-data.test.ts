@@ -83,7 +83,7 @@ describe('genres-page-data resolver', () => {
           expect(cat.genres.length).toBeGreaterThan(0)
           for (const genre of cat.genres) {
             expect(genre.name).toBeTruthy()
-            expect(genre.href).toBe('#')
+            expect(genre.href).toBe(`/${locale}/products?genre=${genre.id}`)
           }
         }
 
@@ -93,23 +93,23 @@ describe('genres-page-data resolver', () => {
     })
   }
 
-  it('all category links use href="#"', () => {
+  it('all category links point to products with locale prefix', () => {
     const vm = resolveGenresPageViewModel('en')
     for (const group of vm.macroGroups) {
       for (const cat of group.categories) {
-        expect(cat.href).toBe('#')
+        expect(cat.href).toBe(`/en/products?category=${cat.id}`)
         for (const genre of cat.genres) {
-          expect(genre.href).toBe('#')
+          expect(genre.href).toBe(`/en/products?genre=${genre.id}`)
         }
       }
     }
   })
 
-  it('all hot search links use href="#"', () => {
+  it('all hot search links point to products with locale prefix', () => {
     const vm = resolveGenresPageViewModel('en')
     expect(vm.hotSearches.length).toBeGreaterThan(0)
     for (const hs of vm.hotSearches) {
-      expect(hs.href).toBe('#')
+      expect(hs.href).toBe(`/en/products?genre=${hs.id}`)
     }
   })
 

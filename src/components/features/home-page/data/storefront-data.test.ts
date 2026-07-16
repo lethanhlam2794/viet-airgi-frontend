@@ -19,10 +19,9 @@ import {
 } from '@/components/features/home-page/data/storefront-visual-config'
 
 describe('storefront mock integration', () => {
-  it('has correct cardinality: 12 categories, 36 genres, 19 products', () => {
+  it('has correct cardinality: 12 categories, 36 genres', () => {
     expect(storefrontCategories).toHaveLength(12)
     expect(storefrontGenres).toHaveLength(36)
-    expect(storefrontProducts).toHaveLength(19)
     expect(storefrontSellers).toHaveLength(6)
     expect(storefrontBanners).toHaveLength(3)
   })
@@ -77,6 +76,102 @@ describe('storefront mock integration', () => {
   it('provides carousel banners from the same generated fixture', () => {
     expect(storefrontBanners).toHaveLength(3)
     expect(storefrontBanners.every((banner) => banner.href === '#')).toBe(true)
+  })
+
+  it('has at least 4 active products per active genre', () => {
+    const activeGenres = storefrontGenres.filter((g) => g.isActive)
+    expect(activeGenres).toHaveLength(36)
+
+    for (const genre of activeGenres) {
+      const products = storefrontProducts.filter(
+        (p) => p.genreId === genre.id && p.status === 'active',
+      )
+      expect(products.length, `Genre ${genre.id} needs >= 4 active products`).toBeGreaterThanOrEqual(
+        4,
+      )
+    }
+  })
+
+  it('has globally unique product id, sku, and slug', () => {
+    const ids = new Set<string>()
+    const skus = new Set<string>()
+    const slugs = new Set<string>()
+
+    for (const product of storefrontProducts) {
+      expect(ids.has(product.id), `Duplicate id: ${product.id}`).toBe(false)
+      ids.add(product.id)
+
+      if (product.sku) {
+        expect(skus.has(product.sku), `Duplicate sku: ${product.sku}`).toBe(false)
+        skus.add(product.sku)
+      }
+
+      if (product.slug) {
+        expect(slugs.has(product.slug), `Duplicate slug: ${product.slug}`).toBe(false)
+        slugs.add(product.slug)
+      }
+    }
+  })
+
+  it('has unique localized title and primary image within each genre', () => {
+    const activeGenres = storefrontGenres.filter((g) => g.isActive)
+
+    for (const genre of activeGenres) {
+      const products = storefrontProducts.filter(
+        (p) => p.genreId === genre.id && p.status === 'active',
+      )
+      const viTitles = new Set<string>()
+      const enTitles = new Set<string>()
+      const jaTitles = new Set<string>()
+      const images = new Set<string>()
+
+      for (const product of products) {
+        const viNorm = product.title.vi.trim().toLowerCase()
+        expect(viTitles.has(viNorm), `Duplicate vi title in ${genre.id}: ${product.title.vi}`).toBe(
+          false,
+        )
+        viTitles.add(viNorm)
+
+        const enNorm = product.title.en.trim().toLowerCase()
+        expect(enTitles.has(enNorm), `Duplicate en title in ${genre.id}: ${product.title.en}`).toBe(
+          false,
+        )
+        enTitles.add(enNorm)
+
+        const jaNorm = product.title.ja.trim().toLowerCase()
+        expect(jaTitles.has(jaNorm), `Duplicate ja title in ${genre.id}: ${product.title.ja}`).toBe(
+          false,
+        )
+        jaTitles.add(jaNorm)
+
+        if (product.images?.[0]?.url) {
+          expect(
+            images.has(product.images[0].url),
+            `Duplicate primary image in ${genre.id} for ${product.id}`,
+          ).toBe(false)
+          images.add(product.images[0].url)
+        }
+      }
+    }
+  })
+
+  it('genre products do not intersect with products of other genres', () => {
+    const activeGenres = storefrontGenres.filter((g) => g.isActive)
+    for (let i = 0; i < activeGenres.length; i++) {
+      const idsA = new Set(
+        storefrontProducts
+          .filter((p) => p.genreId === activeGenres[i].id && p.status === 'active')
+          .map((p) => p.id),
+      )
+      for (let j = i + 1; j < activeGenres.length; j++) {
+        const idsB = storefrontProducts
+          .filter((p) => p.genreId === activeGenres[j].id && p.status === 'active')
+          .map((p) => p.id)
+        for (const id of idsB) {
+          expect(idsA.has(id), `Product ${id} appears in both ${activeGenres[i].id} and ${activeGenres[j].id}`).toBe(false)
+        }
+      }
+    }
   })
 })
 

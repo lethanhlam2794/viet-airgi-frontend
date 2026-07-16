@@ -46,8 +46,70 @@ function validate(data) {
   if (data.genres.length !== 36) {
     throw new Error(`Expected 36 genres, got ${data.genres.length}`)
   }
-  if (data.products.length !== 19) {
-    throw new Error(`Expected 19 products, got ${data.products.length}`)
+  const skus = new Set()
+  const slugs = new Set()
+  const activeProductIds = new Set()
+  const activeGenres = data.genres.filter((g) => g.isActive)
+  const genreProductCounts = new Map(activeGenres.map((g) => [g.id, 0]))
+  const genreTitleSets = new Map(activeGenres.map((g) => [g.id, { vi: new Set(), en: new Set(), ja: new Set() }]))
+  const genreImageSets = new Map(activeGenres.map((g) => [g.id, new Set()]))
+
+  for (const product of data.products) {
+    if (product.status !== 'active') continue
+
+    if (activeProductIds.has(product.id)) {
+      throw new Error(`Duplicate active product id: ${product.id}`)
+    }
+    activeProductIds.add(product.id)
+
+    if (product.sku) {
+      if (skus.has(product.sku)) {
+        throw new Error(`Duplicate product SKU: ${product.sku}`)
+      }
+      skus.add(product.sku)
+    }
+
+    if (product.slug) {
+      if (slugs.has(product.slug)) {
+        throw new Error(`Duplicate product slug: ${product.slug}`)
+      }
+      slugs.add(product.slug)
+    }
+
+    const count = genreProductCounts.get(product.genreId)
+    if (count !== undefined) {
+      genreProductCounts.set(product.genreId, count + 1)
+
+      const titles = genreTitleSets.get(product.genreId)
+      const images = genreImageSets.get(product.genreId)
+
+      for (const locale of ['vi', 'en', 'ja']) {
+        const normalized = (product.title[locale] ?? '').trim().toLowerCase()
+        if (titles[locale].has(normalized)) {
+          throw new Error(
+            `Duplicate normalized ${locale} title in genre ${product.genreId}: "${product.title[locale]}"`,
+          )
+        }
+        titles[locale].add(normalized)
+      }
+
+      if (product.images?.[0]?.url) {
+        if (images.has(product.images[0].url)) {
+          throw new Error(
+            `Duplicate primary image URL in genre ${product.genreId} for product ${product.id}`,
+          )
+        }
+        images.add(product.images[0].url)
+      }
+    }
+  }
+
+  for (const [genreId, count] of genreProductCounts) {
+    if (count < 4) {
+      throw new Error(
+        `Genre ${genreId} has ${count} active product(s), minimum 4 required`,
+      )
+    }
   }
   if (data.sellers.length !== 6) {
     throw new Error(`Expected 6 sellers, got ${data.sellers.length}`)

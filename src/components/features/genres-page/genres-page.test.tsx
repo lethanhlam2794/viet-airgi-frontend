@@ -84,14 +84,13 @@ describe('GenresPage', () => {
     }
   })
 
-  it('all business links use href="#"', () => {
+  it('category and genre links point to products pages', () => {
     renderWithProviders(<GenresPage />)
-    const links = screen.getAllByRole('link')
-    const nonHash = links.filter((link) => {
+    const productLinks = screen.getAllByRole('link').filter((link) => {
       const href = link.getAttribute('href')
-      return href && href !== '#'
+      return href?.includes('/products?')
     })
-    expect(nonHash).toHaveLength(0)
+    expect(productLinks.length).toBeGreaterThanOrEqual(36 + 12)
   })
 
   it('sections are ordered correctly', () => {

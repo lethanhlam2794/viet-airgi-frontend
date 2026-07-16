@@ -146,20 +146,12 @@ test.describe('Responsive behavior', () => {
 })
 
 test.describe('Link contract', () => {
-  test('all business links on genres page use href="#"', async ({ page }) => {
+  test('product links on genres page navigate to /products', async ({ page }) => {
     await page.goto('/en/genres')
     const main = page.locator('main')
-    const links = main.locator('a')
-    const count = await links.count()
-
-    let nonHash = 0
-    for (let i = 0; i < count; i++) {
-      const href = await links.nth(i).getAttribute('href')
-      if (href && href !== '#') {
-        nonHash++
-      }
-    }
-    expect(nonHash).toBe(0)
+    const productLinks = main.locator('a[href*="/products"]')
+    const count = await productLinks.count()
+    expect(count).toBeGreaterThan(0)
   })
 
   test('CTA buttons do not navigate', async ({ page }) => {

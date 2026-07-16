@@ -44,6 +44,18 @@ export function resolveStorefrontProducts(productIds: readonly string[]): Storef
     .filter((product): product is StorefrontProduct => product !== undefined)
 }
 
+export function getActiveProductsByGenreId(genreId: string): StorefrontProduct[] {
+  return storefrontProducts
+    .filter((p) => p.genreId === genreId && p.status === 'active')
+    .slice()
+}
+
+export function getActiveProductsByCategoryId(categoryId: string): StorefrontProduct[] {
+  return storefrontProducts
+    .filter((p) => p.categoryId === categoryId && p.status === 'active')
+    .slice()
+}
+
 export function toHomeProduct(product: StorefrontProduct, locale: string): HomeProduct {
   return {
     id: product.id,

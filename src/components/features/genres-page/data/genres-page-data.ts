@@ -28,11 +28,11 @@ function buildCategoryViewModel(
   return {
     id: category.id,
     name: getLocalizedStorefrontText(category.name, locale),
-    href: category.href,
+    href: `/${locale}/products?category=${category.id}`,
     genres: genres.map((genre) => ({
       id: genre.id,
       name: getLocalizedStorefrontText(genre.name, locale),
-      href: genre.href,
+      href: `/${locale}/products?genre=${genre.id}`,
     })),
   }
 }
@@ -89,7 +89,7 @@ export function resolveGenresPageViewModel(locale: string): GenresPageViewModel 
       {
         id: genre.id,
         name: getLocalizedStorefrontText(genre.name, locale),
-        href: genre.href as string,
+        href: `/${locale}/products?genre=${genre.id}`,
       },
     ]
   })
