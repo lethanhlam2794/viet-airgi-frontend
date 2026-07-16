@@ -9,7 +9,7 @@ interface CategoryShowcaseProps {
 
 export function CategoryShowcase({ featureProduct, gridProducts, tint }: CategoryShowcaseProps) {
   return (
-    <section className="py-6" aria-label={`Industry showcase: ${featureProduct.title}`}>
+    <section className="py-6" aria-label={`Product showcase: ${featureProduct.title}`}>
       <div className="flex flex-col gap-4 xl:flex-row">
         <div className="shrink-0 xl:w-[330px]">
           <div
@@ -38,7 +38,7 @@ export function CategoryShowcase({ featureProduct, gridProducts, tint }: Categor
                 {featureProduct.title}
               </h3>
               <p className="text-subdued-text mt-1 text-xs">
-                View top suppliers and latest products in {featureProduct.title.toLowerCase()}
+                View top agricultural suppliers and latest products
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {gridProducts.slice(0, 4).map((p) => (

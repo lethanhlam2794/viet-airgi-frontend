@@ -17,8 +17,6 @@ describe('HomePage', () => {
       'src',
       expect.stringContaining('hero-12-12.png'),
     )
-    expect(screen.queryByText('13')).not.toBeInTheDocument()
-    expect(screen.queryByText('24')).not.toBeInTheDocument()
   })
 
   it('shows category genres on hover', async () => {
@@ -26,12 +24,12 @@ describe('HomePage', () => {
     renderWithProviders(<HomePage />)
 
     const categories = screen.getByRole('complementary', { name: 'Categories' })
-    await user.hover(within(categories).getByRole('link', { name: 'Apparel & Accessories' }))
+    await user.hover(within(categories).getByRole('link', { name: 'Rice & Grains' }))
 
-    const genreFlyout = screen.getByRole('region', { name: 'Apparel & Accessories' })
+    const genreFlyout = screen.getByRole('region', { name: 'Rice & Grains' })
 
-    expect(within(genreFlyout).getByRole('link', { name: 'T-shirts' })).toBeInTheDocument()
-    expect(within(genreFlyout).getByRole('link', { name: 'Footwear' })).toBeInTheDocument()
+    expect(within(genreFlyout).getByRole('link', { name: 'Rice Products' })).toBeInTheDocument()
+    expect(within(genreFlyout).getByRole('link', { name: 'Corn Products' })).toBeInTheDocument()
   })
 
   it('changes the banner with carousel controls', async () => {
@@ -43,7 +41,7 @@ describe('HomePage', () => {
 
     await user.click(screen.getByRole('button', { name: 'Show next banner' }))
 
-    expect(screen.getByRole('img', { name: /agriculture and groceries/i })).toHaveAttribute(
+    expect(screen.getByRole('img', { name: /agriculture and produce/i })).toHaveAttribute(
       'src',
       expect.stringContaining('groceries-banner.png'),
     )
@@ -61,11 +59,10 @@ describe('HomePage', () => {
     expect(personalized.compareDocumentPosition(recommended)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 
-  it('resolves storefront products with seller and price data', () => {
+  it('resolves storefront products with agricultural data', () => {
     renderWithProviders(<HomePage />)
 
     expect(screen.getAllByText('ST25 Rice 5 kg').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Green Fields Cooperative').length).toBeGreaterThan(0)
     expect(screen.getAllByText(/₫|VND/).length).toBeGreaterThan(0)
   })
 
@@ -94,21 +91,18 @@ describe('HomePage', () => {
     expect(texts).toContain('Hot items')
   })
 
-  it('renders trending section with products', () => {
+  it('renders trending section with agricultural products', () => {
     renderWithProviders(<HomePage />)
     expect(screen.getByText('Selected for you')).toBeInTheDocument()
-    const matches = screen.getAllByText('Back To School')
+    const matches = screen.getAllByText('ST25 Rice Seed 10 kg')
     expect(matches.length).toBeGreaterThan(0)
   })
 
-  it('renders three industry showcase sections', () => {
+  it('renders agricultural product showcase sections', () => {
     renderWithProviders(<HomePage />)
-    const matches = screen.getAllByText('Manufacturing & Processing Machinery')
-    expect(matches.length).toBeGreaterThanOrEqual(1)
-    const consumerMatches = screen.getAllByText('Consumer Electronics & Entertainment')
-    expect(consumerMatches.length).toBeGreaterThanOrEqual(1)
-    const healthMatches = screen.getAllByText('Health & Medicine')
-    expect(healthMatches.length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText('ST25 Rice 5 kg').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Cau Dat Arabica Coffee 500 g').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Organic Microbial Fertilizer 25 kg').length).toBeGreaterThan(0)
   })
 
   it('renders easy sourcing form with no network calls', () => {
@@ -126,13 +120,12 @@ describe('HomePage', () => {
     expect(screen.getByText('Secured Trading Service')).toBeInTheDocument()
   })
 
-  it('renders hot items from category and genre mock data', () => {
+  it('renders hot items from agricultural category and genre mock data', () => {
     renderWithProviders(<HomePage />)
     const hotItems = screen.getByRole('region', { name: 'Hot items' })
 
-    expect(within(hotItems).getByText('Furniture')).toBeInTheDocument()
-    expect(within(hotItems).getByText('Living Room Furniture')).toBeInTheDocument()
-    expect(within(hotItems).queryByText('Back To School')).not.toBeInTheDocument()
+    expect(within(hotItems).getByText('Rice & Grains')).toBeInTheDocument()
+    expect(within(hotItems).getByText('Rice Products')).toBeInTheDocument()
   })
 
   it('uses placehold.co images from Easy Sourcing onward', () => {

@@ -1,8 +1,12 @@
 import { useMemo } from 'react'
-import { homeProducts } from '@/components/features/home-page/data/home-products'
-import { homeSectionConfig } from '@/components/features/home-page/data/home-section-config'
+import { useLocale } from 'next-intl'
 import { storefrontHomeSections } from '@/components/features/home-page/data/storefront-mock.generated'
-import { resolveStorefrontProducts } from '@/components/features/home-page/data/storefront-data'
+import {
+  getShowcases,
+  resolveHeroBenefitProducts,
+  resolveStorefrontProducts,
+  toHomeProduct,
+} from '@/components/features/home-page/data/storefront-data'
 import { HeroMarketplace } from '@/components/features/home-page/components/hero-marketplace'
 import { TrendingProducts } from '@/components/features/home-page/components/trending-products'
 import { RecommendedProducts } from '@/components/features/home-page/components/recommended-products'
@@ -12,21 +16,12 @@ import { SecuredTradingBanner } from '@/components/features/home-page/components
 import { SourcingSolutions } from '@/components/features/home-page/components/sourcing-solutions'
 import { TradeShows } from '@/components/features/home-page/components/trade-shows'
 import { HotItems } from '@/components/features/home-page/components/hot-items'
-import type { HomeProduct, ShowcaseData } from '@/components/features/home-page/types/home-page'
-
-function resolveProducts(ids: number[]): HomeProduct[] {
-  return ids.map((id) => homeProducts.find((p) => p.id === id)).filter(Boolean) as HomeProduct[]
-}
-
-function resolveShowcase(featureId: number, gridIds: number[]): ShowcaseData {
-  return {
-    featureProduct: homeProducts.find((p) => p.id === featureId)!,
-    gridProducts: resolveProducts(gridIds),
-  }
-}
+import type { HomeProduct } from '@/components/features/home-page/types/home-page'
 
 export function HomePage() {
-  const heroBenefits = useMemo(() => resolveProducts(homeSectionConfig.heroBenefits), [])
+  const locale = useLocale()
+
+  const heroBenefits = useMemo(() => resolveHeroBenefitProducts(locale), [locale])
   const personalized = useMemo(
     () => resolveStorefrontProducts(storefrontHomeSections.selectedForYou.productIds),
     [],
@@ -39,50 +34,41 @@ export function HomePage() {
     () => resolveStorefrontProducts(storefrontHomeSections.recommendationRail.productIds),
     [],
   )
-  const manufacturingShowcase = useMemo(
-    () =>
-      resolveShowcase(
-        homeSectionConfig.manufacturingShowcase.featureId,
-        homeSectionConfig.manufacturingShowcase.gridIds,
-      ),
-    [],
-  )
-  const consumerShowcase = useMemo(
-    () =>
-      resolveShowcase(
-        homeSectionConfig.consumerShowcase.featureId,
-        homeSectionConfig.consumerShowcase.gridIds,
-      ),
-    [],
-  )
-  const healthShowcase = useMemo(
-    () =>
-      resolveShowcase(
-        homeSectionConfig.healthShowcase.featureId,
-        homeSectionConfig.healthShowcase.gridIds,
-      ),
-    [],
-  )
+  const showcases = useMemo(() => {
+    return getShowcases().map((sc) => {
+      const featureProduct = storefrontHomeSections.showcases?.[0]
+        ? resolveStorefrontProducts([sc.featureProductId])[0]
+        : undefined
+      const gridProducts = resolveStorefrontProducts(sc.productIds)
+      return {
+        featureProduct: featureProduct
+          ? toHomeProduct(featureProduct, locale)
+          : ({ id: 'placeholder', title: '', image: '', href: '#' } as HomeProduct),
+        gridProducts: gridProducts.map((p) => toHomeProduct(p, locale)),
+        tint: sc.tint === 'tint-amber'
+          ? '#fef3c7'
+          : sc.tint === 'tint-green'
+            ? '#f0fdf4'
+            : '#f0f9ff',
+        categoryId: sc.categoryId,
+        id: sc.id,
+      }
+    })
+  }, [locale])
+
   return (
     <div className="storefront-container">
       <HeroMarketplace benefits={heroBenefits} recommendations={recommendationRail} />
       <TrendingProducts products={personalized} />
       <RecommendedProducts products={recommendedProducts} />
-      <CategoryShowcase
-        featureProduct={manufacturingShowcase.featureProduct}
-        gridProducts={manufacturingShowcase.gridProducts}
-        tint="#f0f9ff"
-      />
-      <CategoryShowcase
-        featureProduct={consumerShowcase.featureProduct}
-        gridProducts={consumerShowcase.gridProducts}
-        tint="#f0fdf4"
-      />
-      <CategoryShowcase
-        featureProduct={healthShowcase.featureProduct}
-        gridProducts={healthShowcase.gridProducts}
-        tint="#fdf2f8"
-      />
+      {showcases.map((sc) => (
+        <CategoryShowcase
+          key={sc.id}
+          featureProduct={sc.featureProduct}
+          gridProducts={sc.gridProducts}
+          tint={sc.tint}
+        />
+      ))}
       <div className="relative isolate pb-4">
         <div
           className="absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 bg-neutral-100"

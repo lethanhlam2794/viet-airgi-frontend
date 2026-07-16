@@ -18,12 +18,20 @@ import {
   Smartphone,
   Sofa,
   Wheat,
+  Sprout,
+  Apple,
+  Coffee,
+  Leaf,
+  Nut,
+  Fish,
+  Shield,
+  Tractor,
+  type LucideIcon,
 } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
 import {
+  getActiveSortedCategories,
   getGenresByCategoryId,
   getLocalizedStorefrontText,
-  storefrontCategories,
 } from '@/components/features/home-page/data/storefront-data'
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
@@ -39,13 +47,25 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   sofa: Sofa,
   'heart-pulse': HeartPulse,
   factory: Factory,
+  sprout: Sprout,
+  apple: Apple,
+  coffee: Coffee,
+  leaf: Leaf,
+  nut: Nut,
+  cow: Sprout,
+  fish: Fish,
+  shield: Shield,
+  tractor: Tractor,
 }
+
+const ICON_FALLBACK = Package
 
 export function CategorySidebar() {
   const locale = useLocale()
   const t = useTranslations('home')
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null)
-  const activeCategory = storefrontCategories.find((category) => category.id === activeCategoryId)
+  const categories = getActiveSortedCategories()
+  const activeCategory = categories.find((category) => category.id === activeCategoryId)
   const activeGenres = activeCategory ? getGenresByCategoryId(activeCategory.id) : []
 
   function handleBlur(event: FocusEvent<HTMLElement>) {
@@ -66,8 +86,8 @@ export function CategorySidebar() {
         {t('allCategories')}
       </h2>
       <ul>
-        {storefrontCategories.map((category) => {
-          const Icon = CATEGORY_ICONS[category.icon] ?? Package
+        {categories.map((category) => {
+          const Icon = CATEGORY_ICONS[category.icon] ?? ICON_FALLBACK
           const isActive = category.id === activeCategoryId
           const panelId = `category-genres-${category.id}`
 

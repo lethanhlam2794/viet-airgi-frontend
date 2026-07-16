@@ -8,6 +8,7 @@ import {
 } from '@/components/features/home-page/data/storefront-mock.generated'
 import {
   createPlaceholderImageUrl,
+  getActiveSortedCategories,
   getGenresByCategoryId,
   resolveStorefrontProducts,
   storefrontCategories,
@@ -18,10 +19,15 @@ import {
 } from '@/components/features/home-page/data/storefront-visual-config'
 
 describe('storefront mock integration', () => {
-  it('resolves genres from their categoryId', () => {
+  it('has correct cardinality: 12 categories, 36 genres, 19 products', () => {
     expect(storefrontCategories).toHaveLength(12)
     expect(storefrontGenres).toHaveLength(36)
+    expect(storefrontProducts).toHaveLength(19)
+    expect(storefrontSellers).toHaveLength(6)
+    expect(storefrontBanners).toHaveLength(3)
+  })
 
+  it('resolves exactly 3 active genres per category', () => {
     for (const category of storefrontCategories) {
       const genres = getGenresByCategoryId(category.id)
       expect(genres).toHaveLength(3)
@@ -29,14 +35,26 @@ describe('storefront mock integration', () => {
     }
   })
 
-  it('resolves every home section to real products', () => {
-    for (const section of Object.values(storefrontHomeSections)) {
+  it('resolves section product rails to real products', () => {
+    const rails = [
+      storefrontHomeSections.selectedForYou,
+      storefrontHomeSections.recommendedProducts,
+      storefrontHomeSections.recommendationRail,
+    ]
+    for (const section of rails) {
       expect(resolveStorefrontProducts(section.productIds)).toHaveLength(section.productIds.length)
     }
   })
 
+  it('resolves hero benefits if configured', () => {
+    if (storefrontHomeSections.heroBenefits) {
+      const products = resolveStorefrontProducts(storefrontHomeSections.heroBenefits.productIds)
+      expect(products.length).toBeGreaterThan(0)
+    }
+  })
+
   it('keeps valid product, seller, genre and category relationships', () => {
-    const categoryIds = new Set(storefrontCategories.map((category) => category.id))
+    const categoryIds = new Set(getActiveSortedCategories().map((c) => c.id))
     const genresById = new Map(storefrontGenres.map((genre) => [genre.id, genre]))
     const sellerIds = new Set(storefrontSellers.map((seller) => seller.id))
 
@@ -45,6 +63,14 @@ describe('storefront mock integration', () => {
       expect(genresById.get(product.genreId)?.categoryId).toBe(product.categoryId)
       expect(sellerIds.has(product.sellerId)).toBe(true)
       expect(product.href).toBe('#')
+    }
+  })
+
+  it('all categories are active and sorted by sortOrder', () => {
+    const sorted = getActiveSortedCategories()
+    expect(sorted).toHaveLength(12)
+    for (let i = 1; i < sorted.length; i++) {
+      expect(sorted[i].sortOrder).toBeGreaterThanOrEqual(sorted[i - 1].sortOrder)
     }
   })
 

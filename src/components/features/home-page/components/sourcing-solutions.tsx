@@ -4,55 +4,16 @@ import { storefrontGenres } from '@/components/features/home-page/data/storefron
 import {
   createPlaceholderImageUrl,
   getLocalizedStorefrontText,
+  getSourcingSolutionGroups,
   resolveStorefrontProducts,
 } from '@/components/features/home-page/data/storefront-data'
 import type { PlaceholderTone } from '@/components/features/home-page/data/storefront-visual-config'
-
-const SOLUTION_GROUPS: ReadonlyArray<{
-  id: string
-  titleKey: string
-  descriptionKey: string
-  productIds: readonly string[]
-  tone: PlaceholderTone
-}> = [
-  {
-    id: 'industry-hubs',
-    titleKey: 'solutionIndustryTitle',
-    descriptionKey: 'solutionIndustryDescription',
-    productIds: ['prod-st25-rice-5kg', 'prod-arabica-coffee-500g', 'prod-dried-mango-250g'],
-    tone: 'solution-industry',
-  },
-  {
-    id: 'awards',
-    titleKey: 'solutionAwardsTitle',
-    descriptionKey: 'solutionAwardsDescription',
-    productIds: ['prod-organic-cotton-tshirt', 'prod-kids-rain-jacket', 'prod-leather-backpack'],
-    tone: 'solution-awards',
-  },
-  {
-    id: 'customize',
-    titleKey: 'solutionCustomizeTitle',
-    descriptionKey: 'solutionCustomizeDescription',
-    productIds: ['prod-smart-watch-s2', 'prod-bluetooth-speaker-mini', 'prod-monitor-24-fhd'],
-    tone: 'solution-customize',
-  },
-  {
-    id: 'smart-expo',
-    titleKey: 'solutionExpoTitle',
-    descriptionKey: 'solutionExpoDescription',
-    productIds: [
-      'prod-centrifugal-water-pump',
-      'prod-industrial-electric-motor',
-      'prod-blood-pressure-monitor',
-    ],
-    tone: 'solution-expo',
-  },
-]
 
 export function SourcingSolutions() {
   const locale = useLocale()
   const t = useTranslations('home')
   const genresById = new Map(storefrontGenres.map((genre) => [genre.id, genre]))
+  const solutionGroups = getSourcingSolutionGroups()
 
   return (
     <section className="py-8" aria-labelledby="solutions-heading">
@@ -60,7 +21,7 @@ export function SourcingSolutions() {
         {t('sourcingSolutionsTitle')}
       </h2>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {SOLUTION_GROUPS.map((group) => {
+        {solutionGroups.map((group) => {
           const products = resolveStorefrontProducts(group.productIds)
           const title = t(group.titleKey)
 
@@ -68,7 +29,7 @@ export function SourcingSolutions() {
             <article key={group.id} className="border border-neutral-300 bg-white">
               <a href="#" className="group relative block h-[220px] overflow-hidden bg-neutral-300">
                 <Image
-                  src={createPlaceholderImageUrl(700, 440, title, group.tone)}
+                  src={createPlaceholderImageUrl(700, 440, title, group.tone as PlaceholderTone)}
                   alt={t('solutionImageAlt', { title })}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"

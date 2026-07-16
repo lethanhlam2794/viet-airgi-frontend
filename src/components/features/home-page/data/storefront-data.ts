@@ -3,11 +3,13 @@ import {
   storefrontGenres,
   storefrontProducts,
   storefrontSellers,
+  storefrontHomeSections,
 } from '@/components/features/home-page/data/storefront-mock.generated'
 import type {
   HomeLocale,
   HomeProduct,
   LocalizedHomeText,
+  StorefrontCategory,
   StorefrontProduct,
   StorefrontSeller,
 } from '@/components/features/home-page/types/home-page'
@@ -16,8 +18,13 @@ import type { PlaceholderTone } from '@/components/features/home-page/data/store
 
 export function getLocalizedStorefrontText(copy: LocalizedHomeText, locale: string): string {
   const supportedLocale: HomeLocale = locale === 'vi' || locale === 'ja' ? locale : 'en'
-
   return copy[supportedLocale]
+}
+
+export function getActiveSortedCategories(): StorefrontCategory[] {
+  return [...storefrontCategories]
+    .filter((c) => c.isActive)
+    .sort((a, b) => a.sortOrder - b.sortOrder)
 }
 
 export function getGenresByCategoryId(categoryId: string) {
@@ -32,7 +39,6 @@ export function resolveStorefrontProducts(productIds: readonly string[]): Storef
   const productsById = new Map<string, StorefrontProduct>(
     storefrontProducts.map((product) => [product.id, product]),
   )
-
   return productIds
     .map((productId) => productsById.get(productId))
     .filter((product): product is StorefrontProduct => product !== undefined)
@@ -45,6 +51,29 @@ export function toHomeProduct(product: StorefrontProduct, locale: string): HomeP
     image: product.images[0]?.url ?? '',
     href: product.href,
   }
+}
+
+export function resolveHeroBenefitProducts(locale: string): HomeProduct[] {
+  const heroBenefits = storefrontHomeSections.heroBenefits
+  if (!heroBenefits) return []
+  const products = resolveStorefrontProducts(heroBenefits.productIds)
+  return products.map((p) => toHomeProduct(p, locale))
+}
+
+export function getSourcingSolutionGroups() {
+  return storefrontHomeSections.sourcingSolutions ?? []
+}
+
+export function getShowcases() {
+  return storefrontHomeSections.showcases ?? []
+}
+
+export function getHotCategoryIds(): string[] {
+  return storefrontHomeSections.navigation?.hotCategoryIds ?? []
+}
+
+export function getMobileCategoryIds(): string[] {
+  return storefrontHomeSections.navigation?.mobileCategoryIds ?? []
 }
 
 export function formatStorefrontPrice(product: StorefrontProduct, locale: string): string {

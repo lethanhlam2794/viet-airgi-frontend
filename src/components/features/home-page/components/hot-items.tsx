@@ -1,25 +1,18 @@
 import { useLocale, useTranslations } from 'next-intl'
 import {
   getGenresByCategoryId,
+  getHotCategoryIds,
   getLocalizedStorefrontText,
-  storefrontCategories,
 } from '@/components/features/home-page/data/storefront-data'
-
-const FEATURED_CATEGORY_IDS = [
-  'cat-furniture',
-  'cat-apparel-accessories',
-  'cat-auto-parts',
-  'cat-bags-boxes',
-  'cat-computers',
-  'cat-consumer-electronics',
-] as const
+import { storefrontCategories } from '@/components/features/home-page/data/storefront-mock.generated'
 
 export function HotItems() {
   const locale = useLocale()
   const t = useTranslations('home')
-  const categories = FEATURED_CATEGORY_IDS.map((categoryId) =>
-    storefrontCategories.find((category) => category.id === categoryId),
-  ).filter((category) => category !== undefined)
+  const hotCategoryIds = getHotCategoryIds()
+  const categories = hotCategoryIds
+    .map((categoryId) => storefrontCategories.find((category) => category.id === categoryId))
+    .filter((category) => category !== undefined)
 
   return (
     <section className="py-8" aria-labelledby="hot-items-heading">

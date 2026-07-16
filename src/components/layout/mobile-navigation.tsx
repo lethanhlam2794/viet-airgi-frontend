@@ -1,20 +1,13 @@
 'use client'
 
 import { useEffect, useRef, useCallback } from 'react'
+import { useLocale } from 'next-intl'
 import { X } from 'lucide-react'
-
-const NAV_ITEMS = [
-  'Manufacturing & Processing Machinery',
-  'Consumer Electronics',
-  'Health & Medicine',
-  'Tools & Hardware',
-  'Furniture',
-  'Motorcycle',
-  'Solar & Renewable Energy',
-  '3C Electronics',
-  'Gifts & Sports',
-  'Daily Use',
-]
+import {
+  getLocalizedStorefrontText,
+  getMobileCategoryIds,
+} from '@/components/features/home-page/data/storefront-data'
+import { storefrontCategories } from '@/components/features/home-page/data/storefront-mock.generated'
 
 interface MobileNavigationProps {
   open: boolean
@@ -22,7 +15,12 @@ interface MobileNavigationProps {
 }
 
 export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
+  const locale = useLocale()
   const drawerRef = useRef<HTMLDivElement>(null)
+  const categoryIds = getMobileCategoryIds()
+  const categories = categoryIds
+    .map((id) => storefrontCategories.find((c) => c.id === id))
+    .filter((c) => c !== undefined)
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -75,14 +73,14 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
           </button>
         </div>
         <nav className="overflow-y-auto py-2" style={{ maxHeight: 'calc(100vh - 3rem)' }}>
-          {NAV_ITEMS.map((item) => (
+          {categories.map((category) => (
             <a
-              key={item}
-              href="#"
+              key={category.id}
+              href={category.href}
               className="text-foreground hover:bg-muted flex h-11 items-center px-4 text-sm transition-colors"
               onClick={onClose}
             >
-              {item}
+              {getLocalizedStorefrontText(category.name, locale)}
             </a>
           ))}
         </nav>
