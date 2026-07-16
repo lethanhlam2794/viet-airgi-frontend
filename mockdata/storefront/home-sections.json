@@ -5,31 +5,31 @@
     "strategy": "mock-personalized",
     "sharedSignals": {
       "genreIds": [
-        "genre-rice-grains",
-        "genre-coffee-tea",
-        "genre-t-shirts",
-        "genre-bamboo-rattan",
-        "genre-monitors",
-        "genre-smart-wearables",
-        "genre-living-room-furniture"
+        "genre-rice-seeds",
+        "genre-coffee-products",
+        "genre-fresh-fruits",
+        "genre-pepper-products",
+        "genre-cashew-products",
+        "genre-organic-fertilizers",
+        "genre-dried-fruits"
       ],
-      "reason": "Mô phỏng lịch sử xem, tìm kiếm và mua hàng của người dùng."
+      "reason": "Mô phỏng lịch sử xem, tìm kiếm và mua hàng nông sản của người dùng."
     },
     "productIds": [
+      "prod-st25-rice-seed-10kg",
+      "prod-sweet-corn-seed-1kg",
       "prod-st25-rice-5kg",
+      "prod-dried-corn-kernel-25kg",
+      "prod-cat-chu-mango-5kg",
+      "prod-dalat-baby-vegetables-3kg",
       "prod-arabica-coffee-500g",
-      "prod-organic-cotton-tshirt",
-      "prod-rattan-storage-basket",
-      "prod-monitor-24-fhd",
-      "prod-smart-watch-s2",
-      "prod-fabric-sofa-3-seat",
+      "prod-shan-tuyet-tea-200g",
+      "prod-black-pepper-500g",
+      "prod-cinnamon-sticks-1kg",
+      "prod-roasted-cashew-500g",
+      "prod-dried-coconut-chips-250g",
       "prod-dried-mango-250g",
-      "prod-kids-rain-jacket",
-      "prod-ceramic-flower-vase",
-      "prod-wifi6-router",
-      "prod-bluetooth-speaker-mini",
-      "prod-blood-pressure-monitor",
-      "prod-led-ceiling-light"
+      "prod-biopesticide-1l"
     ]
   },
   "recommendedProducts": {
@@ -38,20 +38,20 @@
     "strategy": "mock-curated",
     "sharedSignals": {
       "genreIds": [
-        "genre-processed-food",
-        "genre-backpacks",
-        "genre-health-monitoring",
-        "genre-pumps",
-        "genre-motors"
+        "genre-rice-products",
+        "genre-tea-products",
+        "genre-animal-feed",
+        "genre-aquaculture-seed",
+        "genre-npk-fertilizers"
       ],
-      "reason": "Mô phỏng sản phẩm nổi bật dựa trên đánh giá, lượt bán và tồn kho."
+      "reason": "Mô phỏng sản phẩm nông nghiệp nổi bật dựa trên đánh giá, lượt bán và tồn kho."
     },
     "productIds": [
-      "prod-dried-mango-250g",
-      "prod-leather-backpack",
-      "prod-blood-pressure-monitor",
-      "prod-centrifugal-water-pump",
-      "prod-industrial-electric-motor"
+      "prod-st25-rice-5kg",
+      "prod-shan-tuyet-tea-200g",
+      "prod-probiotic-poultry-feed-25kg",
+      "prod-vannamei-shrimp-seed",
+      "prod-npk-fertilizer-5kg"
     ]
   },
   "recommendationRail": {
@@ -60,10 +60,91 @@
     "strategy": "mock-top-rated",
     "productIds": [
       "prod-st25-rice-5kg",
-      "prod-organic-cotton-tshirt",
-      "prod-rattan-storage-basket",
-      "prod-monitor-24-fhd",
-      "prod-blood-pressure-monitor"
+      "prod-arabica-coffee-500g",
+      "prod-roasted-cashew-500g",
+      "prod-black-pepper-500g",
+      "prod-dried-mango-250g"
+    ]
+  },
+  "heroBenefits": {
+    "id": "hero-benefits",
+    "productIds": ["prod-st25-rice-seed-10kg", "prod-sweet-corn-seed-1kg", "prod-st25-rice-5kg", "prod-dried-corn-kernel-25kg"]
+  },
+  "showcases": [
+    {
+      "id": "manufacturing-showcase",
+      "categoryId": "cat-rice-grains",
+      "featureProductId": "prod-st25-rice-5kg",
+      "productIds": ["prod-st25-rice-seed-10kg", "prod-sweet-corn-seed-1kg", "prod-dried-corn-kernel-25kg", "prod-cat-chu-mango-5kg", "prod-dalat-baby-vegetables-3kg", "prod-black-pepper-500g", "prod-cinnamon-sticks-1kg", "prod-roasted-cashew-500g"],
+      "tint": "tint-blue"
+    },
+    {
+      "id": "consumer-showcase",
+      "categoryId": "cat-coffee-tea-cocoa",
+      "featureProductId": "prod-arabica-coffee-500g",
+      "productIds": ["prod-shan-tuyet-tea-200g", "prod-dried-coconut-chips-250g", "prod-dried-mango-250g", "prod-st25-rice-seed-10kg", "prod-black-pepper-500g", "prod-cinnamon-sticks-1kg", "prod-roasted-cashew-500g", "prod-dalat-baby-vegetables-3kg"],
+      "tint": "tint-amber"
+    },
+    {
+      "id": "health-showcase",
+      "categoryId": "cat-fertilizers-nutrition",
+      "featureProductId": "prod-organic-microbial-fertilizer-25kg",
+      "productIds": ["prod-npk-fertilizer-5kg", "prod-biopesticide-1l", "prod-probiotic-poultry-feed-25kg", "prod-vannamei-shrimp-seed", "prod-sweet-corn-seed-1kg", "prod-dried-corn-kernel-25kg", "prod-cat-chu-mango-5kg", "prod-st25-rice-seed-10kg"],
+      "tint": "tint-green"
+    }
+  ],
+  "sourcingSolutions": [
+    {
+      "id": "industry-hubs",
+      "titleKey": "solutionIndustryTitle",
+      "descriptionKey": "solutionIndustryDescription",
+      "productIds": ["prod-st25-rice-seed-10kg", "prod-sweet-corn-seed-1kg", "prod-st25-rice-5kg"],
+      "tone": "solution-industry"
+    },
+    {
+      "id": "awards",
+      "titleKey": "solutionAwardsTitle",
+      "descriptionKey": "solutionAwardsDescription",
+      "productIds": ["prod-arabica-coffee-500g", "prod-shan-tuyet-tea-200g", "prod-black-pepper-500g"],
+      "tone": "solution-awards"
+    },
+    {
+      "id": "customize",
+      "titleKey": "solutionCustomizeTitle",
+      "descriptionKey": "solutionCustomizeDescription",
+      "productIds": ["prod-organic-microbial-fertilizer-25kg", "prod-npk-fertilizer-5kg", "prod-biopesticide-1l"],
+      "tone": "solution-customize"
+    },
+    {
+      "id": "smart-expo",
+      "titleKey": "solutionExpoTitle",
+      "descriptionKey": "solutionExpoDescription",
+      "productIds": ["prod-centrifugal-water-pump", "prod-vannamei-shrimp-seed", "prod-probiotic-poultry-feed-25kg"],
+      "tone": "solution-expo"
+    }
+  ],
+  "navigation": {
+    "mobileCategoryIds": [
+      "cat-seeds-seedlings",
+      "cat-rice-grains",
+      "cat-fruits-vegetables",
+      "cat-coffee-tea-cocoa",
+      "cat-spices-herbs",
+      "cat-industrial-crops-nuts",
+      "cat-livestock",
+      "cat-aquaculture",
+      "cat-fertilizers-nutrition",
+      "cat-crop-protection",
+      "cat-agricultural-machinery",
+      "cat-processed-agriculture"
+    ],
+    "hotCategoryIds": [
+      "cat-rice-grains",
+      "cat-fruits-vegetables",
+      "cat-coffee-tea-cocoa",
+      "cat-spices-herbs",
+      "cat-fertilizers-nutrition",
+      "cat-processed-agriculture"
     ]
   }
 }

@@ -5,33 +5,6 @@ export interface HomeProduct {
   href: string
 }
 
-export interface SectionProductConfig {
-  featureId: number
-  gridIds: number[]
-}
-
-export interface HomeSectionConfig {
-  heroCategories: number[]
-  heroBenefits: number[]
-  recommendations: number[]
-  trending: number[]
-  manufacturingShowcase: SectionProductConfig
-  consumerShowcase: SectionProductConfig
-  healthShowcase: SectionProductConfig
-  industryHubs: number[]
-  meiAwards: number[]
-  customize: number[]
-  smartExpo: number[]
-  supplier: number[]
-  tradeShows: number[]
-  hotItems: number[]
-}
-
-export interface ShowcaseData {
-  featureProduct: HomeProduct
-  gridProducts: HomeProduct[]
-}
-
 export type HomeLocale = 'vi' | 'en' | 'ja'
 
 export type LocalizedHomeText = Record<HomeLocale, string>
@@ -134,6 +107,25 @@ export interface StorefrontHomeSections {
   selectedForYou: StorefrontHomeSection
   recommendedProducts: StorefrontHomeSection
   recommendationRail: StorefrontHomeSection
+  heroBenefits?: { id: string; productIds: string[] }
+  showcases?: Array<{
+    id: string
+    categoryId: string
+    featureProductId: string
+    productIds: string[]
+    tint: string
+  }>
+  sourcingSolutions?: Array<{
+    id: string
+    titleKey: string
+    descriptionKey: string
+    productIds: string[]
+    tone: string
+  }>
+  navigation?: {
+    mobileCategoryIds: string[]
+    hotCategoryIds: string[]
+  }
 }
 
 export interface HomeBannerMock {

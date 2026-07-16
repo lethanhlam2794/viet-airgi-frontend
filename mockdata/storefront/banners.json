@@ -4,23 +4,23 @@
     "image": "/images/home/banners/hero-12-12.png",
     "href": "#",
     "eyebrow": {
-      "vi": "Nguồn hàng Viet Agri",
+      "vi": "Nguồn hàng Nông nghiệp Việt",
       "en": "Viet Agri sourcing",
       "ja": "Viet Agri ソーシング"
     },
     "title": {
-      "vi": "Tìm nguồn thông minh, vươn xa hơn",
+      "vi": "Tìm nguồn nông sản thông minh, vươn xa hơn",
       "en": "Source smarter. Grow further.",
       "ja": "より賢く調達し、さらに成長する"
     },
     "description": {
-      "vi": "Khám phá sản phẩm và cơ hội cung ứng đáng tin cậy cho mọi thị trường.",
-      "en": "Discover products and trusted supply opportunities for every market.",
-      "ja": "あらゆる市場の製品と信頼できる供給機会を見つけましょう。"
+      "vi": "Khám phá nông sản và cơ hội cung ứng đáng tin cậy cho mọi thị trường.",
+      "en": "Discover agricultural products and trusted supply opportunities for every market.",
+      "ja": "あらゆる市場の農産物と信頼できる供給機会を見つけましょう。"
     },
     "cta": { "vi": "Tìm hiểu thêm", "en": "Explore now", "ja": "詳しく見る" },
     "alt": {
-      "vi": "Chiến dịch sàn giao dịch Viet Agri",
+      "vi": "Chiến dịch sàn giao dịch nông sản Viet Agri",
       "en": "Viet Agri marketplace campaign",
       "ja": "Viet Agri マーケットプレイスキャンペーン"
     },
@@ -28,7 +28,7 @@
     "tone": "blue"
   },
   {
-    "id": "fresh-groceries",
+    "id": "fresh-produce-season",
     "image": "https://vdone.greensoftware.asia/assets/banners/groceries-banner.png",
     "href": "#",
     "eyebrow": {
@@ -37,48 +37,48 @@
       "ja": "旬の農産物"
     },
     "title": {
-      "vi": "Nguồn thực phẩm tươi cho mọi thị trường",
-      "en": "Fresh food supply for every market",
-      "ja": "あらゆる市場に新鮮な食品を"
+      "vi": "Nguồn nông sản tươi cho mọi thị trường",
+      "en": "Fresh produce supply for every market",
+      "ja": "あらゆる市場に新鮮な農産物を"
     },
     "description": {
       "vi": "Kết nối trực tiếp với nhà cung cấp nông sản và thực phẩm đáng tin cậy.",
-      "en": "Connect with trusted agriculture and food suppliers.",
-      "ja": "信頼できる農業・食品サプライヤーとつながりましょう。"
+      "en": "Connect directly with trusted agricultural produce suppliers.",
+      "ja": "信頼できる農産物サプライヤーと直接つながりましょう。"
     },
     "cta": { "vi": "Khám phá ngay", "en": "Discover now", "ja": "今すぐ見る" },
     "alt": {
       "vi": "Banner nguồn hàng nông sản và thực phẩm",
-      "en": "Agriculture and groceries sourcing banner",
+      "en": "Agriculture and produce sourcing banner",
       "ja": "農産物・食品調達バナー"
     },
     "focalPosition": { "x": 0.62, "y": 0.5 },
     "tone": "green"
   },
   {
-    "id": "health-supply",
+    "id": "agri-technology",
     "image": "https://vdone.greensoftware.asia/assets/banners/health-banner.png",
     "href": "#",
     "eyebrow": {
-      "vi": "Chăm sóc sức khỏe",
-      "en": "Healthcare supply",
-      "ja": "ヘルスケア供給"
+      "vi": "Công nghệ nông nghiệp",
+      "en": "Agri-technology",
+      "ja": "農業テクノロジー"
     },
     "title": {
-      "vi": "Thiết bị y tế cho nhu cầu hiện đại",
-      "en": "Healthcare products for modern needs",
-      "ja": "現代のニーズに応える医療製品"
+      "vi": "Giải pháp nông nghiệp cho thời đại mới",
+      "en": "Agricultural solutions for a new era",
+      "ja": "新時代の農業ソリューション"
     },
     "description": {
-      "vi": "Tìm thiết bị và sản phẩm chăm sóc sức khỏe từ nhà cung cấp phù hợp.",
-      "en": "Find healthcare equipment and products from suitable suppliers.",
-      "ja": "適切なサプライヤーから医療機器・製品を探せます。"
+      "vi": "Tìm phân bón, thuốc bảo vệ thực vật và máy móc nông nghiệp từ nhà cung cấp phù hợp.",
+      "en": "Find fertilizers, crop protection and agricultural machinery from suitable suppliers.",
+      "ja": "適切なサプライヤーから肥料、植物保護、農業機械を探せます。"
     },
     "cta": { "vi": "Xem sản phẩm", "en": "View products", "ja": "製品を見る" },
     "alt": {
-      "vi": "Banner thiết bị và sản phẩm chăm sóc sức khỏe",
-      "en": "Healthcare equipment and products banner",
-      "ja": "医療機器・製品バナー"
+      "vi": "Banner công nghệ và vật tư nông nghiệp",
+      "en": "Agricultural technology and supplies banner",
+      "ja": "農業テクノロジー・資材バナー"
     },
     "focalPosition": { "x": 0.7, "y": 0.5 },
     "tone": "rose"

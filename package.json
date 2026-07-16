@@ -13,8 +13,6 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "mock:home:generate": "node scripts/generate-home-products.mjs",
-    "mock:home:check": "node scripts/generate-home-products.mjs --check",
     "mock:storefront:generate": "node scripts/generate-storefront-mocks.mjs",
     "mock:storefront:check": "node scripts/generate-storefront-mocks.mjs --check",
     "pm2:start": "pm2 start npm --name \"vietagri-frontend-nextjs\" -- run start",

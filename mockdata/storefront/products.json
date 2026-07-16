@@ -1,10 +1,80 @@
 [
   {
+    "id": "prod-st25-rice-seed-10kg",
+    "sellerId": "seller-seed-coop",
+    "categoryId": "cat-seeds-seedlings",
+    "genreId": "genre-rice-seeds",
+    "sku": "SC-ST25-SEED-10KG",
+    "slug": "hat-giong-lua-st25-tui-10kg",
+    "title": {
+      "vi": "Hạt giống lúa ST25 túi 10 kg",
+      "en": "ST25 Rice Seed 10 kg",
+      "ja": "ST25稲種 10kg"
+    },
+    "shortDescription": {
+      "vi": "Giống lúa thơm ST25 xác nhận, tỷ lệ nảy mầm cao.",
+      "en": "Certified ST25 aromatic rice seed with high germination rate.",
+      "ja": "高発芽率の認証済みST25香り米種子。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://pic.made-in-china.com/8f4j00iyqGoOrznMhI/Daily-Living-Goods1783673017000.jpg",
+        "alt": "Hạt giống lúa ST25 túi 10 kg"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 120000, "compareAtAmount": 145000, "discountPercent": 17 },
+    "inventory": { "quantity": 320, "reserved": 14, "available": 306, "status": "in_stock", "lowStockThreshold": 30 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 20, "step": 1 },
+    "rating": { "average": 4.7, "count": 215 },
+    "soldCount": 1520,
+    "attributes": { "origin": "Dong Thap", "weight": "10 kg", "germination": "≥ 85%" },
+    "badges": ["best_seller", "verified_seller"],
+    "shipping": { "isFree": true, "estimatedDays": 3 },
+    "status": "active",
+    "href": "#"
+  },
+  {
+    "id": "prod-sweet-corn-seed-1kg",
+    "sellerId": "seller-seed-coop",
+    "categoryId": "cat-seeds-seedlings",
+    "genreId": "genre-vegetable-seeds",
+    "sku": "SC-SWEETCORN-SEED-1KG",
+    "slug": "hat-giong-ngo-ngot-lai-1kg",
+    "title": {
+      "vi": "Hạt giống ngô ngọt lai F1 túi 1 kg",
+      "en": "F1 Hybrid Sweet Corn Seed 1 kg",
+      "ja": "F1スイートコーン種子 1kg"
+    },
+    "shortDescription": {
+      "vi": "Giống ngô ngọt lai F1, năng suất cao, kháng sâu bệnh tốt.",
+      "en": "F1 hybrid sweet corn seed with high yield and good pest resistance.",
+      "ja": "高収量で耐病性に優れたF1スイートコーン種子。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://pic.made-in-china.com/8f4j00WybGqrgPHMlD/Gifts-Festival1783672954000.jpg",
+        "alt": "Hạt giống ngô ngọt lai"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 85000, "compareAtAmount": 99000, "discountPercent": 14 },
+    "inventory": { "quantity": 450, "reserved": 21, "available": 429, "status": "in_stock", "lowStockThreshold": 40 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 30, "step": 1 },
+    "rating": { "average": 4.6, "count": 178 },
+    "soldCount": 2340,
+    "attributes": { "origin": "Dong Thap", "weight": "1 kg", "type": "F1 Hybrid" },
+    "badges": ["new", "verified_seller"],
+    "shipping": { "isFree": false, "estimatedDays": 3 },
+    "status": "active",
+    "href": "#"
+  },
+  {
     "id": "prod-st25-rice-5kg",
-    "sellerId": "seller-green-fields",
-    "categoryId": "cat-agriculture-food",
-    "genreId": "genre-rice-grains",
-    "sku": "GF-RICE-ST25-5KG",
+    "sellerId": "seller-mekong-farm",
+    "categoryId": "cat-rice-grains",
+    "genreId": "genre-rice-products",
+    "sku": "MF-RICE-ST25-5KG",
     "slug": "gao-st25-tui-5kg",
     "title": {
       "vi": "Gạo ST25 túi 5 kg",
@@ -12,59 +82,149 @@
       "ja": "ST25米 5kg"
     },
     "shortDescription": {
-      "vi": "Gạo thơm hạt dài, đóng gói hút chân không.",
-      "en": "Long-grain aromatic rice in vacuum packaging.",
-      "ja": "真空包装の長粒香り米。"
+      "vi": "Gạo thơm hạt dài đạt chuẩn xuất khẩu, đóng gói hút chân không.",
+      "en": "Export-grade long-grain aromatic rice in vacuum packaging.",
+      "ja": "輸出基準の長粒香り米、真空包装。"
     },
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iyqGoOrznMhI/Daily-Living-Goods1783673017000.jpg",
+        "url": "https://pic.made-in-china.com/8f4j00PNbGqeulZCiD/Back-to-School1783672900000.jpg",
         "alt": "Gạo ST25 túi 5 kg"
       }
     ],
-    "price": {
-      "currency": "VND",
-      "amount": 189000,
-      "compareAtAmount": 219000,
-      "discountPercent": 14
-    },
-    "inventory": {
-      "quantity": 420,
-      "reserved": 18,
-      "available": 402,
-      "status": "in_stock",
-      "lowStockThreshold": 30
-    },
+    "price": { "currency": "VND", "amount": 189000, "compareAtAmount": 219000, "discountPercent": 14 },
+    "inventory": { "quantity": 420, "reserved": 18, "available": 402, "status": "in_stock", "lowStockThreshold": 30 },
     "purchase": { "minQuantity": 1, "maxQuantity": 20, "step": 1 },
     "rating": { "average": 4.9, "count": 386 },
     "soldCount": 2840,
-    "attributes": {
-      "origin": "An Giang",
-      "weight": "5 kg",
-      "brand": "Green Fields"
-    },
+    "attributes": { "origin": "An Giang", "weight": "5 kg", "brand": "Mekong" },
     "badges": ["best_seller", "verified_seller"],
     "shipping": { "isFree": true, "estimatedDays": 3 },
     "status": "active",
     "href": "#"
   },
   {
-    "id": "prod-arabica-coffee-500g",
-    "sellerId": "seller-green-fields",
-    "categoryId": "cat-agriculture-food",
-    "genreId": "genre-coffee-tea",
-    "sku": "GF-COFFEE-ARABICA-500",
-    "slug": "ca-phe-arabica-rang-moc-500g",
+    "id": "prod-dried-corn-kernel-25kg",
+    "sellerId": "seller-mekong-farm",
+    "categoryId": "cat-rice-grains",
+    "genreId": "genre-corn-products",
+    "sku": "MF-CORN-DRIED-25KG",
+    "slug": "hat-ngo-kho-bao-25kg",
     "title": {
-      "vi": "Cà phê Arabica rang mộc 500 g",
-      "en": "Roasted Arabica Coffee 500 g",
-      "ja": "アラビカ焙煎コーヒー 500g"
+      "vi": "Hạt ngô khô bao 25 kg",
+      "en": "Dried Corn Kernel 25 kg",
+      "ja": "乾燥トウモロコシ 25kg"
     },
     "shortDescription": {
-      "vi": "Hạt Arabica rang vừa, vị chua thanh và hậu ngọt.",
-      "en": "Medium-roast Arabica with bright acidity and a sweet finish.",
-      "ja": "明るい酸味と甘い余韻の中煎りアラビカ。"
+      "vi": "Ngô hạt khô sạch, dùng làm thức ăn chăn nuôi.",
+      "en": "Clean dried corn kernel for animal feed use.",
+      "ja": "飼料用の清浄乾燥トウモロコシ。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://pic.made-in-china.com/8f4j00LnbUqduRZBVH/Yiwu-Market1783672925000.jpg",
+        "alt": "Hạt ngô khô bao 25 kg"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 395000, "compareAtAmount": 420000, "discountPercent": 6 },
+    "inventory": { "quantity": 180, "reserved": 12, "available": 168, "status": "in_stock", "lowStockThreshold": 20 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 8, "step": 1 },
+    "rating": { "average": 4.5, "count": 93 },
+    "soldCount": 740,
+    "attributes": { "origin": "Dong Nai", "weight": "25 kg", "moisture": "≤ 14%" },
+    "badges": ["popular"],
+    "shipping": { "isFree": false, "estimatedDays": 4 },
+    "status": "active",
+    "href": "#"
+  },
+  {
+    "id": "prod-cat-chu-mango-5kg",
+    "sellerId": "seller-mekong-farm",
+    "categoryId": "cat-fruits-vegetables",
+    "genreId": "genre-fresh-fruits",
+    "sku": "MF-MANGO-CATCHU-5KG",
+    "slug": "xoai-cat-chu-thung-5kg",
+    "title": {
+      "vi": "Xoài Cát Chu thùng 5 kg",
+      "en": "Cat Chu Mango Box 5 kg",
+      "ja": "カットチューマンゴー 5kg箱"
+    },
+    "shortDescription": {
+      "vi": "Xoài Cát Chu chín cây, ngọt thanh, 5-6 trái/thùng.",
+      "en": "Tree-ripened Cat Chu mango, mildly sweet, 5-6 fruits per box.",
+      "ja": "樹上完熟のカットチューマンゴー、1箱5-6個。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://pic.made-in-china.com/8f4j00bNkGoVgFfBiH/Fitness-Equipment1783673069000.jpg",
+        "alt": "Xoài Cát Chu thùng 5 kg"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 145000, "compareAtAmount": 175000, "discountPercent": 17 },
+    "inventory": { "quantity": 95, "reserved": 8, "available": 87, "status": "in_stock", "lowStockThreshold": 15 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 6, "step": 1 },
+    "rating": { "average": 4.8, "count": 156 },
+    "soldCount": 890,
+    "attributes": { "origin": "Dong Thap", "weight": "5 kg", "ripeness": "Tree-ripened" },
+    "badges": ["local_product"],
+    "shipping": { "isFree": true, "estimatedDays": 2 },
+    "status": "active",
+    "href": "#"
+  },
+  {
+    "id": "prod-dalat-baby-vegetables-3kg",
+    "sellerId": "seller-mekong-farm",
+    "categoryId": "cat-fruits-vegetables",
+    "genreId": "genre-fresh-vegetables",
+    "sku": "MF-VEG-DALAT-3KG",
+    "slug": "rau-cu-baby-da-lat-thung-3kg",
+    "title": {
+      "vi": "Rau củ baby Đà Lạt thùng 3 kg",
+      "en": "Dalat Baby Vegetables Box 3 kg",
+      "ja": "ダラットベビー野菜 3kg箱"
+    },
+    "shortDescription": {
+      "vi": "Rau củ baby sạch trồng khí canh Đà Lạt, đa dạng theo mùa.",
+      "en": "Clean baby vegetables grown aeroponically in Dalat, seasonal variety.",
+      "ja": "ダラットのエアロポニック栽培の清浄ベビー野菜、季節の品揃え。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Gifts-Sports.jpg",
+        "alt": "Rau củ baby Đà Lạt"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 169000, "compareAtAmount": 199000, "discountPercent": 15 },
+    "inventory": { "quantity": 65, "reserved": 4, "available": 61, "status": "in_stock", "lowStockThreshold": 10 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 5, "step": 1 },
+    "rating": { "average": 4.9, "count": 104 },
+    "soldCount": 560,
+    "attributes": { "origin": "Lam Dong", "weight": "3 kg", "farming": "Aeroponic" },
+    "badges": ["new", "local_product"],
+    "shipping": { "isFree": true, "estimatedDays": 3 },
+    "status": "active",
+    "href": "#"
+  },
+  {
+    "id": "prod-arabica-coffee-500g",
+    "sellerId": "seller-highland-beverage",
+    "categoryId": "cat-coffee-tea-cocoa",
+    "genreId": "genre-coffee-products",
+    "sku": "HB-COFFEE-ARA-500G",
+    "slug": "ca-phe-arabica-rang-moc-500g",
+    "title": {
+      "vi": "Cà phê Arabica Cầu Đất rang mộc 500 g",
+      "en": "Cau Dat Arabica Coffee 500 g",
+      "ja": "カウダット・アラビカコーヒー 500g"
+    },
+    "shortDescription": {
+      "vi": "Hạt Arabica Cầu Đất rang vừa, vị chua thanh hậu ngọt.",
+      "en": "Medium-roast Cau Dat Arabica with bright acidity and sweet finish.",
+      "ja": "明るい酸味と甘い余韻のカウダット産中煎りアラビカ。"
     },
     "images": [
       {
@@ -73,38 +233,408 @@
         "alt": "Cà phê Arabica rang mộc"
       }
     ],
-    "price": {
-      "currency": "VND",
-      "amount": 165000,
-      "compareAtAmount": 185000,
-      "discountPercent": 11
-    },
-    "inventory": {
-      "quantity": 185,
-      "reserved": 9,
-      "available": 176,
-      "status": "in_stock",
-      "lowStockThreshold": 20
-    },
+    "price": { "currency": "VND", "amount": 165000, "compareAtAmount": 185000, "discountPercent": 11 },
+    "inventory": { "quantity": 185, "reserved": 9, "available": 176, "status": "in_stock", "lowStockThreshold": 20 },
     "purchase": { "minQuantity": 1, "maxQuantity": 10, "step": 1 },
     "rating": { "average": 4.8, "count": 241 },
     "soldCount": 1320,
-    "attributes": {
-      "origin": "Lam Dong",
-      "weight": "500 g",
-      "roastLevel": "Medium"
-    },
+    "attributes": { "origin": "Lam Dong", "weight": "500 g", "roastLevel": "Medium" },
     "badges": ["local_product"],
     "shipping": { "isFree": false, "estimatedDays": 3 },
     "status": "active",
     "href": "#"
   },
   {
+    "id": "prod-shan-tuyet-tea-200g",
+    "sellerId": "seller-highland-beverage",
+    "categoryId": "cat-coffee-tea-cocoa",
+    "genreId": "genre-tea-products",
+    "sku": "HB-TEA-SHAN-200G",
+    "slug": "tra-shan-tuyet-co-thu-200g",
+    "title": {
+      "vi": "Trà Shan Tuyết cổ thụ 200 g",
+      "en": "Ancient Shan Tuyet Tea 200 g",
+      "ja": "古木シャントゥエット茶 200g"
+    },
+    "shortDescription": {
+      "vi": "Trà Shan Tuyết hái từ cây chè cổ thụ trên 100 năm tuổi, hương thơm tự nhiên.",
+      "en": "Shan Tuyet tea from 100+ year old trees, natural fragrance.",
+      "ja": "樹齢100年以上の古木から摘んだシャントゥエット茶、天然の香り。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://pic.made-in-china.com/8f4j00bNoYqszJkvVD/Motorcycle1783673092000.jpg",
+        "alt": "Trà Shan Tuyết cổ thụ"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 220000, "compareAtAmount": 260000, "discountPercent": 15 },
+    "inventory": { "quantity": 74, "reserved": 3, "available": 71, "status": "in_stock", "lowStockThreshold": 10 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 8, "step": 1 },
+    "rating": { "average": 4.9, "count": 162 },
+    "soldCount": 680,
+    "attributes": { "origin": "Ha Giang", "weight": "200 g", "treeAge": "100+ years" },
+    "badges": ["local_product", "handmade"],
+    "shipping": { "isFree": false, "estimatedDays": 4 },
+    "status": "active",
+    "href": "#"
+  },
+  {
+    "id": "prod-black-pepper-500g",
+    "sellerId": "seller-highland-beverage",
+    "categoryId": "cat-spices-herbs",
+    "genreId": "genre-pepper-products",
+    "sku": "HB-PEPPER-BLACK-500G",
+    "slug": "tieu-den-nguyen-hat-500g",
+    "title": {
+      "vi": "Tiêu đen nguyên hạt 500 g",
+      "en": "Whole Black Pepper 500 g",
+      "ja": "黒胡椒ホール 500g"
+    },
+    "shortDescription": {
+      "vi": "Tiêu đen Phú Quốc nguyên hạt, cay nồng đặc trưng.",
+      "en": "Phu Quoc whole black pepper with signature pungency.",
+      "ja": "独特の辛みを持つフーコック産黒胡椒ホール。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/bag.jpg",
+        "alt": "Tiêu đen nguyên hạt"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 125000, "compareAtAmount": 145000, "discountPercent": 14 },
+    "inventory": { "quantity": 210, "reserved": 11, "available": 199, "status": "in_stock", "lowStockThreshold": 25 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 15, "step": 1 },
+    "rating": { "average": 4.8, "count": 328 },
+    "soldCount": 1860,
+    "attributes": { "origin": "Kien Giang", "weight": "500 g", "variety": "Black" },
+    "badges": ["best_seller"],
+    "shipping": { "isFree": true, "estimatedDays": 3 },
+    "status": "active",
+    "href": "#"
+  },
+  {
+    "id": "prod-cinnamon-sticks-1kg",
+    "sellerId": "seller-highland-beverage",
+    "categoryId": "cat-spices-herbs",
+    "genreId": "genre-cinnamon-star-anise",
+    "sku": "HB-CINNAMON-STICK-1KG",
+    "slug": "que-thanh-say-kho-1kg",
+    "title": {
+      "vi": "Quế thanh sấy khô 1 kg",
+      "en": "Dried Cinnamon Sticks 1 kg",
+      "ja": "乾燥シナモンスティック 1kg"
+    },
+    "shortDescription": {
+      "vi": "Quế thanh Yên Bái sấy khô, hàm lượng tinh dầu cao.",
+      "en": "Yen Bai dried cinnamon sticks with high essential oil content.",
+      "ja": "精油含有量の高いイエンバイ産乾燥シナモンスティック。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://pic.made-in-china.com/8f4j00SOoUkyzrfBVD/Solar-Renewable-Energy1783673220000.jpg",
+        "alt": "Quế thanh sấy khô"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 275000, "compareAtAmount": 310000, "discountPercent": 11 },
+    "inventory": { "quantity": 88, "reserved": 5, "available": 83, "status": "in_stock", "lowStockThreshold": 12 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 10, "step": 1 },
+    "rating": { "average": 4.7, "count": 116 },
+    "soldCount": 520,
+    "attributes": { "origin": "Yen Bai", "weight": "1 kg", "oilContent": "≥ 3%" },
+    "badges": ["local_product"],
+    "shipping": { "isFree": false, "estimatedDays": 4 },
+    "status": "active",
+    "href": "#"
+  },
+  {
+    "id": "prod-roasted-cashew-500g",
+    "sellerId": "seller-agro-processing",
+    "categoryId": "cat-industrial-crops-nuts",
+    "genreId": "genre-cashew-products",
+    "sku": "AP-CASHEW-ROAST-500G",
+    "slug": "hat-dieu-rang-muoi-500g",
+    "title": {
+      "vi": "Hạt điều rang muối 500 g",
+      "en": "Salted Roasted Cashew 500 g",
+      "ja": "塩味ローストカシュー 500g"
+    },
+    "shortDescription": {
+      "vi": "Hạt điều Bình Phước rang muối, giòn bùi, túi khóa kéo.",
+      "en": "Binh Phuoc salted roasted cashew, crunchy and rich, resealable bag.",
+      "ja": "ビンフオック産の塩味ローストカシュー、サクサクで濃厚、再封可能袋入り。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://pic.made-in-china.com/8f4j00lnoGcbpJrMiH/3C-Electronics1783672988000.jpg",
+        "alt": "Hạt điều rang muối"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 185000, "compareAtAmount": 210000, "discountPercent": 12 },
+    "inventory": { "quantity": 155, "reserved": 12, "available": 143, "status": "in_stock", "lowStockThreshold": 20 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 12, "step": 1 },
+    "rating": { "average": 4.8, "count": 445 },
+    "soldCount": 3120,
+    "attributes": { "origin": "Binh Phuoc", "weight": "500 g", "roast": "Salted" },
+    "badges": ["best_seller", "popular"],
+    "shipping": { "isFree": true, "estimatedDays": 2 },
+    "status": "active",
+    "href": "#"
+  },
+  {
+    "id": "prod-dried-coconut-chips-250g",
+    "sellerId": "seller-agro-processing",
+    "categoryId": "cat-industrial-crops-nuts",
+    "genreId": "genre-coconut-products",
+    "sku": "AP-COCONUT-CHIP-250G",
+    "slug": "dua-say-gion-250g",
+    "title": {
+      "vi": "Dừa sấy giòn 250 g",
+      "en": "Crispy Dried Coconut Chips 250 g",
+      "ja": "クリスピーココナッツチップ 250g"
+    },
+    "shortDescription": {
+      "vi": "Dừa Bến Tre sấy giòn tự nhiên, không đường, không chất bảo quản.",
+      "en": "Ben Tre natural crispy coconut chips, no sugar, no preservatives.",
+      "ja": "ベンチェ産天然クリスピーココナッツ、砂糖・保存料不使用。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://pic.made-in-china.com/8f4j00bykYcRpqbBVP/Small-Appliances1783673046000.jpg",
+        "alt": "Dừa sấy giòn"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 69000, "compareAtAmount": 79000, "discountPercent": 13 },
+    "inventory": { "quantity": 280, "reserved": 16, "available": 264, "status": "in_stock", "lowStockThreshold": 25 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 20, "step": 1 },
+    "rating": { "average": 4.6, "count": 203 },
+    "soldCount": 1450,
+    "attributes": { "origin": "Ben Tre", "weight": "250 g", "additives": "None" },
+    "badges": ["popular"],
+    "shipping": { "isFree": false, "estimatedDays": 3 },
+    "status": "active",
+    "href": "#"
+  },
+  {
+    "id": "prod-probiotic-poultry-feed-25kg",
+    "sellerId": "seller-aqua-livestock",
+    "categoryId": "cat-livestock",
+    "genreId": "genre-animal-feed",
+    "sku": "AL-FEED-PROBIOTIC-25KG",
+    "slug": "thuc-an-probiotic-cho-ga-25kg",
+    "title": {
+      "vi": "Thức ăn probiotic cho gia cầm bao 25 kg",
+      "en": "Probiotic Poultry Feed 25 kg",
+      "ja": "プロバイオティクス家禽飼料 25kg"
+    },
+    "shortDescription": {
+      "vi": "Thức ăn hỗn hợp có bổ sung lợi khuẩn, tăng đề kháng cho gà.",
+      "en": "Compound feed with probiotics to boost chicken immunity.",
+      "ja": "鶏の免疫力を高めるプロバイオティクス配合飼料。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Lights-Construction.jpg",
+        "alt": "Thức ăn probiotic cho gia cầm"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 325000, "compareAtAmount": null, "discountPercent": 0 },
+    "inventory": { "quantity": 140, "reserved": 10, "available": 130, "status": "in_stock", "lowStockThreshold": 20 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 10, "step": 1 },
+    "rating": { "average": 4.6, "count": 87 },
+    "soldCount": 620,
+    "attributes": { "origin": "Ca Mau", "weight": "25 kg", "target": "Poultry" },
+    "badges": ["verified_seller"],
+    "shipping": { "isFree": false, "estimatedDays": 4 },
+    "status": "active",
+    "href": "#"
+  },
+  {
+    "id": "prod-vannamei-shrimp-seed",
+    "sellerId": "seller-aqua-livestock",
+    "categoryId": "cat-aquaculture",
+    "genreId": "genre-aquaculture-seed",
+    "sku": "AL-SHRIMP-VANNAMEI-PL12",
+    "slug": "tom-the-chan-trang-giong-pl12",
+    "title": {
+      "vi": "Tôm thẻ chân trắng giống PL12",
+      "en": "Vannamei Shrimp Seed PL12",
+      "ja": "バナメイエビ種苗 PL12"
+    },
+    "shortDescription": {
+      "vi": "Tôm giống PL12 sạch bệnh, tỷ lệ sống cao, đồng đều kích cỡ.",
+      "en": "Disease-free PL12 shrimp seed with high survival rate and uniform size.",
+      "ja": "無病で生存率が高く、サイズが揃ったPL12エビ種苗。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://image.made-in-china.com/112f0j10jYUfhlZERGiR/advance-1781693216000.webp",
+        "alt": "Tôm thẻ chân trắng giống"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 480000, "compareAtAmount": 550000, "discountPercent": 13 },
+    "inventory": { "quantity": 52, "reserved": 3, "available": 49, "status": "in_stock", "lowStockThreshold": 8 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 5, "step": 1 },
+    "rating": { "average": 4.9, "count": 134 },
+    "soldCount": 480,
+    "attributes": { "origin": "Ca Mau", "stage": "PL12", "healthStatus": "SPF certified" },
+    "badges": ["verified_seller", "new"],
+    "shipping": { "isFree": true, "estimatedDays": 2 },
+    "status": "active",
+    "href": "#"
+  },
+  {
+    "id": "prod-organic-microbial-fertilizer-25kg",
+    "sellerId": "seller-aqua-livestock",
+    "categoryId": "cat-fertilizers-nutrition",
+    "genreId": "genre-organic-fertilizers",
+    "sku": "AL-ORG-MICRO-25KG",
+    "slug": "phan-huu-co-vi-sinh-25kg",
+    "title": {
+      "vi": "Phân hữu cơ vi sinh bao 25 kg",
+      "en": "Organic Microbial Fertilizer 25 kg",
+      "ja": "有機微生物肥料 25kg"
+    },
+    "shortDescription": {
+      "vi": "Phân hữu cơ vi sinh cải tạo đất, tăng hệ vi sinh vật có lợi.",
+      "en": "Organic microbial fertilizer that improves soil and boosts beneficial microbes.",
+      "ja": "土壌改良と有益微生物を増やす有機微生物肥料。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://pic.made-in-china.com/8f4j00KykUoquFlMiH/Tools-Hardware1783673193000.jpg",
+        "alt": "Phân hữu cơ vi sinh"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 295000, "compareAtAmount": 330000, "discountPercent": 11 },
+    "inventory": { "quantity": 98, "reserved": 7, "available": 91, "status": "in_stock", "lowStockThreshold": 15 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 10, "step": 1 },
+    "rating": { "average": 4.7, "count": 72 },
+    "soldCount": 380,
+    "attributes": { "origin": "Long An", "weight": "25 kg", "type": "Microbial organic" },
+    "badges": ["verified_seller"],
+    "shipping": { "isFree": false, "estimatedDays": 4 },
+    "status": "active",
+    "href": "#"
+  },
+  {
+    "id": "prod-npk-fertilizer-5kg",
+    "sellerId": "seller-aqua-livestock",
+    "categoryId": "cat-fertilizers-nutrition",
+    "genreId": "genre-npk-fertilizers",
+    "sku": "AL-NPK-16168-5KG",
+    "slug": "phan-npk-16-16-8-5kg",
+    "title": {
+      "vi": "Phân NPK 16-16-8 túi 5 kg",
+      "en": "NPK 16-16-8 Fertilizer 5 kg",
+      "ja": "NPK 16-16-8肥料 5kg"
+    },
+    "shortDescription": {
+      "vi": "Phân bón hỗn hợp cân đối dùng cho rau màu và cây ăn trái.",
+      "en": "Balanced compound fertilizer for vegetables and fruit trees.",
+      "ja": "野菜・果樹向けバランス配合肥料。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://pic.made-in-china.com/8f4j00iFoUZKQICMVG/Furniture1783673271000.jpg",
+        "alt": "Phân NPK túi 5 kg"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 175000, "compareAtAmount": null, "discountPercent": 0 },
+    "inventory": { "quantity": 230, "reserved": 15, "available": 215, "status": "in_stock", "lowStockThreshold": 25 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 15, "step": 1 },
+    "rating": { "average": 4.6, "count": 91 },
+    "soldCount": 612,
+    "attributes": { "formula": "16-16-8", "weight": "5 kg", "usage": "Vegetables and fruit trees" },
+    "badges": ["verified_seller"],
+    "shipping": { "isFree": false, "estimatedDays": 4 },
+    "status": "active",
+    "href": "#"
+  },
+  {
+    "id": "prod-biopesticide-1l",
+    "sellerId": "seller-aqua-livestock",
+    "categoryId": "cat-crop-protection",
+    "genreId": "genre-biopesticides",
+    "sku": "AL-BIO-PEST-1L",
+    "slug": "che-pham-bvtv-sinh-hoc-1l",
+    "title": {
+      "vi": "Chế phẩm BVTV sinh học 1 lít",
+      "en": "Biopesticide Formulation 1 L",
+      "ja": "生物農薬製剤 1L"
+    },
+    "shortDescription": {
+      "vi": "Chế phẩm vi sinh phòng trừ sâu bệnh, an toàn cho môi trường.",
+      "en": "Microbial formulation for pest control, environmentally safe.",
+      "ja": "環境に安全な微生物由来の害虫防除製剤。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://image.made-in-china.com/112f0j10sUYRVSKhOGif/advance-1781693403000.webp",
+        "alt": "Chế phẩm BVTV sinh học"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 89000, "compareAtAmount": 105000, "discountPercent": 15 },
+    "inventory": { "quantity": 165, "reserved": 9, "available": 156, "status": "in_stock", "lowStockThreshold": 20 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 20, "step": 1 },
+    "rating": { "average": 4.5, "count": 108 },
+    "soldCount": 740,
+    "attributes": { "origin": "Long An", "volume": "1 L", "type": "Microbial" },
+    "badges": ["new", "verified_seller"],
+    "shipping": { "isFree": true, "estimatedDays": 3 },
+    "status": "active",
+    "href": "#"
+  },
+  {
+    "id": "prod-centrifugal-water-pump",
+    "sellerId": "seller-agri-machinery",
+    "categoryId": "cat-agricultural-machinery",
+    "genreId": "genre-pumps-irrigation",
+    "sku": "AM-PUMP-CF-15KW",
+    "slug": "may-bom-ly-tam-tuoi-tieu-15kw",
+    "title": {
+      "vi": "Máy bơm ly tâm tưới tiêu 1,5 kW",
+      "en": "1.5 kW Centrifugal Irrigation Pump",
+      "ja": "1.5kW灌漑用遠心ポンプ"
+    },
+    "shortDescription": {
+      "vi": "Máy bơm nước thân gang chuyên dùng cho tưới tiêu nông nghiệp.",
+      "en": "Cast-iron water pump specifically designed for agricultural irrigation.",
+      "ja": "農業灌漑専用の鋳鉄製ポンプ。"
+    },
+    "images": [
+      {
+        "id": "img-main",
+        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/industrial-equipment-components.jpg",
+        "alt": "Máy bơm ly tâm tưới tiêu"
+      }
+    ],
+    "price": { "currency": "VND", "amount": 3890000, "compareAtAmount": 4250000, "discountPercent": 8 },
+    "inventory": { "quantity": 21, "reserved": 2, "available": 19, "status": "low_stock", "lowStockThreshold": 5 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 2, "step": 1 },
+    "rating": { "average": 4.7, "count": 58 },
+    "soldCount": 196,
+    "attributes": { "power": "1.5 kW", "material": "Cast iron", "warranty": "12 months" },
+    "badges": ["verified_seller"],
+    "shipping": { "isFree": false, "estimatedDays": 5 },
+    "status": "active",
+    "href": "#"
+  },
+  {
     "id": "prod-dried-mango-250g",
-    "sellerId": "seller-green-fields",
-    "categoryId": "cat-agriculture-food",
-    "genreId": "genre-processed-food",
-    "sku": "GF-MANGO-DRIED-250",
+    "sellerId": "seller-agro-processing",
+    "categoryId": "cat-processed-agriculture",
+    "genreId": "genre-dried-fruits",
+    "sku": "AP-MANGO-DRIED-250G",
     "slug": "xoai-say-deo-250g",
     "title": {
       "vi": "Xoài sấy dẻo 250 g",
@@ -112,840 +642,25 @@
       "ja": "ソフトドライマンゴー 250g"
     },
     "shortDescription": {
-      "vi": "Xoài chín tự nhiên, vị ngọt dịu, túi khóa kéo.",
-      "en": "Naturally ripened mango with mild sweetness in a resealable bag.",
-      "ja": "自然熟成マンゴーを再封可能な袋に包装。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00PNbGqeulZCiD/Back-to-School1783672900000.jpg",
-        "alt": "Xoài sấy dẻo đóng túi"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 79000,
-      "compareAtAmount": 89000,
-      "discountPercent": 11
-    },
-    "inventory": {
-      "quantity": 310,
-      "reserved": 14,
-      "available": 296,
-      "status": "in_stock",
-      "lowStockThreshold": 25
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 30, "step": 1 },
-    "rating": { "average": 4.7, "count": 198 },
-    "soldCount": 1745,
-    "attributes": {
-      "origin": "Dong Thap",
-      "weight": "250 g",
-      "preservatives": "No"
-    },
-    "badges": ["popular"],
-    "shipping": { "isFree": false, "estimatedDays": 3 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-organic-cotton-tshirt",
-    "sellerId": "seller-viet-style",
-    "categoryId": "cat-apparel-accessories",
-    "genreId": "genre-t-shirts",
-    "sku": "VS-TSHIRT-ORG-001",
-    "slug": "ao-thun-cotton-huu-co",
-    "title": {
-      "vi": "Áo thun cotton hữu cơ",
-      "en": "Organic Cotton T-shirt",
-      "ja": "オーガニックコットンTシャツ"
-    },
-    "shortDescription": {
-      "vi": "Áo thun unisex cotton hữu cơ, phom cơ bản.",
-      "en": "Unisex organic-cotton T-shirt with a regular fit.",
-      "ja": "レギュラーフィットのユニセックス有機綿Tシャツ。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00LnbUqduRZBVH/Yiwu-Market1783672925000.jpg",
-        "alt": "Áo thun cotton hữu cơ"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 229000,
-      "compareAtAmount": 279000,
-      "discountPercent": 18
-    },
-    "inventory": {
-      "quantity": 260,
-      "reserved": 22,
-      "available": 238,
-      "status": "in_stock",
-      "lowStockThreshold": 25
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 8, "step": 1 },
-    "rating": { "average": 4.8, "count": 524 },
-    "soldCount": 3975,
-    "attributes": {
-      "material": "Organic cotton",
-      "fit": "Regular",
-      "gender": "Unisex"
-    },
-    "badges": ["best_seller"],
-    "shipping": { "isFree": true, "estimatedDays": 2 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-kids-rain-jacket",
-    "sellerId": "seller-viet-style",
-    "categoryId": "cat-apparel-accessories",
-    "genreId": "genre-children-clothing",
-    "sku": "VS-KIDS-JACKET-RAIN",
-    "slug": "ao-khoac-chong-nuoc-tre-em",
-    "title": {
-      "vi": "Áo khoác chống nước trẻ em",
-      "en": "Kids Waterproof Jacket",
-      "ja": "子供用防水ジャケット"
-    },
-    "shortDescription": {
-      "vi": "Áo khoác nhẹ có mũ, phù hợp mùa mưa.",
-      "en": "Lightweight hooded jacket for rainy weather.",
-      "ja": "雨天向けの軽量フード付きジャケット。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bNkGoVgFfBiH/Fitness-Equipment1783673069000.jpg",
-        "alt": "Áo khoác chống nước trẻ em"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 319000,
-      "compareAtAmount": 369000,
-      "discountPercent": 14
-    },
-    "inventory": {
-      "quantity": 96,
-      "reserved": 8,
-      "available": 88,
-      "status": "in_stock",
-      "lowStockThreshold": 15
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 5, "step": 1 },
-    "rating": { "average": 4.6, "count": 132 },
-    "soldCount": 684,
-    "attributes": {
-      "material": "Polyester",
-      "ageRange": "4-10 years",
-      "waterproof": "Yes"
-    },
-    "badges": ["new"],
-    "shipping": { "isFree": true, "estimatedDays": 2 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-rattan-storage-basket",
-    "sellerId": "seller-craft-village",
-    "categoryId": "cat-arts-crafts",
-    "genreId": "genre-bamboo-rattan",
-    "sku": "CV-RATTAN-BASKET-M",
-    "slug": "gio-may-luu-tru-trung",
-    "title": {
-      "vi": "Giỏ mây lưu trữ cỡ trung",
-      "en": "Medium Rattan Storage Basket",
-      "ja": "中型ラタン収納バスケット"
-    },
-    "shortDescription": {
-      "vi": "Giỏ đan thủ công từ mây tự nhiên.",
-      "en": "Handwoven basket made from natural rattan.",
-      "ja": "天然ラタンを手編みした収納かご。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Gifts-Sports.jpg",
-        "alt": "Giỏ mây đan thủ công"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 285000,
-      "compareAtAmount": 320000,
-      "discountPercent": 11
-    },
-    "inventory": {
-      "quantity": 74,
-      "reserved": 4,
-      "available": 70,
-      "status": "in_stock",
-      "lowStockThreshold": 10
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 10, "step": 1 },
-    "rating": { "average": 4.9, "count": 87 },
-    "soldCount": 446,
-    "attributes": {
-      "material": "Natural rattan",
-      "size": "32 x 24 x 20 cm",
-      "handmade": "Yes"
-    },
-    "badges": ["handmade", "local_product"],
-    "shipping": { "isFree": false, "estimatedDays": 4 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-ceramic-flower-vase",
-    "sellerId": "seller-craft-village",
-    "categoryId": "cat-arts-crafts",
-    "genreId": "genre-ceramics",
-    "sku": "CV-CERAMIC-VASE-01",
-    "slug": "binh-hoa-gom-men-trang",
-    "title": {
-      "vi": "Bình hoa gốm men trắng",
-      "en": "White Glazed Ceramic Vase",
-      "ja": "白釉陶器花瓶"
-    },
-    "shortDescription": {
-      "vi": "Bình gốm thủ công kiểu dáng tối giản.",
-      "en": "Minimalist handcrafted ceramic vase.",
-      "ja": "ミニマルな手作り陶器花瓶。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00WybGqrgPHMlD/Gifts-Festival1783672954000.jpg",
-        "alt": "Bình hoa gốm men trắng"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 349000,
-      "compareAtAmount": null,
-      "discountPercent": 0
-    },
-    "inventory": {
-      "quantity": 42,
-      "reserved": 2,
-      "available": 40,
-      "status": "in_stock",
-      "lowStockThreshold": 8
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 4, "step": 1 },
-    "rating": { "average": 4.8, "count": 64 },
-    "soldCount": 271,
-    "attributes": {
-      "material": "Ceramic",
-      "height": "28 cm",
-      "handmade": "Yes"
-    },
-    "badges": ["handmade"],
-    "shipping": { "isFree": true, "estimatedDays": 4 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-motorcycle-brake-pads",
-    "sellerId": "seller-industry-pro",
-    "categoryId": "cat-auto-parts",
-    "genreId": "genre-brake-systems",
-    "sku": "IP-MOTO-BRAKE-125",
-    "slug": "bo-ma-phanh-xe-may-125cc",
-    "title": {
-      "vi": "Bộ má phanh xe máy 125 cc",
-      "en": "125 cc Motorcycle Brake Pads",
-      "ja": "125cc二輪車用ブレーキパッド"
-    },
-    "shortDescription": {
-      "vi": "Má phanh gốm ít bụi, độ bền cao.",
-      "en": "Low-dust ceramic brake pads with high durability.",
-      "ja": "低ダストで高耐久のセラミックブレーキパッド。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bNoYqszJkvVD/Motorcycle1783673092000.jpg",
-        "alt": "Bộ má phanh xe máy"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 145000,
-      "compareAtAmount": 169000,
-      "discountPercent": 14
-    },
-    "inventory": {
-      "quantity": 155,
-      "reserved": 7,
-      "available": 148,
-      "status": "in_stock",
-      "lowStockThreshold": 20
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 10, "step": 1 },
-    "rating": { "average": 4.7, "count": 219 },
-    "soldCount": 1118,
-    "attributes": {
-      "material": "Ceramic compound",
-      "compatibility": "Common 110-125 cc",
-      "warranty": "6 months"
-    },
-    "badges": ["verified_seller"],
-    "shipping": { "isFree": false, "estimatedDays": 3 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-leather-backpack",
-    "sellerId": "seller-viet-style",
-    "categoryId": "cat-bags-boxes",
-    "genreId": "genre-backpacks",
-    "sku": "VS-BACKPACK-LEATHER-15",
-    "slug": "ba-lo-da-ngan-laptop-15-inch",
-    "title": {
-      "vi": "Ba lô da ngăn laptop 15 inch",
-      "en": "15-inch Leather Laptop Backpack",
-      "ja": "15インチPC用レザーバックパック"
-    },
-    "shortDescription": {
-      "vi": "Ba lô chống xước với ngăn laptop có đệm.",
-      "en": "Scratch-resistant backpack with a padded laptop compartment.",
-      "ja": "クッション付きPC収納を備えた耐傷バックパック。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/bag.jpg",
-        "alt": "Ba lô da có ngăn laptop"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 649000,
-      "compareAtAmount": 749000,
-      "discountPercent": 13
-    },
-    "inventory": {
-      "quantity": 68,
-      "reserved": 5,
-      "available": 63,
-      "status": "in_stock",
-      "lowStockThreshold": 10
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 3, "step": 1 },
-    "rating": { "average": 4.8, "count": 176 },
-    "soldCount": 823,
-    "attributes": {
-      "material": "PU leather",
-      "capacity": "22 L",
-      "laptopSize": "15 inch"
-    },
-    "badges": ["popular"],
-    "shipping": { "isFree": true, "estimatedDays": 2 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-npk-fertilizer-5kg",
-    "sellerId": "seller-green-fields",
-    "categoryId": "cat-chemicals",
-    "genreId": "genre-fertilizers",
-    "sku": "GF-NPK-16168-5KG",
-    "slug": "phan-bon-npk-16-16-8-5kg",
-    "title": {
-      "vi": "Phân bón NPK 16-16-8 túi 5 kg",
-      "en": "NPK 16-16-8 Fertilizer 5 kg",
-      "ja": "NPK 16-16-8肥料 5kg"
-    },
-    "shortDescription": {
-      "vi": "Phân bón hỗn hợp dùng cho rau màu và cây ăn trái.",
-      "en": "Compound fertilizer for vegetables and fruit trees.",
-      "ja": "野菜・果樹向け複合肥料。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00SOoUkyzrfBVD/Solar-Renewable-Energy1783673220000.jpg",
-        "alt": "Phân bón NPK túi 5 kg"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 175000,
-      "compareAtAmount": null,
-      "discountPercent": 0
-    },
-    "inventory": {
-      "quantity": 230,
-      "reserved": 15,
-      "available": 215,
-      "status": "in_stock",
-      "lowStockThreshold": 25
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 15, "step": 1 },
-    "rating": { "average": 4.6, "count": 91 },
-    "soldCount": 612,
-    "attributes": {
-      "formula": "16-16-8",
-      "weight": "5 kg",
-      "usage": "Vegetables and fruit trees"
-    },
-    "badges": ["verified_seller"],
-    "shipping": { "isFree": false, "estimatedDays": 4 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-monitor-24-fhd",
-    "sellerId": "seller-tech-hub",
-    "categoryId": "cat-computers",
-    "genreId": "genre-monitors",
-    "sku": "TH-MONITOR-24FHD-100",
-    "slug": "man-hinh-24-inch-full-hd-100hz",
-    "title": {
-      "vi": "Màn hình 24 inch Full HD 100 Hz",
-      "en": "24-inch Full HD 100 Hz Monitor",
-      "ja": "24インチ フルHD 100Hzモニター"
-    },
-    "shortDescription": {
-      "vi": "Tấm nền IPS, viền mỏng, hỗ trợ HDMI.",
-      "en": "IPS panel with slim bezels and HDMI support.",
-      "ja": "薄型ベゼル、HDMI対応のIPSパネル。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00lnoGcbpJrMiH/3C-Electronics1783672988000.jpg",
-        "alt": "Màn hình máy tính 24 inch"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 2690000,
-      "compareAtAmount": 2990000,
-      "discountPercent": 10
-    },
-    "inventory": {
-      "quantity": 38,
-      "reserved": 3,
-      "available": 35,
-      "status": "in_stock",
-      "lowStockThreshold": 8
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 3, "step": 1 },
-    "rating": { "average": 4.7, "count": 308 },
-    "soldCount": 927,
-    "attributes": {
-      "panel": "IPS",
-      "resolution": "1920 x 1080",
-      "refreshRate": "100 Hz"
-    },
-    "badges": ["official_store"],
-    "shipping": { "isFree": true, "estimatedDays": 2 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-wifi6-router",
-    "sellerId": "seller-tech-hub",
-    "categoryId": "cat-computers",
-    "genreId": "genre-network-equipment",
-    "sku": "TH-ROUTER-WIFI6-AX1800",
-    "slug": "bo-phat-wifi-6-ax1800",
-    "title": {
-      "vi": "Bộ phát Wi-Fi 6 AX1800",
-      "en": "AX1800 Wi-Fi 6 Router",
-      "ja": "AX1800 Wi-Fi 6ルーター"
-    },
-    "shortDescription": {
-      "vi": "Router băng tần kép cho căn hộ và văn phòng nhỏ.",
-      "en": "Dual-band router for apartments and small offices.",
-      "ja": "住宅・小規模オフィス向けデュアルバンドルーター。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bykYcRpqbBVP/Small-Appliances1783673046000.jpg",
-        "alt": "Bộ phát Wi-Fi 6"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 1290000,
-      "compareAtAmount": 1490000,
-      "discountPercent": 13
-    },
-    "inventory": {
-      "quantity": 57,
-      "reserved": 6,
-      "available": 51,
-      "status": "in_stock",
-      "lowStockThreshold": 10
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 4, "step": 1 },
-    "rating": { "average": 4.6, "count": 147 },
-    "soldCount": 518,
-    "attributes": {
-      "standard": "Wi-Fi 6",
-      "speed": "AX1800",
-      "bands": "Dual band"
-    },
-    "badges": ["official_store"],
-    "shipping": { "isFree": true, "estimatedDays": 2 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-led-ceiling-light",
-    "sellerId": "seller-industry-pro",
-    "categoryId": "cat-construction-decoration",
-    "genreId": "genre-lighting",
-    "sku": "IP-LED-CEILING-24W",
-    "slug": "den-led-op-tran-24w",
-    "title": {
-      "vi": "Đèn LED ốp trần 24 W",
-      "en": "24 W LED Ceiling Light",
-      "ja": "24W LEDシーリングライト"
-    },
-    "shortDescription": {
-      "vi": "Đèn ánh sáng trung tính, tiết kiệm điện.",
-      "en": "Energy-saving ceiling light with neutral white output.",
-      "ja": "昼白色の省エネシーリングライト。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Lights-Construction.jpg",
-        "alt": "Đèn LED ốp trần"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 329000,
-      "compareAtAmount": 379000,
-      "discountPercent": 13
-    },
-    "inventory": {
-      "quantity": 124,
-      "reserved": 11,
-      "available": 113,
-      "status": "in_stock",
-      "lowStockThreshold": 15
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 12, "step": 1 },
-    "rating": { "average": 4.7, "count": 203 },
-    "soldCount": 1476,
-    "attributes": {
-      "power": "24 W",
-      "colorTemperature": "4000 K",
-      "lifetime": "30000 hours"
-    },
-    "badges": ["energy_saving"],
-    "shipping": { "isFree": true, "estimatedDays": 3 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-smart-watch-s2",
-    "sellerId": "seller-tech-hub",
-    "categoryId": "cat-consumer-electronics",
-    "genreId": "genre-smart-wearables",
-    "sku": "TH-WATCH-S2-BLK",
-    "slug": "dong-ho-thong-minh-s2",
-    "title": {
-      "vi": "Đồng hồ thông minh S2",
-      "en": "S2 Smart Watch",
-      "ja": "S2スマートウォッチ"
-    },
-    "shortDescription": {
-      "vi": "Theo dõi vận động, nhịp tim và thông báo điện thoại.",
-      "en": "Activity, heart-rate and phone notification tracking.",
-      "ja": "運動、心拍、スマートフォン通知を管理。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10jYUfhlZERGiR/advance-1781693216000.webp",
-        "alt": "Đồng hồ thông minh S2"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 1190000,
-      "compareAtAmount": 1490000,
-      "discountPercent": 20
-    },
-    "inventory": {
-      "quantity": 83,
-      "reserved": 9,
-      "available": 74,
-      "status": "in_stock",
-      "lowStockThreshold": 12
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 3, "step": 1 },
-    "rating": { "average": 4.5, "count": 412 },
-    "soldCount": 1851,
-    "attributes": {
-      "screen": "1.8 inch",
-      "waterResistance": "IP68",
-      "batteryLife": "7 days"
-    },
-    "badges": ["sale", "official_store"],
-    "shipping": { "isFree": true, "estimatedDays": 2 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-bluetooth-speaker-mini",
-    "sellerId": "seller-tech-hub",
-    "categoryId": "cat-consumer-electronics",
-    "genreId": "genre-audio-equipment",
-    "sku": "TH-SPEAKER-BT-MINI",
-    "slug": "loa-bluetooth-mini-chong-nuoc",
-    "title": {
-      "vi": "Loa Bluetooth mini chống nước",
-      "en": "Mini Waterproof Bluetooth Speaker",
-      "ja": "防水ミニBluetoothスピーカー"
-    },
-    "shortDescription": {
-      "vi": "Loa di động nhỏ gọn, thời lượng pin 10 giờ.",
-      "en": "Compact portable speaker with 10-hour battery life.",
-      "ja": "10時間再生の小型ポータブルスピーカー。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00KykUoquFlMiH/Tools-Hardware1783673193000.jpg",
-        "alt": "Loa Bluetooth mini"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 459000,
-      "compareAtAmount": 529000,
-      "discountPercent": 13
-    },
-    "inventory": {
-      "quantity": 117,
-      "reserved": 8,
-      "available": 109,
-      "status": "in_stock",
-      "lowStockThreshold": 15
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 5, "step": 1 },
-    "rating": { "average": 4.7, "count": 338 },
-    "soldCount": 2126,
-    "attributes": {
-      "connection": "Bluetooth 5.3",
-      "waterResistance": "IPX6",
-      "batteryLife": "10 hours"
-    },
-    "badges": ["popular"],
-    "shipping": { "isFree": true, "estimatedDays": 2 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-fabric-sofa-3-seat",
-    "sellerId": "seller-home-living",
-    "categoryId": "cat-furniture",
-    "genreId": "genre-living-room-furniture",
-    "sku": "HL-SOFA-FABRIC-3S",
-    "slug": "ghe-sofa-vai-ba-cho",
-    "title": {
-      "vi": "Ghế sofa vải ba chỗ",
-      "en": "Three-seat Fabric Sofa",
-      "ja": "3人掛けファブリックソファ"
-    },
-    "shortDescription": {
-      "vi": "Sofa khung gỗ, đệm mút đàn hồi cao.",
-      "en": "Wood-frame sofa with high-resilience foam cushions.",
-      "ja": "木製フレームと高反発クッションのソファ。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iFoUZKQICMVG/Furniture1783673271000.jpg",
-        "alt": "Ghế sofa vải ba chỗ"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 7490000,
-      "compareAtAmount": 8290000,
-      "discountPercent": 10
-    },
-    "inventory": {
-      "quantity": 12,
-      "reserved": 1,
-      "available": 11,
-      "status": "low_stock",
-      "lowStockThreshold": 12
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 1, "step": 1 },
-    "rating": { "average": 4.8, "count": 73 },
-    "soldCount": 184,
-    "attributes": {
-      "material": "Fabric and wood",
-      "seats": "3",
-      "width": "210 cm"
-    },
-    "badges": ["made_to_order"],
-    "shipping": { "isFree": true, "estimatedDays": 7 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-blood-pressure-monitor",
-    "sellerId": "seller-tech-hub",
-    "categoryId": "cat-health-medicine",
-    "genreId": "genre-health-monitoring",
-    "sku": "TH-HEALTH-BP-A1",
-    "slug": "may-do-huyet-ap-tu-dong-a1",
-    "title": {
-      "vi": "Máy đo huyết áp tự động A1",
-      "en": "A1 Automatic Blood Pressure Monitor",
-      "ja": "A1自動血圧計"
-    },
-    "shortDescription": {
-      "vi": "Máy đo bắp tay, lưu 120 kết quả cho hai người dùng.",
-      "en": "Upper-arm monitor storing 120 readings for two users.",
-      "ja": "2人分120件を保存できる上腕式血圧計。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10sUYRVSKhOGif/advance-1781693403000.webp",
-        "alt": "Máy đo huyết áp tự động"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 890000,
-      "compareAtAmount": 990000,
-      "discountPercent": 10
-    },
-    "inventory": {
-      "quantity": 49,
-      "reserved": 4,
-      "available": 45,
-      "status": "in_stock",
-      "lowStockThreshold": 10
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 3, "step": 1 },
-    "rating": { "average": 4.8, "count": 266 },
-    "soldCount": 1021,
-    "attributes": {
-      "measurementSite": "Upper arm",
-      "memory": "2 x 120",
-      "power": "4 AA batteries"
-    },
-    "badges": ["verified_seller"],
-    "shipping": { "isFree": true, "estimatedDays": 2 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-centrifugal-water-pump",
-    "sellerId": "seller-industry-pro",
-    "categoryId": "cat-industrial-equipment",
-    "genreId": "genre-pumps",
-    "sku": "IP-PUMP-CF-15KW",
-    "slug": "may-bom-ly-tam-15kw",
-    "title": {
-      "vi": "Máy bơm ly tâm 1,5 kW",
-      "en": "1.5 kW Centrifugal Water Pump",
-      "ja": "1.5kW遠心ポンプ"
-    },
-    "shortDescription": {
-      "vi": "Máy bơm nước thân gang dùng cho tưới tiêu và dân dụng.",
-      "en": "Cast-iron water pump for irrigation and household use.",
-      "ja": "灌漑・家庭用の鋳鉄製ポンプ。"
-    },
-    "images": [
-      {
-        "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/industrial-equipment-components.jpg",
-        "alt": "Máy bơm ly tâm 1,5 kW"
-      }
-    ],
-    "price": {
-      "currency": "VND",
-      "amount": 3890000,
-      "compareAtAmount": 4250000,
-      "discountPercent": 8
-    },
-    "inventory": {
-      "quantity": 21,
-      "reserved": 2,
-      "available": 19,
-      "status": "in_stock",
-      "lowStockThreshold": 5
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 2, "step": 1 },
-    "rating": { "average": 4.7, "count": 58 },
-    "soldCount": 196,
-    "attributes": {
-      "power": "1.5 kW",
-      "material": "Cast iron",
-      "warranty": "12 months"
-    },
-    "badges": ["verified_seller"],
-    "shipping": { "isFree": false, "estimatedDays": 5 },
-    "status": "active",
-    "href": "#"
-  },
-  {
-    "id": "prod-industrial-electric-motor",
-    "sellerId": "seller-industry-pro",
-    "categoryId": "cat-industrial-equipment",
-    "genreId": "genre-motors",
-    "sku": "IP-MOTOR-3P-22KW",
-    "slug": "dong-co-dien-ba-pha-22kw",
-    "title": {
-      "vi": "Động cơ điện ba pha 2,2 kW",
-      "en": "2.2 kW Three-phase Electric Motor",
-      "ja": "2.2kW三相電動機"
-    },
-    "shortDescription": {
-      "vi": "Động cơ hiệu suất cao cho máy móc công nghiệp.",
-      "en": "High-efficiency motor for industrial machinery.",
-      "ja": "産業機械向け高効率モーター。"
+      "vi": "Xoài chín tự nhiên sấy dẻo, vị ngọt dịu, túi khóa kéo.",
+      "en": "Naturally ripened soft-dried mango with mild sweetness in a resealable bag.",
+      "ja": "自然熟成のソフトドライマンゴー、再封可能袋入り。"
     },
     "images": [
       {
         "id": "img-main",
         "url": "https://image.made-in-china.com/112f0j10SRUYifZDRflG/advance-1781692728000.webp",
-        "alt": "Động cơ điện ba pha"
+        "alt": "Xoài sấy dẻo"
       }
     ],
-    "price": {
-      "currency": "VND",
-      "amount": 5290000,
-      "compareAtAmount": null,
-      "discountPercent": 0
-    },
-    "inventory": {
-      "quantity": 17,
-      "reserved": 1,
-      "available": 16,
-      "status": "in_stock",
-      "lowStockThreshold": 4
-    },
-    "purchase": { "minQuantity": 1, "maxQuantity": 2, "step": 1 },
-    "rating": { "average": 4.9, "count": 41 },
-    "soldCount": 122,
-    "attributes": {
-      "power": "2.2 kW",
-      "voltage": "380 V",
-      "efficiencyClass": "IE3"
-    },
-    "badges": ["industrial_grade"],
-    "shipping": { "isFree": false, "estimatedDays": 5 },
+    "price": { "currency": "VND", "amount": 79000, "compareAtAmount": 89000, "discountPercent": 11 },
+    "inventory": { "quantity": 310, "reserved": 14, "available": 296, "status": "in_stock", "lowStockThreshold": 25 },
+    "purchase": { "minQuantity": 1, "maxQuantity": 30, "step": 1 },
+    "rating": { "average": 4.7, "count": 198 },
+    "soldCount": 1745,
+    "attributes": { "origin": "Dong Thap", "weight": "250 g", "preservatives": "No" },
+    "badges": ["popular"],
+    "shipping": { "isFree": false, "estimatedDays": 3 },
     "status": "active",
     "href": "#"
   }

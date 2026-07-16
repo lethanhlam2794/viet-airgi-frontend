@@ -40,9 +40,33 @@ function validate(data) {
   const productIds = uniqueIds(data.products, 'products')
   const genresById = new Map(data.genres.map((genre) => [genre.id, genre]))
 
+  if (data.categories.length !== 12) {
+    throw new Error(`Expected 12 categories, got ${data.categories.length}`)
+  }
+  if (data.genres.length !== 36) {
+    throw new Error(`Expected 36 genres, got ${data.genres.length}`)
+  }
+  if (data.products.length !== 19) {
+    throw new Error(`Expected 19 products, got ${data.products.length}`)
+  }
+  if (data.sellers.length !== 6) {
+    throw new Error(`Expected 6 sellers, got ${data.sellers.length}`)
+  }
+  if (data.banners.length !== 3) {
+    throw new Error(`Expected 3 banners, got ${data.banners.length}`)
+  }
+
+  const genresPerCategory = new Map()
   for (const genre of data.genres) {
     if (!categoryIds.has(genre.categoryId)) {
       throw new Error(`Genre ${genre.id} references unknown category ${genre.categoryId}`)
+    }
+    if (!genre.isActive) continue
+    genresPerCategory.set(genre.categoryId, (genresPerCategory.get(genre.categoryId) ?? 0) + 1)
+  }
+  for (const [categoryId, count] of genresPerCategory) {
+    if (count !== 3) {
+      throw new Error(`Category ${categoryId} has ${count} active genres, expected 3`)
     }
   }
 
@@ -68,15 +92,66 @@ function validate(data) {
     }
   }
 
-  for (const section of Object.values(data.homeSections)) {
+  function validateSectionProductIds(section, label) {
     for (const productId of section.productIds) {
       if (!productIds.has(productId)) {
-        throw new Error(`Section ${section.id} references unknown product ${productId}`)
+        throw new Error(`Section ${label} references unknown product ${productId}`)
       }
     }
     for (const genreId of section.sharedSignals?.genreIds ?? []) {
       if (!genreIds.has(genreId)) {
-        throw new Error(`Section ${section.id} references unknown genre ${genreId}`)
+        throw new Error(`Section ${label} references unknown genre ${genreId}`)
+      }
+    }
+  }
+
+  validateSectionProductIds(data.homeSections.selectedForYou, 'selectedForYou')
+  validateSectionProductIds(data.homeSections.recommendedProducts, 'recommendedProducts')
+  validateSectionProductIds(data.homeSections.recommendationRail, 'recommendationRail')
+
+  if (data.homeSections.heroBenefits) {
+    for (const productId of data.homeSections.heroBenefits.productIds) {
+      if (!productIds.has(productId)) {
+        throw new Error(`heroBenefits references unknown product ${productId}`)
+      }
+    }
+  }
+
+  if (data.homeSections.showcases) {
+    for (const showcase of data.homeSections.showcases) {
+      if (showcase.featureProductId && !productIds.has(showcase.featureProductId)) {
+        throw new Error(`Showcase ${showcase.id} references unknown feature product ${showcase.featureProductId}`)
+      }
+      if (showcase.categoryId && !categoryIds.has(showcase.categoryId)) {
+        throw new Error(`Showcase ${showcase.id} references unknown category ${showcase.categoryId}`)
+      }
+      for (const productId of showcase.productIds) {
+        if (!productIds.has(productId)) {
+          throw new Error(`Showcase ${showcase.id} references unknown product ${productId}`)
+        }
+      }
+    }
+  }
+
+  if (data.homeSections.sourcingSolutions) {
+    for (const group of data.homeSections.sourcingSolutions) {
+      for (const productId of group.productIds) {
+        if (!productIds.has(productId)) {
+          throw new Error(`sourcingSolutions ${group.id} references unknown product ${productId}`)
+        }
+      }
+    }
+  }
+
+  if (data.homeSections.navigation) {
+    for (const categoryId of data.homeSections.navigation.mobileCategoryIds) {
+      if (!categoryIds.has(categoryId)) {
+        throw new Error(`navigation.mobileCategoryIds references unknown category ${categoryId}`)
+      }
+    }
+    for (const categoryId of data.homeSections.navigation.hotCategoryIds) {
+      if (!categoryIds.has(categoryId)) {
+        throw new Error(`navigation.hotCategoryIds references unknown category ${categoryId}`)
       }
     }
   }
