@@ -1,12 +1,12 @@
 {
-  "name": "viet-airgi-storefront",
+  "name": "vietagri-frontend-nextjs",
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@11.11.0",
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/run-next.mjs dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/run-next.mjs start",
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -16,10 +16,15 @@
     "mock:home:generate": "node scripts/generate-home-products.mjs",
     "mock:home:check": "node scripts/generate-home-products.mjs --check",
     "mock:storefront:generate": "node scripts/generate-storefront-mocks.mjs",
-    "mock:storefront:check": "node scripts/generate-storefront-mocks.mjs --check"
+    "mock:storefront:check": "node scripts/generate-storefront-mocks.mjs --check",
+    "pm2:start": "pm2 start npm --name \"vietagri-frontend-nextjs\" -- run start",
+    "pm2:stop": "pm2 stop vietagri-frontend-nextjs",
+    "pm2:restart": "pm2 restart vietagri-frontend-nextjs",
+    "pm2:logs": "pm2 logs vietagri-frontend-nextjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
+    "@next/env": "16.2.10",
     "@reduxjs/toolkit": "^2.9.2",
     "axios": "^1.13.2",
     "clsx": "^2.1.1",
