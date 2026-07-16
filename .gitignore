@@ -12,6 +12,10 @@
 
 # testing
 /coverage
+/test-results/
+
+# local agent configuration
+/.clinerules/
 
 # next.js
 /.next/
