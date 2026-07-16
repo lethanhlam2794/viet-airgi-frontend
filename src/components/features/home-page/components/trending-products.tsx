@@ -31,7 +31,7 @@ export function TrendingProducts({ products }: TrendingProductsProps) {
               href={product.href}
               className="group flex min-w-0 flex-col items-center text-center"
             >
-              <span className="bg-muted relative isolate aspect-square w-full max-w-[136px] overflow-hidden rounded-full">
+              <span className="bg-muted relative isolate aspect-square w-full max-w-[136px] overflow-hidden rounded-lg">
                 <Image
                   src={product.images[0]?.url ?? ''}
                   alt={title}

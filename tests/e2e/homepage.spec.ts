@@ -119,19 +119,17 @@ test.describe('Accessibility and structure', () => {
     await expect(focused).toBeAttached()
   })
 
-  test('all business/product links use href="#"', async ({ page }) => {
+  test('all business/product links use valid routing paths', async ({ page }) => {
     await page.goto('/en')
     const links = page.locator('a')
     const count = await links.count()
 
-    let nonHash = 0
     for (let i = 0; i < count; i++) {
       const href = await links.nth(i).getAttribute('href')
-      if (href && href !== '#' && href !== '#main-content') {
-        nonHash++
+      if (href) {
+        expect(href).toMatch(/^(#|#main-content|\/en|\/en\/products(\?.*)?|\/en\/genres|\/en\/genres#.*)$/)
       }
     }
-    expect(nonHash).toBe(0)
   })
 })
 
@@ -140,15 +138,15 @@ test.describe('Forms and controls', () => {
     await page.setViewportSize(wideViewport)
     await page.goto('/en')
 
-    const apparelCategory = page.getByRole('link', { name: 'Apparel & Accessories' }).first()
-    await apparelCategory.hover()
-    const genreFlyout = page.getByRole('region', { name: 'Apparel & Accessories' })
+    const categoryLink = page.getByRole('link', { name: 'Seeds & Seedlings' }).first()
+    await categoryLink.hover()
+    const genreFlyout = page.getByRole('region', { name: 'Seeds & Seedlings' })
 
     await expect(genreFlyout).toBeVisible()
-    await expect(genreFlyout.getByRole('link', { name: 'T-shirts' })).toBeVisible()
+    await expect(genreFlyout.getByRole('link', { name: 'Rice Seeds' })).toBeVisible()
 
     await page.getByRole('button', { name: 'Show next banner' }).click()
-    await expect(page.getByRole('img', { name: /agriculture and groceries/i })).toBeVisible()
+    await expect(page.getByRole('img', { name: /agriculture and produce/i })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Show banner 2' })).toHaveAttribute(
       'aria-current',
       'true',

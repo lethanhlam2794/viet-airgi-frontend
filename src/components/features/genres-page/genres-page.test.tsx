@@ -84,14 +84,13 @@ describe('GenresPage', () => {
     }
   })
 
-  it('all business links use href="#"', () => {
+  it('all business links point to products list or home', () => {
     renderWithProviders(<GenresPage />)
     const links = screen.getAllByRole('link')
-    const nonHash = links.filter((link) => {
+    for (const link of links) {
       const href = link.getAttribute('href')
-      return href && href !== '#'
-    })
-    expect(nonHash).toHaveLength(0)
+      expect(href).toMatch(/^\/en(\/products(\?.*)?)?$/)
+    }
   })
 
   it('sections are ordered correctly', () => {

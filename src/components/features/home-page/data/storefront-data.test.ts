@@ -9,6 +9,7 @@ import {
 import {
   createPlaceholderImageUrl,
   getActiveSortedCategories,
+  getActiveStorefrontProducts,
   getGenresByCategoryId,
   resolveStorefrontProducts,
   storefrontCategories,
@@ -77,6 +78,18 @@ describe('storefront mock integration', () => {
   it('provides carousel banners from the same generated fixture', () => {
     expect(storefrontBanners).toHaveLength(3)
     expect(storefrontBanners.every((banner) => banner.href === '#')).toBe(true)
+  })
+
+  it('resolves active storefront products as copied array with placeholder images', () => {
+    const products = getActiveStorefrontProducts()
+    expect(products).toHaveLength(21)
+    expect(products.every((p) => p.status === 'active')).toBe(true)
+    expect(products[0]).not.toBe(storefrontProducts[0])
+    
+    const { images, ...pRest } = products[0]
+    const { images: mockImages, ...mockRest } = storefrontProducts[0]
+    expect(pRest).toEqual(mockRest)
+    expect(images[0].url).toContain('https://placehold.co/')
   })
 })
 

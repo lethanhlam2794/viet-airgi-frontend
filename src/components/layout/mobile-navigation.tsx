@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useCallback } from 'react'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { X } from 'lucide-react'
 import {
   getLocalizedStorefrontText,
@@ -16,11 +16,16 @@ interface MobileNavigationProps {
 
 export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
   const locale = useLocale()
+  const t = useTranslations('header')
   const drawerRef = useRef<HTMLDivElement>(null)
   const categoryIds = getMobileCategoryIds()
   const categories = categoryIds
     .map((id) => storefrontCategories.find((c) => c.id === id))
-    .filter((c) => c !== undefined)
+    .filter((c): c is typeof storefrontCategories[number] => c !== undefined)
+    .map((c) => ({
+      ...c,
+      href: `/${locale}/genres#category-${c.id}`,
+    }))
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -62,7 +67,13 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
         className="bg-surface animate-in slide-in-from-left fixed inset-y-0 left-0 w-72 max-w-[80vw] shadow-lg"
       >
         <div className="border-border flex h-12 items-center justify-between border-b px-4">
-          <span className="text-brand font-bold">Viet Agri</span>
+          <a
+            href={`/${locale}`}
+            className="text-brand font-bold hover:opacity-80 transition-opacity"
+            onClick={onClose}
+          >
+            Viet Agri
+          </a>
           <button
             type="button"
             onClick={onClose}
@@ -73,6 +84,13 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
           </button>
         </div>
         <nav className="overflow-y-auto py-2" style={{ maxHeight: 'calc(100vh - 3rem)' }}>
+          <a
+            href={`/${locale}/products`}
+            className="text-foreground hover:bg-muted flex h-11 items-center px-4 text-sm font-semibold transition-colors border-b border-neutral-100"
+            onClick={onClose}
+          >
+            {t('products')}
+          </a>
           {categories.map((category) => (
             <a
               key={category.id}

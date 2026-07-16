@@ -12,7 +12,11 @@ export function HotItems() {
   const hotCategoryIds = getHotCategoryIds()
   const categories = hotCategoryIds
     .map((categoryId) => storefrontCategories.find((category) => category.id === categoryId))
-    .filter((category) => category !== undefined)
+    .filter((category): category is typeof storefrontCategories[number] => category !== undefined)
+    .map((category) => ({
+      ...category,
+      href: `/${locale}/genres#category-${category.id}`,
+    }))
 
   return (
     <section className="py-8" aria-labelledby="hot-items-heading">
@@ -26,7 +30,7 @@ export function HotItems() {
               {getLocalizedStorefrontText(category.name, locale)}
             </a>
             <ul className="mt-3 space-y-2">
-              {getGenresByCategoryId(category.id).map((genre) => (
+              {getGenresByCategoryId(category.id, locale).map((genre) => (
                 <li key={genre.id}>
                   <a
                     href={genre.href}

@@ -64,9 +64,9 @@ export function CategorySidebar() {
   const locale = useLocale()
   const t = useTranslations('home')
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null)
-  const categories = getActiveSortedCategories()
+  const categories = getActiveSortedCategories(locale)
   const activeCategory = categories.find((category) => category.id === activeCategoryId)
-  const activeGenres = activeCategory ? getGenresByCategoryId(activeCategory.id) : []
+  const activeGenres = activeCategory ? getGenresByCategoryId(activeCategory.id, locale) : []
 
   function handleBlur(event: FocusEvent<HTMLElement>) {
     if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -119,7 +119,7 @@ export function CategorySidebar() {
         })}
       </ul>
       <a
-        href="#"
+        href={`/${locale}/genres`}
         className="mt-1 inline-flex min-h-9 items-center gap-1 px-2 text-sm font-semibold hover:text-red-600"
       >
         {t('moreCategories')}
@@ -148,7 +148,7 @@ export function CategorySidebar() {
               ))}
             </div>
             <div className="mt-auto border-t border-neutral-200 pt-4">
-              <a href="#" className="text-sm font-bold underline underline-offset-4">
+              <a href={`/${locale}/genres`} className="text-sm font-bold underline underline-offset-4">
                 {t('moreCategories')}
               </a>
               <p className="mt-3 text-sm leading-5 text-neutral-500">

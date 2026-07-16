@@ -116,6 +116,21 @@
     "productAlertDescription": "新製品、値下げ、新着情報をお知らせします。",
     "productAlertCta": "アラートを設定"
   },
+  "productListing": {
+    "breadcrumbHome": "ホーム",
+    "breadcrumbCurrent": "製品",
+    "pageTitle": "農産物",
+    "heroTitle": "よりスマートに調達し、さらなる成長を",
+    "heroDescription": "プレミアムなベトナム農産物と検証済みの卸売サプライヤーをご紹介します。",
+    "heroCta": "今すぐ調達",
+    "buyerInterest": "バイヤーの関心",
+    "bestSelling": "ベストセラー",
+    "highlightedArrivals": "注目の新着",
+    "weeklyTrends": "週刊トレンド",
+    "youMayLike": "あなたへのおすすめ",
+    "moqLabel": "最小注文数: {count}",
+    "soldCount": "{count}件販売"
+  },
   "common": {
     "loading": "読み込み中...",
     "error": "エラーが発生しました",

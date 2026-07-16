@@ -62,7 +62,7 @@ export function HomeBannerCarousel() {
           {getLocalizedStorefrontText(banner.description, locale)}
         </span>
         <a
-          href={banner.href}
+          href={`/${locale}/products`}
           className="bg-brand text-brand-foreground mt-6 inline-flex h-11 w-fit items-center rounded-full px-6 text-sm font-bold shadow-sm transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           {getLocalizedStorefrontText(banner.cta, locale)}

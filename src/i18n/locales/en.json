@@ -116,6 +116,21 @@
     "productAlertDescription": "Stay informed about new products, price drops and fresh arrivals.",
     "productAlertCta": "Set Alert"
   },
+  "productListing": {
+    "breadcrumbHome": "Home",
+    "breadcrumbCurrent": "Products",
+    "pageTitle": "Agricultural Products",
+    "heroTitle": "Source Smarter, Grow Further",
+    "heroDescription": "Discover premium Vietnamese agricultural products and verified wholesale suppliers.",
+    "heroCta": "Source Now",
+    "buyerInterest": "Buyer Interest",
+    "bestSelling": "Best Selling",
+    "highlightedArrivals": "Highlighted Arrivals",
+    "weeklyTrends": "Weekly Trends",
+    "youMayLike": "You May Like",
+    "moqLabel": "Min. Order: {count}",
+    "soldCount": "{count} sold"
+  },
   "common": {
     "loading": "Loading...",
     "error": "An error occurred",

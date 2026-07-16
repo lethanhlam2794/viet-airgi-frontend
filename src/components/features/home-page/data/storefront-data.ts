@@ -21,23 +21,62 @@ export function getLocalizedStorefrontText(copy: LocalizedHomeText, locale: stri
   return copy[supportedLocale]
 }
 
-export function getActiveSortedCategories(): StorefrontCategory[] {
+export function getActiveSortedCategories(locale?: string): StorefrontCategory[] {
   return [...storefrontCategories]
     .filter((c) => c.isActive)
     .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map((c) => {
+      if (!locale) return c
+      return {
+        ...c,
+        href: `/${locale}/genres#category-${c.id}`,
+      }
+    })
 }
 
-export function getGenresByCategoryId(categoryId: string) {
-  return storefrontGenres.filter((genre) => genre.categoryId === categoryId && genre.isActive)
+export function getActiveStorefrontProducts(locale?: string): StorefrontProduct[] {
+  return storefrontProducts
+    .filter((product) => product.status === 'active')
+    .map((product) => {
+      const title = getLocalizedStorefrontText(product.title, locale ?? 'en')
+      return {
+        ...product,
+        images: product.images.map((img, index) => ({
+          ...img,
+          url: createPlaceholderImageUrl(300, 300, `${title} (${index + 1})`, 'product-thumb'),
+        })),
+      }
+    })
+}
+
+export function getGenresByCategoryId(categoryId: string, locale?: string) {
+  const genres = storefrontGenres.filter((genre) => genre.categoryId === categoryId && genre.isActive)
+  if (!locale) return genres
+  return genres.map((g) => ({
+    ...g,
+    href: `/${locale}/genres#genre-${g.id}`,
+  }))
 }
 
 export function getSellerById(sellerId: string): StorefrontSeller | undefined {
   return storefrontSellers.find((seller) => seller.id === sellerId)
 }
 
-export function resolveStorefrontProducts(productIds: readonly string[]): StorefrontProduct[] {
+export function resolveStorefrontProducts(productIds: readonly string[], locale?: string): StorefrontProduct[] {
   const productsById = new Map<string, StorefrontProduct>(
-    storefrontProducts.map((product) => [product.id, product]),
+    storefrontProducts.map((product) => {
+      const title = getLocalizedStorefrontText(product.title, locale ?? 'en')
+      return [
+        product.id,
+        {
+          ...product,
+          images: product.images.map((img, index) => ({
+            ...img,
+            url: createPlaceholderImageUrl(300, 300, `${title} (${index + 1})`, 'product-thumb'),
+          })),
+        },
+      ]
+    }),
   )
   return productIds
     .map((productId) => productsById.get(productId))

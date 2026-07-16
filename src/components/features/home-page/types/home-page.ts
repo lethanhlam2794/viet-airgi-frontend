@@ -14,7 +14,7 @@ export interface StorefrontGenre {
   categoryId: string
   slug: string
   name: LocalizedHomeText
-  href: '#'
+  href: string
   isActive: boolean
 }
 
@@ -24,7 +24,7 @@ export interface StorefrontCategory {
   icon: string
   name: LocalizedHomeText
   description: LocalizedHomeText
-  href: '#'
+  href: string
   isActive: boolean
   sortOrder: number
 }

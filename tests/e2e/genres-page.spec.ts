@@ -146,20 +146,18 @@ test.describe('Responsive behavior', () => {
 })
 
 test.describe('Link contract', () => {
-  test('all business links on genres page use href="#"', async ({ page }) => {
+  test('all business links on genres page use valid routing paths', async ({ page }) => {
     await page.goto('/en/genres')
     const main = page.locator('main')
     const links = main.locator('a')
     const count = await links.count()
 
-    let nonHash = 0
     for (let i = 0; i < count; i++) {
       const href = await links.nth(i).getAttribute('href')
-      if (href && href !== '#') {
-        nonHash++
+      if (href) {
+        expect(href).toMatch(/^(#|\/en|\/en\/products(\?.*)?)$/)
       }
     }
-    expect(nonHash).toBe(0)
   })
 
   test('CTA buttons do not navigate', async ({ page }) => {
@@ -192,7 +190,7 @@ test.describe('Structure and semantics', () => {
 
     const h2s = page.locator('h2')
     const count = await h2s.count()
-    expect(count).toBe(7)
+    expect(count).toBe(8)
   })
 
   test('representative images have alt text', async ({ page }) => {

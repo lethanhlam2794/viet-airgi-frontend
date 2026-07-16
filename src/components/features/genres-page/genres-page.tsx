@@ -16,7 +16,7 @@ export function GenresPage() {
         <nav aria-label="Breadcrumb" className="flex items-center gap-1 py-3">
           <ol className="text-subdued-text flex items-center gap-1 text-xs">
             <li>
-              <a href="#" className="hover:text-brand transition-colors">
+              <a href={`/${locale}`} className="hover:text-brand transition-colors">
                 {t('breadcrumbHome')}
               </a>
             </li>

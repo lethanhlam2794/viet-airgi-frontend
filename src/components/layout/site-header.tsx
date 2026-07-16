@@ -28,7 +28,7 @@ export function SiteHeader() {
             </button>
 
             <a
-              href="#"
+              href={`/${locale}`}
               className="text-brand text-2xl font-extrabold tracking-tight whitespace-nowrap"
             >
               Viet Agri
@@ -124,14 +124,23 @@ export function SiteHeader() {
           className="border-border hidden h-11 items-center justify-between border-t lg:flex"
           aria-label={t('mainNavigation')}
         >
-          <a
-            href={`/${locale}/genres`}
-            className="flex h-full items-center gap-2 text-sm font-medium"
-          >
-            <Menu className="h-4 w-4" aria-hidden="true" />
-            {t('allCategories')}
-            <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          <div className="flex h-full items-center gap-6">
+            <a
+              href={`/${locale}/genres`}
+              className="flex h-full items-center gap-2 text-sm font-medium"
+            >
+              <Menu className="h-4 w-4" aria-hidden="true" />
+              {t('allCategories')}
+              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+
+            <a
+              href={`/${locale}/products`}
+              className="hover:text-brand transition-colors text-sm font-medium flex h-full items-center"
+            >
+              {t('products')}
+            </a>
+          </div>
 
           <div className="text-subdued-text flex h-full items-center gap-7 text-sm">
             <a href="#" className="hover:text-brand flex items-center gap-1 transition-colors">

@@ -116,6 +116,21 @@
     "productAlertDescription": "Luôn cập nhật sản phẩm mới, giảm giá và hàng mới về.",
     "productAlertCta": "Đặt thông báo"
   },
+  "productListing": {
+    "breadcrumbHome": "Trang chủ",
+    "breadcrumbCurrent": "Sản phẩm",
+    "pageTitle": "Sản phẩm Nông nghiệp",
+    "heroTitle": "Tìm nguồn hàng thông minh hơn, phát triển xa hơn",
+    "heroDescription": "Khám phá các sản phẩm nông sản Việt Nam chất lượng cao và các nhà cung cấp bán buôn được xác minh.",
+    "heroCta": "Tìm nguồn hàng ngay",
+    "buyerInterest": "Người mua quan tâm",
+    "bestSelling": "Bán chạy nhất",
+    "highlightedArrivals": "Hàng mới nổi bật",
+    "weeklyTrends": "Xu hướng hàng tuần",
+    "youMayLike": "Có thể bạn thích",
+    "moqLabel": "Đơn tối thiểu: {count}",
+    "soldCount": "Đã bán {count}"
+  },
   "common": {
     "loading": "Đang tải...",
     "error": "Đã xảy ra lỗi",

@@ -66,14 +66,14 @@ describe('HomePage', () => {
     expect(screen.getAllByText(/₫|VND/).length).toBeGreaterThan(0)
   })
 
-  it('blends white product image canvases into circular personalized thumbnails', () => {
+  it('blends white product image canvases into rounded personalized thumbnails', () => {
     renderWithProviders(<HomePage />)
 
     const personalized = screen.getByRole('region', { name: 'Selected for you' })
     const productImage = within(personalized).getByRole('img', { name: 'ST25 Rice 5 kg' })
 
     expect(productImage).toHaveClass('mix-blend-multiply')
-    expect(productImage.parentElement).toHaveClass('isolate', 'rounded-full', 'bg-muted')
+    expect(productImage.parentElement).toHaveClass('isolate', 'rounded-lg', 'bg-muted')
   })
 
   it('renders all section headings in Figma order', () => {

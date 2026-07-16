@@ -1901,6 +1901,125 @@ export const storefrontProducts: StorefrontProduct[] = [
     status: 'active',
     href: '#',
   },
+  {
+    id: 'prod-sweet-potatoes-10kg',
+    sellerId: 'seller-fresh-coop',
+    categoryId: 'cat-fruits-vegetables',
+    genreId: 'genre-roots-tubers',
+    sku: 'FC-SWEETPOTATO-10KG',
+    slug: 'khoai-lang-mat-tui-10kg',
+    title: {
+      vi: 'Khoai lang mật túi 10 kg',
+      en: 'Sweet Potatoes 10 kg Bag',
+      ja: 'さつまいも 10kg袋',
+    },
+    shortDescription: {
+      vi: 'Khoai lang mật Đà Lạt ngọt lịm, dẻo thơm, đóng túi lưới.',
+      en: 'Sweet and soft Da Lat sweet potatoes in a mesh bag.',
+      ja: '甘くて柔らかいダラット産さつまいも。',
+    },
+    images: [
+      {
+        id: 'img-main',
+        url: 'https://placehold.co/300x300.png',
+        alt: 'Sweet Potatoes',
+      },
+    ],
+    price: {
+      currency: 'VND',
+      amount: 150000,
+      compareAtAmount: 180000,
+      discountPercent: 16,
+    },
+    inventory: {
+      quantity: 150,
+      reserved: 5,
+      available: 145,
+      status: 'in_stock',
+      lowStockThreshold: 15,
+    },
+    purchase: {
+      minQuantity: 1,
+      maxQuantity: 10,
+      step: 1,
+    },
+    rating: {
+      average: 4.8,
+      count: 95,
+    },
+    soldCount: 420,
+    attributes: {
+      origin: 'Da Lat',
+      weight: '10 kg',
+    },
+    badges: ['best_seller'],
+    shipping: {
+      isFree: false,
+      estimatedDays: 2,
+    },
+    status: 'active',
+    href: '#',
+  },
+  {
+    id: 'prod-fish-feed-25kg',
+    sellerId: 'seller-feed-coop',
+    categoryId: 'cat-aquaculture',
+    genreId: 'genre-aquaculture-feed',
+    sku: 'FC-FISHFEED-25KG',
+    slug: 'thuc-an-cho-ca-25kg',
+    title: {
+      vi: 'Thức ăn cho cá túi 25 kg',
+      en: 'Aquaculture Fish Feed 25 kg',
+      ja: '養殖魚用飼料 25kg',
+    },
+    shortDescription: {
+      vi: 'Thức ăn hỗn hợp dạng viên cho cá tra, cá điêu hồng, đạm cao.',
+      en: 'High-protein pellet mixed feed for pangasius and red tilapia.',
+      ja: 'パンガシウスとレッドティラピア用の高タンパクペレット混合飼料。',
+    },
+    images: [
+      {
+        id: 'img-main',
+        url: 'https://placehold.co/300x300.png',
+        alt: 'Fish Feed',
+      },
+    ],
+    price: {
+      currency: 'VND',
+      amount: 450000,
+      compareAtAmount: 500000,
+      discountPercent: 10,
+    },
+    inventory: {
+      quantity: 200,
+      reserved: 10,
+      available: 190,
+      status: 'in_stock',
+      lowStockThreshold: 20,
+    },
+    purchase: {
+      minQuantity: 2,
+      maxQuantity: 50,
+      step: 1,
+    },
+    rating: {
+      average: 4.6,
+      count: 75,
+    },
+    soldCount: 310,
+    attributes: {
+      origin: 'Can Tho',
+      weight: '25 kg',
+      protein: '≥ 30%',
+    },
+    badges: ['verified_seller'],
+    shipping: {
+      isFree: true,
+      estimatedDays: 4,
+    },
+    status: 'active',
+    href: '#',
+  },
 ]
 
 export const storefrontHomeSections: StorefrontHomeSections = {
