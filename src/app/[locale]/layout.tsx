@@ -42,9 +42,7 @@ export default async function LocaleLayout({
     <html lang={locale} suppressHydrationWarning>
       <body>
         <NextIntlClientProvider messages={messages}>
-          <ApplicationProviders>
-            <main>{children}</main>
-          </ApplicationProviders>
+          <ApplicationProviders>{children}</ApplicationProviders>
         </NextIntlClientProvider>
       </body>
     </html>

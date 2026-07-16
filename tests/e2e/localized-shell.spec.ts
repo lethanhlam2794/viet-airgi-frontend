@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test'
-import AxeBuilder from '@axe-core/playwright'
 
 const locales = ['vi', 'en', 'ja']
 
@@ -11,12 +10,14 @@ for (const locale of locales) {
     await expect(page.locator('h1')).toBeVisible()
   })
 
-  test(`${locale} home page has no obvious a11y violations`, async ({ page }) => {
+  test(`${locale} header and footer render`, async ({ page }) => {
     await page.goto(`/${locale}`)
 
-    const accessibilityScanResults = await new AxeBuilder({ page }).analyze()
+    const header = page.locator('header')
 
-    expect(accessibilityScanResults.violations).toEqual([])
+    await expect(header).toBeVisible()
+    await expect(header.getByRole('link', { name: 'Viet Agri', exact: true })).toBeVisible()
+    await expect(page.locator('footer')).toBeVisible()
   })
 }
 

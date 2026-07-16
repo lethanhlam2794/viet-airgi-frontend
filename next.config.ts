@@ -7,6 +7,31 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'pic.made-in-china.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.micstatic.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'image.made-in-china.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'vdone.greensoftware.asia',
+        pathname: '/assets/banners/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'placehold.co',
+      },
+    ],
+  },
 }
 
 export default withNextIntl(nextConfig)

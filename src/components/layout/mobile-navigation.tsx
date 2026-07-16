@@ -1,0 +1,92 @@
+'use client'
+
+import { useEffect, useRef, useCallback } from 'react'
+import { X } from 'lucide-react'
+
+const NAV_ITEMS = [
+  'Manufacturing & Processing Machinery',
+  'Consumer Electronics',
+  'Health & Medicine',
+  'Tools & Hardware',
+  'Furniture',
+  'Motorcycle',
+  'Solar & Renewable Energy',
+  '3C Electronics',
+  'Gifts & Sports',
+  'Daily Use',
+]
+
+interface MobileNavigationProps {
+  open: boolean
+  onClose: () => void
+}
+
+export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
+  const drawerRef = useRef<HTMLDivElement>(null)
+
+  const handleKeyDown = useCallback(
+    (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && open) {
+        onClose()
+      }
+    },
+    [open, onClose],
+  )
+
+  useEffect(() => {
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [handleKeyDown])
+
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
+  if (!open) return null
+
+  return (
+    <div
+      className="fixed inset-0 z-50 lg:hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Navigation menu"
+    >
+      <div className="fixed inset-0 bg-black/50" onClick={onClose} aria-hidden="true" />
+      <div
+        ref={drawerRef}
+        className="bg-surface animate-in slide-in-from-left fixed inset-y-0 left-0 w-72 max-w-[80vw] shadow-lg"
+      >
+        <div className="border-border flex h-12 items-center justify-between border-b px-4">
+          <span className="text-brand font-bold">Viet Agri</span>
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md"
+            aria-label="Close menu"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+        <nav className="overflow-y-auto py-2" style={{ maxHeight: 'calc(100vh - 3rem)' }}>
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item}
+              href="#"
+              className="text-foreground hover:bg-muted flex h-11 items-center px-4 text-sm transition-colors"
+              onClick={onClose}
+            >
+              {item}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  )
+}

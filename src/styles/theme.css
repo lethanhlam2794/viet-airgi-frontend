@@ -21,6 +21,17 @@
   --input: 0 0% 89.8%;
   --ring: 0 0% 3.9%;
   --radius: 0.5rem;
+
+  --page-canvas: 0 0% 100%;
+  --surface: 0 0% 100%;
+  --brand: 358 84% 48%;
+  --brand-foreground: 0 0% 100%;
+  --subdued-text: 0 0% 40%;
+  --focus-ring: 220 90% 52%;
+  --section-gap: 1.5rem;
+  --content-max-width: 1440px;
+
+  --home-easy-canvas: 220 14% 92%;
 }
 
 .dark {
@@ -43,6 +54,13 @@
   --border: 0 0% 14.9%;
   --input: 0 0% 14.9%;
   --ring: 0 0% 83.1%;
+
+  --page-canvas: 0 0% 7%;
+  --surface: 0 0% 10%;
+  --brand: 358 84% 48%;
+  --brand-foreground: 0 0% 100%;
+  --subdued-text: 0 0% 55%;
+  --focus-ring: 220 90% 60%;
 }
 
 @theme inline {
@@ -66,4 +84,12 @@
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
   --radius: var(--radius);
+
+  --color-page-canvas: hsl(var(--page-canvas));
+  --color-surface: hsl(var(--surface));
+  --color-brand: hsl(var(--brand));
+  --color-brand-foreground: hsl(var(--brand-foreground));
+  --color-subdued-text: hsl(var(--subdued-text));
+  --color-focus-ring: hsl(var(--focus-ring));
+  --color-home-easy-canvas: hsl(var(--home-easy-canvas));
 }

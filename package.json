@@ -12,13 +12,18 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "mock:home:generate": "node scripts/generate-home-products.mjs",
+    "mock:home:check": "node scripts/generate-home-products.mjs --check",
+    "mock:storefront:generate": "node scripts/generate-storefront-mocks.mjs",
+    "mock:storefront:check": "node scripts/generate-storefront-mocks.mjs --check"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
     "@reduxjs/toolkit": "^2.9.2",
     "axios": "^1.13.2",
     "clsx": "^2.1.1",
+    "lucide-react": "^1.24.0",
     "next": "16.2.10",
     "next-intl": "^4.4.0",
     "next-themes": "^0.4.6",
