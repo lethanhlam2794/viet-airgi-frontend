@@ -83,4 +83,41 @@ describe('normalizeApiError', () => {
     const result = normalizeApiError(error)
     expect(JSON.parse(JSON.stringify(result))).toEqual(result)
   })
+
+  it('extracts code_message from response body', () => {
+    const response = {
+      data: { message: 'Phone already exists', code_message: 'PHONE_ALREADY_EXISTS' },
+      status: 409,
+    } as AxiosResponse
+
+    const error = new AxiosError(
+      'Conflict',
+      'ERR_BAD_REQUEST',
+      undefined,
+      undefined,
+      response,
+    )
+
+    const result = normalizeApiError(error)
+    expect(result.code_message).toBe('PHONE_ALREADY_EXISTS')
+  })
+
+  it('handles response with only code_message and no message', () => {
+    const response = {
+      data: { code_message: 'OTP_INVALID' },
+      status: 400,
+    } as AxiosResponse
+
+    const error = new AxiosError(
+      'Bad Request',
+      'ERR_BAD_REQUEST',
+      undefined,
+      undefined,
+      response,
+    )
+
+    const result = normalizeApiError(error)
+    expect(result.message).toBe('Bad Request')
+    expect(result.code_message).toBe('OTP_INVALID')
+  })
 })

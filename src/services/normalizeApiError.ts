@@ -7,6 +7,7 @@ export function normalizeApiError(error: unknown): ApiError {
       status: error.response?.status ?? 0,
       message: error.response?.data?.message ?? error.message ?? 'Network error',
       code: error.response?.data?.code,
+      code_message: error.response?.data?.code_message,
     }
   }
 

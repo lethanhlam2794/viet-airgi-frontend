@@ -3,6 +3,7 @@
 import { useCallback, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { ChevronDown, FileText, Menu, Search, ShoppingCart, Smartphone, User } from 'lucide-react'
+import { Link } from '@/i18n/navigation'
 import { MobileNavigation } from '@/components/layout/mobile-navigation'
 
 export function SiteHeader() {
@@ -88,14 +89,14 @@ export function SiteHeader() {
               <ShoppingCart className="h-5 w-5" aria-hidden="true" />
             </button>
 
-            <button
-              type="button"
+            <Link
+              href="/login"
               className="flex min-h-11 items-center gap-2 rounded-md px-2 text-xs"
               aria-label={t('account')}
             >
               <User className="h-5 w-5" aria-hidden="true" />
               <span className="hidden lg:inline">{t('account')}</span>
-            </button>
+            </Link>
           </div>
         </div>
 

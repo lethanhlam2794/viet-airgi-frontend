@@ -7,4 +7,5 @@ export const ROUTES = {
   ACCOUNT: '/account',
   LOGIN: '/login',
   REGISTER: '/register',
+  VERIFY_CODE: '/verify-code',
 } as const
