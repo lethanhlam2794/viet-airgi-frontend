@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import prettier from 'prettier'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const SOURCE_DIR = path.resolve(__dirname, '../../mockdata/storefront')
+const SOURCE_DIR = path.resolve(__dirname, '../mockdata/storefront')
 const OUTPUT_PATH = path.resolve(
   __dirname,
   '../src/components/features/home-page/data/storefront-mock.generated.ts',

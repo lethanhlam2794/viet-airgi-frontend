@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-const MOCKDATA_PATH = path.resolve(__dirname, '../../mockdata/products.json')
+const MOCKDATA_PATH = path.resolve(__dirname, '../mockdata/products.json')
 const FIXTURE_PATH = path.resolve(
   __dirname,
   '../src/components/features/home-page/data/home-products.ts',

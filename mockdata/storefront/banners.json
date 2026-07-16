@@ -1,0 +1,86 @@
+[
+  {
+    "id": "marketplace-campaign",
+    "image": "/images/home/banners/hero-12-12.png",
+    "href": "#",
+    "eyebrow": {
+      "vi": "Nguồn hàng Viet Agri",
+      "en": "Viet Agri sourcing",
+      "ja": "Viet Agri ソーシング"
+    },
+    "title": {
+      "vi": "Tìm nguồn thông minh, vươn xa hơn",
+      "en": "Source smarter. Grow further.",
+      "ja": "より賢く調達し、さらに成長する"
+    },
+    "description": {
+      "vi": "Khám phá sản phẩm và cơ hội cung ứng đáng tin cậy cho mọi thị trường.",
+      "en": "Discover products and trusted supply opportunities for every market.",
+      "ja": "あらゆる市場の製品と信頼できる供給機会を見つけましょう。"
+    },
+    "cta": { "vi": "Tìm hiểu thêm", "en": "Explore now", "ja": "詳しく見る" },
+    "alt": {
+      "vi": "Chiến dịch sàn giao dịch Viet Agri",
+      "en": "Viet Agri marketplace campaign",
+      "ja": "Viet Agri マーケットプレイスキャンペーン"
+    },
+    "focalPosition": { "x": 0.5, "y": 0.5 },
+    "tone": "blue"
+  },
+  {
+    "id": "fresh-groceries",
+    "image": "https://vdone.greensoftware.asia/assets/banners/groceries-banner.png",
+    "href": "#",
+    "eyebrow": {
+      "vi": "Nông sản theo mùa",
+      "en": "Seasonal produce",
+      "ja": "旬の農産物"
+    },
+    "title": {
+      "vi": "Nguồn thực phẩm tươi cho mọi thị trường",
+      "en": "Fresh food supply for every market",
+      "ja": "あらゆる市場に新鮮な食品を"
+    },
+    "description": {
+      "vi": "Kết nối trực tiếp với nhà cung cấp nông sản và thực phẩm đáng tin cậy.",
+      "en": "Connect with trusted agriculture and food suppliers.",
+      "ja": "信頼できる農業・食品サプライヤーとつながりましょう。"
+    },
+    "cta": { "vi": "Khám phá ngay", "en": "Discover now", "ja": "今すぐ見る" },
+    "alt": {
+      "vi": "Banner nguồn hàng nông sản và thực phẩm",
+      "en": "Agriculture and groceries sourcing banner",
+      "ja": "農産物・食品調達バナー"
+    },
+    "focalPosition": { "x": 0.62, "y": 0.5 },
+    "tone": "green"
+  },
+  {
+    "id": "health-supply",
+    "image": "https://vdone.greensoftware.asia/assets/banners/health-banner.png",
+    "href": "#",
+    "eyebrow": {
+      "vi": "Chăm sóc sức khỏe",
+      "en": "Healthcare supply",
+      "ja": "ヘルスケア供給"
+    },
+    "title": {
+      "vi": "Thiết bị y tế cho nhu cầu hiện đại",
+      "en": "Healthcare products for modern needs",
+      "ja": "現代のニーズに応える医療製品"
+    },
+    "description": {
+      "vi": "Tìm thiết bị và sản phẩm chăm sóc sức khỏe từ nhà cung cấp phù hợp.",
+      "en": "Find healthcare equipment and products from suitable suppliers.",
+      "ja": "適切なサプライヤーから医療機器・製品を探せます。"
+    },
+    "cta": { "vi": "Xem sản phẩm", "en": "View products", "ja": "製品を見る" },
+    "alt": {
+      "vi": "Banner thiết bị và sản phẩm chăm sóc sức khỏe",
+      "en": "Healthcare equipment and products banner",
+      "ja": "医療機器・製品バナー"
+    },
+    "focalPosition": { "x": 0.7, "y": 0.5 },
+    "tone": "rose"
+  }
+]

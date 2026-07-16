@@ -1,0 +1,210 @@
+[
+  {
+    "id": "cat-agriculture-food",
+    "slug": "agriculture-food",
+    "icon": "wheat",
+    "name": {
+      "vi": "Nông nghiệp & Thực phẩm",
+      "en": "Agriculture & Food",
+      "ja": "農業・食品"
+    },
+    "description": {
+      "vi": "Nông sản, thực phẩm và nguyên liệu theo mùa.",
+      "en": "Produce, food and seasonal ingredients.",
+      "ja": "農産物、食品、季節の原料。"
+    },
+    "href": "#",
+    "isActive": true,
+    "sortOrder": 1
+  },
+  {
+    "id": "cat-apparel-accessories",
+    "slug": "apparel-accessories",
+    "icon": "shirt",
+    "name": {
+      "vi": "Trang phục & Phụ kiện",
+      "en": "Apparel & Accessories",
+      "ja": "衣料・アクセサリー"
+    },
+    "description": {
+      "vi": "Thời trang, giày dép và phụ kiện cá nhân.",
+      "en": "Fashion, footwear and personal accessories.",
+      "ja": "ファッション、履物、個人アクセサリー。"
+    },
+    "href": "#",
+    "isActive": true,
+    "sortOrder": 2
+  },
+  {
+    "id": "cat-arts-crafts",
+    "slug": "arts-crafts",
+    "icon": "palette",
+    "name": {
+      "vi": "Đồ nghệ thuật & Thủ công",
+      "en": "Arts & Crafts",
+      "ja": "美術・工芸品"
+    },
+    "description": {
+      "vi": "Đồ thủ công, trang trí và quà tặng.",
+      "en": "Handicrafts, decor and gifts.",
+      "ja": "工芸品、装飾品、ギフト。"
+    },
+    "href": "#",
+    "isActive": true,
+    "sortOrder": 3
+  },
+  {
+    "id": "cat-auto-parts",
+    "slug": "auto-parts",
+    "icon": "car",
+    "name": {
+      "vi": "Phụ tùng ô tô & xe máy",
+      "en": "Auto & Motorcycle Parts",
+      "ja": "自動車・二輪部品"
+    },
+    "description": {
+      "vi": "Phụ tùng, phụ kiện và dụng cụ bảo dưỡng.",
+      "en": "Parts, accessories and maintenance tools.",
+      "ja": "部品、アクセサリー、整備工具。"
+    },
+    "href": "#",
+    "isActive": true,
+    "sortOrder": 4
+  },
+  {
+    "id": "cat-bags-boxes",
+    "slug": "bags-boxes",
+    "icon": "briefcase",
+    "name": {
+      "vi": "Túi, cặp & hộp",
+      "en": "Bags, Cases & Boxes",
+      "ja": "バッグ・ケース・箱"
+    },
+    "description": {
+      "vi": "Sản phẩm mang theo, đóng gói và lưu trữ.",
+      "en": "Carry, packaging and storage products.",
+      "ja": "携帯、包装、収納製品。"
+    },
+    "href": "#",
+    "isActive": true,
+    "sortOrder": 5
+  },
+  {
+    "id": "cat-chemicals",
+    "slug": "chemicals",
+    "icon": "flask",
+    "name": { "vi": "Hóa chất", "en": "Chemicals", "ja": "化学品" },
+    "description": {
+      "vi": "Hóa chất nông nghiệp và công nghiệp.",
+      "en": "Agricultural and industrial chemicals.",
+      "ja": "農業・工業用化学品。"
+    },
+    "href": "#",
+    "isActive": true,
+    "sortOrder": 6
+  },
+  {
+    "id": "cat-computers",
+    "slug": "computers",
+    "icon": "monitor",
+    "name": {
+      "vi": "Sản phẩm máy tính",
+      "en": "Computer Products",
+      "ja": "コンピューター製品"
+    },
+    "description": {
+      "vi": "Máy tính, linh kiện và thiết bị mạng.",
+      "en": "Computers, components and networking devices.",
+      "ja": "コンピューター、部品、ネットワーク機器。"
+    },
+    "href": "#",
+    "isActive": true,
+    "sortOrder": 7
+  },
+  {
+    "id": "cat-construction-decoration",
+    "slug": "construction-decoration",
+    "icon": "hammer",
+    "name": {
+      "vi": "Xây dựng & Trang trí",
+      "en": "Construction & Decoration",
+      "ja": "建築・装飾"
+    },
+    "description": {
+      "vi": "Vật liệu và thiết bị hoàn thiện công trình.",
+      "en": "Construction materials and finishing equipment.",
+      "ja": "建材と仕上げ設備。"
+    },
+    "href": "#",
+    "isActive": true,
+    "sortOrder": 8
+  },
+  {
+    "id": "cat-consumer-electronics",
+    "slug": "consumer-electronics",
+    "icon": "smartphone",
+    "name": {
+      "vi": "Đồ điện tử tiêu dùng",
+      "en": "Consumer Electronics",
+      "ja": "家電・電子機器"
+    },
+    "description": {
+      "vi": "Thiết bị thông minh, âm thanh và phụ kiện.",
+      "en": "Smart devices, audio and accessories.",
+      "ja": "スマート機器、音響、アクセサリー。"
+    },
+    "href": "#",
+    "isActive": true,
+    "sortOrder": 9
+  },
+  {
+    "id": "cat-furniture",
+    "slug": "furniture",
+    "icon": "sofa",
+    "name": { "vi": "Đồ nội thất", "en": "Furniture", "ja": "家具" },
+    "description": {
+      "vi": "Nội thất gia đình, văn phòng và ngoài trời.",
+      "en": "Home, office and outdoor furniture.",
+      "ja": "家庭、オフィス、屋外用家具。"
+    },
+    "href": "#",
+    "isActive": true,
+    "sortOrder": 10
+  },
+  {
+    "id": "cat-health-medicine",
+    "slug": "health-medicine",
+    "icon": "heart-pulse",
+    "name": {
+      "vi": "Y tế & Sức khỏe",
+      "en": "Health & Medicine",
+      "ja": "医療・健康"
+    },
+    "description": {
+      "vi": "Thiết bị y tế và sản phẩm chăm sóc sức khỏe.",
+      "en": "Medical devices and healthcare products.",
+      "ja": "医療機器とヘルスケア製品。"
+    },
+    "href": "#",
+    "isActive": true,
+    "sortOrder": 11
+  },
+  {
+    "id": "cat-industrial-equipment",
+    "slug": "industrial-equipment",
+    "icon": "factory",
+    "name": {
+      "vi": "Thiết bị & linh kiện công nghiệp",
+      "en": "Industrial Equipment & Components",
+      "ja": "産業機器・部品"
+    },
+    "description": {
+      "vi": "Máy móc, linh kiện và thiết bị tự động hóa.",
+      "en": "Machinery, components and automation equipment.",
+      "ja": "機械、部品、自動化設備。"
+    },
+    "href": "#",
+    "isActive": true,
+    "sortOrder": 12
+  }
+]

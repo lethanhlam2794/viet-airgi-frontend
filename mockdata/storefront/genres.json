@@ -1,0 +1,397 @@
+[
+  {
+    "id": "genre-rice-grains",
+    "categoryId": "cat-agriculture-food",
+    "slug": "rice-grains",
+    "name": { "vi": "Gạo & ngũ cốc", "en": "Rice & Grains", "ja": "米・穀物" },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-coffee-tea",
+    "categoryId": "cat-agriculture-food",
+    "slug": "coffee-tea",
+    "name": {
+      "vi": "Cà phê & trà",
+      "en": "Coffee & Tea",
+      "ja": "コーヒー・茶"
+    },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-processed-food",
+    "categoryId": "cat-agriculture-food",
+    "slug": "processed-food",
+    "name": {
+      "vi": "Thực phẩm chế biến",
+      "en": "Processed Food",
+      "ja": "加工食品"
+    },
+    "href": "#",
+    "isActive": true
+  },
+
+  {
+    "id": "genre-t-shirts",
+    "categoryId": "cat-apparel-accessories",
+    "slug": "t-shirts",
+    "name": { "vi": "Áo thun", "en": "T-shirts", "ja": "Tシャツ" },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-children-clothing",
+    "categoryId": "cat-apparel-accessories",
+    "slug": "children-clothing",
+    "name": {
+      "vi": "Quần áo trẻ em",
+      "en": "Children's Clothing",
+      "ja": "子供服"
+    },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-footwear",
+    "categoryId": "cat-apparel-accessories",
+    "slug": "footwear",
+    "name": { "vi": "Giày dép", "en": "Footwear", "ja": "履物" },
+    "href": "#",
+    "isActive": true
+  },
+
+  {
+    "id": "genre-bamboo-rattan",
+    "categoryId": "cat-arts-crafts",
+    "slug": "bamboo-rattan",
+    "name": {
+      "vi": "Mây tre đan",
+      "en": "Bamboo & Rattan",
+      "ja": "竹・籐製品"
+    },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-ceramics",
+    "categoryId": "cat-arts-crafts",
+    "slug": "ceramics",
+    "name": { "vi": "Gốm sứ", "en": "Ceramics", "ja": "陶磁器" },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-handmade-gifts",
+    "categoryId": "cat-arts-crafts",
+    "slug": "handmade-gifts",
+    "name": {
+      "vi": "Quà tặng thủ công",
+      "en": "Handmade Gifts",
+      "ja": "手作りギフト"
+    },
+    "href": "#",
+    "isActive": true
+  },
+
+  {
+    "id": "genre-brake-systems",
+    "categoryId": "cat-auto-parts",
+    "slug": "brake-systems",
+    "name": {
+      "vi": "Hệ thống phanh",
+      "en": "Brake Systems",
+      "ja": "ブレーキシステム"
+    },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-car-electronics",
+    "categoryId": "cat-auto-parts",
+    "slug": "car-electronics",
+    "name": {
+      "vi": "Điện tử ô tô",
+      "en": "Car Electronics",
+      "ja": "車載電子機器"
+    },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-motorcycle-parts",
+    "categoryId": "cat-auto-parts",
+    "slug": "motorcycle-parts",
+    "name": {
+      "vi": "Phụ tùng xe máy",
+      "en": "Motorcycle Parts",
+      "ja": "二輪車部品"
+    },
+    "href": "#",
+    "isActive": true
+  },
+
+  {
+    "id": "genre-backpacks",
+    "categoryId": "cat-bags-boxes",
+    "slug": "backpacks",
+    "name": { "vi": "Ba lô", "en": "Backpacks", "ja": "バックパック" },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-gift-boxes",
+    "categoryId": "cat-bags-boxes",
+    "slug": "gift-boxes",
+    "name": { "vi": "Hộp quà", "en": "Gift Boxes", "ja": "ギフトボックス" },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-travel-bags",
+    "categoryId": "cat-bags-boxes",
+    "slug": "travel-bags",
+    "name": { "vi": "Túi du lịch", "en": "Travel Bags", "ja": "旅行バッグ" },
+    "href": "#",
+    "isActive": true
+  },
+
+  {
+    "id": "genre-fertilizers",
+    "categoryId": "cat-chemicals",
+    "slug": "fertilizers",
+    "name": { "vi": "Phân bón", "en": "Fertilizers", "ja": "肥料" },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-coatings",
+    "categoryId": "cat-chemicals",
+    "slug": "coatings",
+    "name": {
+      "vi": "Sơn & chất phủ",
+      "en": "Paints & Coatings",
+      "ja": "塗料・コーティング"
+    },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-cleaning-chemicals",
+    "categoryId": "cat-chemicals",
+    "slug": "cleaning-chemicals",
+    "name": {
+      "vi": "Hóa chất làm sạch",
+      "en": "Cleaning Chemicals",
+      "ja": "洗浄剤"
+    },
+    "href": "#",
+    "isActive": true
+  },
+
+  {
+    "id": "genre-monitors",
+    "categoryId": "cat-computers",
+    "slug": "monitors",
+    "name": { "vi": "Màn hình", "en": "Monitors", "ja": "モニター" },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-network-equipment",
+    "categoryId": "cat-computers",
+    "slug": "network-equipment",
+    "name": {
+      "vi": "Thiết bị mạng",
+      "en": "Network Equipment",
+      "ja": "ネットワーク機器"
+    },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-storage-devices",
+    "categoryId": "cat-computers",
+    "slug": "storage-devices",
+    "name": {
+      "vi": "Thiết bị lưu trữ",
+      "en": "Storage Devices",
+      "ja": "ストレージ機器"
+    },
+    "href": "#",
+    "isActive": true
+  },
+
+  {
+    "id": "genre-lighting",
+    "categoryId": "cat-construction-decoration",
+    "slug": "lighting",
+    "name": { "vi": "Chiếu sáng", "en": "Lighting", "ja": "照明" },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-building-materials",
+    "categoryId": "cat-construction-decoration",
+    "slug": "building-materials",
+    "name": {
+      "vi": "Vật liệu xây dựng",
+      "en": "Building Materials",
+      "ja": "建材"
+    },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-bathroom-products",
+    "categoryId": "cat-construction-decoration",
+    "slug": "bathroom-products",
+    "name": {
+      "vi": "Thiết bị phòng tắm",
+      "en": "Bathroom Products",
+      "ja": "浴室設備"
+    },
+    "href": "#",
+    "isActive": true
+  },
+
+  {
+    "id": "genre-smart-wearables",
+    "categoryId": "cat-consumer-electronics",
+    "slug": "smart-wearables",
+    "name": {
+      "vi": "Thiết bị đeo thông minh",
+      "en": "Smart Wearables",
+      "ja": "スマートウェアラブル"
+    },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-audio-equipment",
+    "categoryId": "cat-consumer-electronics",
+    "slug": "audio-equipment",
+    "name": {
+      "vi": "Thiết bị âm thanh",
+      "en": "Audio Equipment",
+      "ja": "音響機器"
+    },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-mobile-accessories",
+    "categoryId": "cat-consumer-electronics",
+    "slug": "mobile-accessories",
+    "name": {
+      "vi": "Phụ kiện di động",
+      "en": "Mobile Accessories",
+      "ja": "モバイルアクセサリー"
+    },
+    "href": "#",
+    "isActive": true
+  },
+
+  {
+    "id": "genre-living-room-furniture",
+    "categoryId": "cat-furniture",
+    "slug": "living-room-furniture",
+    "name": {
+      "vi": "Nội thất phòng khách",
+      "en": "Living Room Furniture",
+      "ja": "リビング家具"
+    },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-office-furniture",
+    "categoryId": "cat-furniture",
+    "slug": "office-furniture",
+    "name": {
+      "vi": "Nội thất văn phòng",
+      "en": "Office Furniture",
+      "ja": "オフィス家具"
+    },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-outdoor-furniture",
+    "categoryId": "cat-furniture",
+    "slug": "outdoor-furniture",
+    "name": {
+      "vi": "Nội thất ngoài trời",
+      "en": "Outdoor Furniture",
+      "ja": "屋外家具"
+    },
+    "href": "#",
+    "isActive": true
+  },
+
+  {
+    "id": "genre-health-monitoring",
+    "categoryId": "cat-health-medicine",
+    "slug": "health-monitoring",
+    "name": {
+      "vi": "Theo dõi sức khỏe",
+      "en": "Health Monitoring",
+      "ja": "健康モニタリング"
+    },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-protective-equipment",
+    "categoryId": "cat-health-medicine",
+    "slug": "protective-equipment",
+    "name": {
+      "vi": "Thiết bị bảo hộ",
+      "en": "Protective Equipment",
+      "ja": "保護具"
+    },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-personal-care",
+    "categoryId": "cat-health-medicine",
+    "slug": "personal-care",
+    "name": {
+      "vi": "Chăm sóc cá nhân",
+      "en": "Personal Care",
+      "ja": "パーソナルケア"
+    },
+    "href": "#",
+    "isActive": true
+  },
+
+  {
+    "id": "genre-pumps",
+    "categoryId": "cat-industrial-equipment",
+    "slug": "pumps",
+    "name": { "vi": "Máy bơm", "en": "Pumps", "ja": "ポンプ" },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-motors",
+    "categoryId": "cat-industrial-equipment",
+    "slug": "motors",
+    "name": { "vi": "Động cơ", "en": "Motors", "ja": "モーター" },
+    "href": "#",
+    "isActive": true
+  },
+  {
+    "id": "genre-automation-equipment",
+    "categoryId": "cat-industrial-equipment",
+    "slug": "automation-equipment",
+    "name": {
+      "vi": "Thiết bị tự động hóa",
+      "en": "Automation Equipment",
+      "ja": "自動化機器"
+    },
+    "href": "#",
+    "isActive": true
+  }
+]

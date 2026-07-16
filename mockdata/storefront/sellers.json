@@ -1,0 +1,74 @@
+[
+  {
+    "id": "seller-green-fields",
+    "displayName": "Green Fields Cooperative",
+    "legalName": "Green Fields Agricultural Cooperative",
+    "avatar": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Daily-Use.jpg",
+    "location": { "countryCode": "VN", "province": "An Giang" },
+    "rating": 4.8,
+    "reviewCount": 1284,
+    "responseRate": 98,
+    "yearsActive": 8,
+    "isVerified": true
+  },
+  {
+    "id": "seller-viet-style",
+    "displayName": "Viet Style Official",
+    "legalName": "Viet Style Garment Company Limited",
+    "avatar": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/bag.jpg",
+    "location": { "countryCode": "VN", "province": "Ho Chi Minh City" },
+    "rating": 4.7,
+    "reviewCount": 962,
+    "responseRate": 96,
+    "yearsActive": 6,
+    "isVerified": true
+  },
+  {
+    "id": "seller-craft-village",
+    "displayName": "Craft Village Studio",
+    "legalName": "Vietnam Craft Village Joint Stock Company",
+    "avatar": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Gifts-Sports.jpg",
+    "location": { "countryCode": "VN", "province": "Ha Noi" },
+    "rating": 4.9,
+    "reviewCount": 438,
+    "responseRate": 94,
+    "yearsActive": 11,
+    "isVerified": true
+  },
+  {
+    "id": "seller-tech-hub",
+    "displayName": "Tech Hub Store",
+    "legalName": "Tech Hub Trading and Services Company Limited",
+    "avatar": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/electrical-electronics.jpg",
+    "location": { "countryCode": "VN", "province": "Da Nang" },
+    "rating": 4.6,
+    "reviewCount": 2157,
+    "responseRate": 99,
+    "yearsActive": 5,
+    "isVerified": true
+  },
+  {
+    "id": "seller-home-living",
+    "displayName": "Home & Living",
+    "legalName": "Home and Living Furniture Company Limited",
+    "avatar": "https://pic.made-in-china.com/8f4j00iFoUZKQICMVG/Furniture1783673271000.jpg",
+    "location": { "countryCode": "VN", "province": "Binh Duong" },
+    "rating": 4.7,
+    "reviewCount": 754,
+    "responseRate": 92,
+    "yearsActive": 9,
+    "isVerified": true
+  },
+  {
+    "id": "seller-industry-pro",
+    "displayName": "Industry Pro",
+    "legalName": "Industry Pro Equipment Joint Stock Company",
+    "avatar": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/industrial-equipment-components.jpg",
+    "location": { "countryCode": "VN", "province": "Dong Nai" },
+    "rating": 4.8,
+    "reviewCount": 611,
+    "responseRate": 97,
+    "yearsActive": 12,
+    "isVerified": true
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "selectedForYou": {
+    "id": "selected-for-you",
+    "titleKey": "home.selectedForYou",
+    "strategy": "mock-personalized",
+    "sharedSignals": {
+      "genreIds": [
+        "genre-rice-grains",
+        "genre-coffee-tea",
+        "genre-t-shirts",
+        "genre-bamboo-rattan",
+        "genre-monitors",
+        "genre-smart-wearables",
+        "genre-living-room-furniture"
+      ],
+      "reason": "Mô phỏng lịch sử xem, tìm kiếm và mua hàng của người dùng."
+    },
+    "productIds": [
+      "prod-st25-rice-5kg",
+      "prod-arabica-coffee-500g",
+      "prod-organic-cotton-tshirt",
+      "prod-rattan-storage-basket",
+      "prod-monitor-24-fhd",
+      "prod-smart-watch-s2",
+      "prod-fabric-sofa-3-seat",
+      "prod-dried-mango-250g",
+      "prod-kids-rain-jacket",
+      "prod-ceramic-flower-vase",
+      "prod-wifi6-router",
+      "prod-bluetooth-speaker-mini",
+      "prod-blood-pressure-monitor",
+      "prod-led-ceiling-light"
+    ]
+  },
+  "recommendedProducts": {
+    "id": "recommended-products",
+    "titleKey": "home.recommendedProducts",
+    "strategy": "mock-curated",
+    "sharedSignals": {
+      "genreIds": [
+        "genre-processed-food",
+        "genre-backpacks",
+        "genre-health-monitoring",
+        "genre-pumps",
+        "genre-motors"
+      ],
+      "reason": "Mô phỏng sản phẩm nổi bật dựa trên đánh giá, lượt bán và tồn kho."
+    },
+    "productIds": [
+      "prod-dried-mango-250g",
+      "prod-leather-backpack",
+      "prod-blood-pressure-monitor",
+      "prod-centrifugal-water-pump",
+      "prod-industrial-electric-motor"
+    ]
+  },
+  "recommendationRail": {
+    "id": "recommendation-rail",
+    "titleKey": "home.recommendations",
+    "strategy": "mock-top-rated",
+    "productIds": [
+      "prod-st25-rice-5kg",
+      "prod-organic-cotton-tshirt",
+      "prod-rattan-storage-basket",
+      "prod-monitor-24-fhd",
+      "prod-blood-pressure-monitor"
+    ]
+  }
+}
