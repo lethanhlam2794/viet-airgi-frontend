@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: 'http://localhost:3217',
     trace: 'on-first-retry',
   },
   projects: [
@@ -19,7 +19,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'pnpm build && pnpm start',
-    url: 'http://localhost:3000/vi',
+    url: 'http://localhost:3217/vi',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

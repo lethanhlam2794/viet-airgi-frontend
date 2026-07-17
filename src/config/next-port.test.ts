@@ -33,12 +33,19 @@ describe('Next.js server port configuration', () => {
       loadNextEnv(process.argv[1], process.argv[2], true);
       process.stdout.write(process.env.PORT ?? '');
     `
-    const { PORT: _port, ...environmentWithoutPort } = process.env
+    const environmentWithoutPort = { ...process.env }
+    delete environmentWithoutPort.PORT
 
     const loadedPort = execFileSync(
       process.execPath,
       ['--input-type=module', '--eval', script, command, directory],
-      { encoding: 'utf8', env: environmentWithoutPort },
+      {
+        encoding: 'utf8',
+        env: {
+          ...environmentWithoutPort,
+          NODE_ENV: command === 'dev' ? 'development' : 'production',
+        },
+      },
     )
 
     expect(loadedPort).toBe(String(port))
