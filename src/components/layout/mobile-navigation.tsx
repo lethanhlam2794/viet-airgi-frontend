@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useCallback } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { X } from 'lucide-react'
+import { X, LogIn, UserPlus } from 'lucide-react'
+import { Link } from '@/i18n/navigation'
 import {
   getLocalizedStorefrontText,
   getMobileCategoryIds,
@@ -16,7 +17,8 @@ interface MobileNavigationProps {
 
 export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
   const locale = useLocale()
-  const t = useTranslations('header')
+  const tHeader = useTranslations('header')
+  const tAuth = useTranslations('auth')
   const drawerRef = useRef<HTMLDivElement>(null)
   const categoryIds = getMobileCategoryIds()
   const categories = categoryIds
@@ -89,7 +91,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
             className="text-foreground hover:bg-muted flex h-11 items-center px-4 text-sm font-semibold transition-colors border-b border-neutral-100"
             onClick={onClose}
           >
-            {t('products')}
+            {tHeader('products')}
           </a>
           {categories.map((category) => (
             <a
@@ -101,6 +103,24 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
               {getLocalizedStorefrontText(category.name, locale)}
             </a>
           ))}
+          <div className="border-border mt-2 border-t pt-2">
+            <Link
+              href="/login"
+              className="text-foreground hover:bg-muted flex h-11 items-center gap-3 px-4 text-sm transition-colors"
+              onClick={onClose}
+            >
+              <LogIn className="h-4 w-4" aria-hidden="true" />
+              {tAuth('loginTitle')}
+            </Link>
+            <Link
+              href="/register"
+              className="text-foreground hover:bg-muted flex h-11 items-center gap-3 px-4 text-sm transition-colors"
+              onClick={onClose}
+            >
+              <UserPlus className="h-4 w-4" aria-hidden="true" />
+              {tAuth('registerTitle')}
+            </Link>
+          </div>
         </nav>
       </div>
     </div>

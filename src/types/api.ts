@@ -2,6 +2,7 @@ export interface ApiError {
   status: number
   message: string
   code?: string
+  code_message?: string
 }
 
 export interface ApiResponse<T> {

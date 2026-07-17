@@ -1,8 +1,14 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { SiteHeader } from '@/components/layout/site-header'
 import { renderWithProviders } from '@/test/render-with-providers'
+
+vi.mock('@/i18n/navigation', () => ({
+  Link: ({ href, children, ...props }: { href: string; children: React.ReactNode; className?: string; 'aria-label'?: string }) => (
+    <a href={href} {...props}>{children}</a>
+  ),
+}))
 
 describe('SiteHeader', () => {
   it('renders the Viet Agri brand wordmark', () => {
@@ -15,10 +21,17 @@ describe('SiteHeader', () => {
     expect(screen.getByRole('banner')).toBeInTheDocument()
   })
 
-  it('has accessible cart and account buttons', () => {
+  it('has accessible cart and account links', () => {
     renderWithProviders(<SiteHeader />)
     expect(screen.getByLabelText('Cart')).toBeInTheDocument()
     expect(screen.getByLabelText('Account')).toBeInTheDocument()
+  })
+
+  it('account link navigates to login page', () => {
+    renderWithProviders(<SiteHeader />)
+    const accountLink = screen.getByLabelText('Account')
+    expect(accountLink.tagName).toBe('A')
+    expect(accountLink).toHaveAttribute('href', '/login')
   })
 
   it('renders the desktop request action and a marketplace-sized search group', () => {
