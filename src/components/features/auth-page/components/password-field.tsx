@@ -16,20 +16,24 @@ export function PasswordField({ error, className = '', ...props }: PasswordField
         <input
           type={visible ? 'text' : 'password'}
           autoComplete="current-password"
-          className={`border-border bg-surface text-foreground placeholder:text-subdued-text w-full rounded-md border px-3 py-2 pr-10 text-sm outline-none focus:border-brand focus:ring-1 focus:ring-brand ${error ? 'border-red-500' : ''} ${className}`}
+          className={`border-border bg-surface text-foreground placeholder:text-subdued-text focus:border-brand focus:ring-brand w-full rounded-md border px-3 py-2 pr-10 text-sm outline-none focus:ring-1 ${error ? 'border-red-500' : ''} ${className}`}
           {...props}
         />
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
-          className="text-subdued-text hover:text-foreground absolute right-2 top-1/2 -translate-y-1/2"
+          className="text-subdued-text hover:text-foreground absolute top-1/2 right-2 -translate-y-1/2"
           aria-label={visible ? 'Hide password' : 'Show password'}
           tabIndex={-1}
         >
           {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         </button>
       </div>
-      {error && <p className="mt-1 text-xs text-red-600" role="alert">{error}</p>}
+      {error && (
+        <p className="mt-1 text-xs text-red-600" role="alert">
+          {error}
+        </p>
+      )}
     </div>
   )
 }

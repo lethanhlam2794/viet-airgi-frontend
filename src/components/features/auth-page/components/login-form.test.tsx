@@ -20,8 +20,18 @@ const mockPush = vi.fn()
 
 vi.mock('@/i18n/navigation', () => ({
   useRouter: () => ({ push: mockPush }),
-  Link: ({ href, children, ...props }: { href: string; children: React.ReactNode; className?: string }) => (
-    <a href={href} {...props}>{children}</a>
+  Link: ({
+    href,
+    children,
+    ...props
+  }: {
+    href: string
+    children: React.ReactNode
+    className?: string
+  }) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
   ),
 }))
 
@@ -159,7 +169,13 @@ describe('LoginForm', () => {
 
   it('disables submit during loading', async () => {
     mockLogin.mockImplementation(
-      () => new Promise((resolve) => setTimeout(() => resolve({ kind: 'error' as const, status: 500, message: 'Timeout' }), 1000)),
+      () =>
+        new Promise((resolve) =>
+          setTimeout(
+            () => resolve({ kind: 'error' as const, status: 500, message: 'Timeout' }),
+            1000,
+          ),
+        ),
     )
 
     const user = userEvent.setup()

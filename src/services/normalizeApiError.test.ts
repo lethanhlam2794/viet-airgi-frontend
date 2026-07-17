@@ -90,13 +90,7 @@ describe('normalizeApiError', () => {
       status: 409,
     } as AxiosResponse
 
-    const error = new AxiosError(
-      'Conflict',
-      'ERR_BAD_REQUEST',
-      undefined,
-      undefined,
-      response,
-    )
+    const error = new AxiosError('Conflict', 'ERR_BAD_REQUEST', undefined, undefined, response)
 
     const result = normalizeApiError(error)
     expect(result.code_message).toBe('PHONE_ALREADY_EXISTS')
@@ -108,13 +102,7 @@ describe('normalizeApiError', () => {
       status: 400,
     } as AxiosResponse
 
-    const error = new AxiosError(
-      'Bad Request',
-      'ERR_BAD_REQUEST',
-      undefined,
-      undefined,
-      response,
-    )
+    const error = new AxiosError('Bad Request', 'ERR_BAD_REQUEST', undefined, undefined, response)
 
     const result = normalizeApiError(error)
     expect(result.message).toBe('Bad Request')

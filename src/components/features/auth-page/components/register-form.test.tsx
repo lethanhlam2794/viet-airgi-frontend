@@ -15,8 +15,18 @@ const mockPush = vi.fn()
 
 vi.mock('@/i18n/navigation', () => ({
   useRouter: () => ({ push: mockPush }),
-  Link: ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => (
-    <a href={href} className={className}>{children}</a>
+  Link: ({
+    href,
+    children,
+    className,
+  }: {
+    href: string
+    children: React.ReactNode
+    className?: string
+  }) => (
+    <a href={href} className={className}>
+      {children}
+    </a>
   ),
 }))
 
@@ -164,7 +174,13 @@ describe('RegisterForm', () => {
 
   it('disables submit button and input fields while submitting', async () => {
     mockRegister.mockImplementation(
-      () => new Promise((resolve) => setTimeout(() => resolve({ kind: 'error' as const, status: 500, message: 'Timeout' }), 1000)),
+      () =>
+        new Promise((resolve) =>
+          setTimeout(
+            () => resolve({ kind: 'error' as const, status: 500, message: 'Timeout' }),
+            1000,
+          ),
+        ),
     )
 
     const user = userEvent.setup()

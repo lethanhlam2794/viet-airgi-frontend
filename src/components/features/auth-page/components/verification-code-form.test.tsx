@@ -99,7 +99,13 @@ describe('VerificationCodeForm', () => {
 
   it('disables submit during loading', async () => {
     mockVerifyOtp.mockImplementation(
-      () => new Promise((resolve) => setTimeout(() => resolve({ kind: 'error' as const, status: 500, message: 'Timeout' }), 1000)),
+      () =>
+        new Promise((resolve) =>
+          setTimeout(
+            () => resolve({ kind: 'error' as const, status: 500, message: 'Timeout' }),
+            1000,
+          ),
+        ),
     )
 
     const user = userEvent.setup()

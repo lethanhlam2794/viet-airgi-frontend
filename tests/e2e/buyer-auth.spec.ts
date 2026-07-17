@@ -8,9 +8,9 @@ test.describe('Buyer Auth Smoke', () => {
     await expect(page.getByLabel('Full name')).toBeVisible()
     await expect(page.getByLabel('Phone number')).toBeVisible()
     await expect(page.getByLabel('Email')).toBeVisible()
-    await expect(page.getByLabel('Password')).toBeVisible()
+    await expect(page.locator('input[name="password"]')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Register' })).toBeVisible()
-    await expect(page.getByText("Don't have an account? Register", { exact: false })).toBeVisible()
+    await expect(page.getByText('Already have an account? Login', { exact: false })).toBeVisible()
   })
 
   test('register form shows validation errors', async ({ page }) => {
@@ -29,9 +29,9 @@ test.describe('Buyer Auth Smoke', () => {
 
     await expect(page.getByRole('heading', { name: 'Login' })).toBeVisible()
     await expect(page.getByLabel('Phone number or Email')).toBeVisible()
-    await expect(page.getByLabel('Password')).toBeVisible()
+    await expect(page.locator('input[name="password"]')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Login' })).toBeVisible()
-    await expect(page.getByText('Already have an account? Login', { exact: false })).toBeVisible()
+    await expect(page.getByText("Don't have an account? Register", { exact: false })).toBeVisible()
   })
 
   test('login form shows validation errors', async ({ page }) => {
@@ -111,7 +111,7 @@ test.describe('Buyer Auth Smoke', () => {
     await page.getByLabel('Full name').fill('Smoke Test')
     await page.getByLabel('Phone number').fill('0901234567')
     await page.getByLabel('Email').fill('smoke@test.com')
-    await page.getByLabel('Password').fill('P@ssw0rd123')
+    await page.locator('input[name="password"]').fill('P@ssw0rd123')
     await page.getByRole('button', { name: 'Register' }).click()
 
     await expect(page).toHaveURL(/\/verify-code\?user_id=usr_test123&phone=0901234567/)
@@ -119,10 +119,12 @@ test.describe('Buyer Auth Smoke', () => {
     await page.getByLabel('OTP Code').fill('123456')
     await page.getByRole('button', { name: 'Verify' }).click()
 
-    await expect(page).toHaveURL(/\/login/)
+    await expect(page).toHaveURL(/.*\/login/)
+
+    await page.goto('/en/login')
 
     await page.getByLabel('Phone number or Email').fill('0901234567')
-    await page.getByLabel('Password').fill('P@ssw0rd123')
+    await page.locator('input[name="password"]').fill('P@ssw0rd123')
     await page.getByRole('button', { name: 'Login' }).click()
 
     await expect(page).toHaveURL(/\/en\/?$/)
