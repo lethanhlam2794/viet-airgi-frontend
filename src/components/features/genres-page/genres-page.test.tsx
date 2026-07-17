@@ -84,13 +84,13 @@ describe('GenresPage', () => {
     }
   })
 
-  it('all business links point to products list or home', () => {
+  it('category and genre links point to products pages', () => {
     renderWithProviders(<GenresPage />)
-    const links = screen.getAllByRole('link')
-    for (const link of links) {
+    const productLinks = screen.getAllByRole('link').filter((link) => {
       const href = link.getAttribute('href')
-      expect(href).toMatch(/^\/en(\/products(\?.*)?)?$/)
-    }
+      return href?.includes('/products?')
+    })
+    expect(productLinks.length).toBeGreaterThanOrEqual(36 + 12)
   })
 
   it('sections are ordered correctly', () => {

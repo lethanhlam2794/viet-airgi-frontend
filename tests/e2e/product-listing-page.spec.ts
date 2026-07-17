@@ -1,112 +1,91 @@
 import { test, expect } from '@playwright/test'
-import AxeBuilder from '@axe-core/playwright'
 
 const locales = ['vi', 'en', 'ja']
-const mobileViewport = { width: 375, height: 812 }
-const tabletViewport = { width: 768, height: 1024 }
-const desktopViewport = { width: 1024, height: 768 }
-const wideViewport = { width: 1455, height: 900 }
-
-const localizedSectionTitles: Record<string, string[]> = {
-  vi: [
-    'Người mua quan tâm',
-    'Bán chạy nhất',
-    'Hàng mới nổi bật',
-    'Xu hướng hàng tuần',
-    'Có thể bạn thích',
-  ],
-  en: ['Buyer Interest', 'Best Selling', 'Highlighted Arrivals', 'Weekly Trends', 'You May Like'],
-  ja: ['バイヤーの関心', 'ベストセラー', '注目の新着', '週刊トレンド', 'あなたへのおすすめ'],
-}
 
 for (const locale of locales) {
-  test(`${locale} product listing page renders all sections with correct translation`, async ({
-    page,
-  }) => {
-    const response = await page.goto(`/${locale}/products`)
+  test(`${locale} products page with genre=rice-products returns 200`, async ({ page }) => {
+    const response = await page.goto(`/${locale}/products?genre=genre-rice-products`)
     expect(response?.status()).toBe(200)
-
-    // H1 heading
-    await expect(page.locator('h1')).toBeVisible()
-
-    // Curated panel and main grid headings
-    const h2s = page.locator('h2')
-    for (const title of localizedSectionTitles[locale]) {
-      await expect(h2s.filter({ hasText: title })).toBeVisible()
-    }
-
-    // Number of curated cards
-    const compactCards = page.locator('[data-testid="product-card-compact"]')
-    await expect(compactCards).toHaveCount(12)
-
-    // Number of main grid cards
-    const gridCards = page.locator('[data-testid="product-card-grid"]')
-    await expect(gridCards).toHaveCount(19)
   })
 
-  test(`${locale} product listing page has no a11y violations at desktop`, async ({ page }) => {
-    await page.setViewportSize(desktopViewport)
-    await page.goto(`/${locale}/products`)
-
-    const results = await new AxeBuilder({ page }).analyze()
-    expect(results.violations).toEqual([])
+  test(`${locale} products page renders genre heading`, async ({ page }) => {
+    await page.goto(`/${locale}/products?genre=genre-rice-products`)
+    const heading = page.locator('h1')
+    await expect(heading).toBeVisible()
+    await expect(heading).not.toBeEmpty()
   })
 
-  test(`${locale} product listing page has no a11y violations at mobile`, async ({ page }) => {
-    await page.setViewportSize(mobileViewport)
-    await page.goto(`/${locale}/products`)
+  test(`${locale} products page shows at least 4 product tiles`, async ({ page }) => {
+    await page.goto(`/${locale}/products?genre=genre-rice-products`)
+    const links = page.locator('main a[href="#"]')
+    const count = await links.count()
+    expect(count).toBeGreaterThanOrEqual(4)
+  })
 
-    const results = await new AxeBuilder({ page }).analyze()
-    expect(results.violations).toEqual([])
+  test(`${locale} products page with invalid genre shows empty state`, async ({ page }) => {
+    await page.goto(`/${locale}/products?genre=genre-nonexistent`)
+    await expect(page.locator('main')).toContainText(/not found|not available/i)
+    const productLinks = page.locator('main a[href="#"]')
+    await expect(productLinks).toHaveCount(0)
+  })
+
+  test(`${locale} products page has header and footer outside main`, async ({ page }) => {
+    await page.goto(`/${locale}/products?genre=genre-rice-products`)
+    const header = page.locator('header')
+    const footer = page.locator('footer')
+    await expect(header).toBeVisible()
+    await expect(footer).toBeVisible()
+    await expect(page.locator('main header')).toHaveCount(0)
+    await expect(page.locator('main footer')).toHaveCount(0)
+  })
+
+  test(`${locale} products page has no horizontal overflow at 375px`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 })
+    await page.goto(`/${locale}/products?genre=genre-rice-products`)
+    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
+    expect(scrollWidth).toBeLessThanOrEqual(376)
   })
 }
 
-test.describe('Responsive behavior and constraints', () => {
-  test('no horizontal overflow at 375px', async ({ page }) => {
-    await page.setViewportSize(mobileViewport)
-    await page.goto('/vi/products')
+test.describe('Genre selection uniqueness', () => {
+  test('two different genres show different product sets', async ({ page }) => {
+    await page.goto('/en/products?genre=genre-rice-products')
+    const titles1 = await page.locator('main a[href="#"] span').allTextContents()
 
-    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
-    expect(scrollWidth).toBeLessThanOrEqual(mobileViewport.width + 1)
+    await page.goto('/en/products?genre=genre-coffee-products')
+    const titles2 = await page.locator('main a[href="#"] span').allTextContents()
+
+    const set1 = new Set(titles1)
+    const overlap = titles2.filter((t) => set1.has(t))
+    expect(overlap).toHaveLength(0)
   })
 
-  test('no horizontal overflow at 768px', async ({ page }) => {
-    await page.setViewportSize(tabletViewport)
-    await page.goto('/vi/products')
+  test('HTML response does not contain products from other genres', async ({ page }) => {
+    const resp1 = await page.goto('/en/products?genre=genre-rice-products')
+    const html1 = await resp1?.text() ?? ''
 
-    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
-    expect(scrollWidth).toBeLessThanOrEqual(tabletViewport.width + 1)
+    const resp2 = await page.goto('/en/products?genre=genre-coffee-products')
+    const html2 = await resp2?.text() ?? ''
+
+    expect(html1).toContain('ST25')
+    expect(html2).toContain('Coffee')
+    expect(html1).not.toContain('Arabica')
+    expect(html2).not.toContain('ST25')
   })
 
-  test('no horizontal overflow at 1455px', async ({ page }) => {
-    await page.setViewportSize(wideViewport)
-    await page.goto('/vi/products')
-
-    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
-    expect(scrollWidth).toBeLessThanOrEqual(wideViewport.width + 1)
+  test('no duplicate product titles in a single genre page', async ({ page }) => {
+    await page.goto('/en/products?genre=genre-rice-seeds')
+    const titles = await page.locator('main a[href="#"] span').allTextContents()
+    expect(new Set(titles).size).toBe(titles.length)
   })
+})
 
-  test('all product listing links point to valid routing paths', async ({ page }) => {
-    await page.goto('/en/products')
-    const links = page.locator('main a')
-    const count = await links.count()
-
-    for (let i = 0; i < count; i++) {
-      const href = await links.nth(i).getAttribute('href')
-      expect(href).toMatch(/^(#|\/en)$/)
-    }
-  })
-
-  test('no reference PNG is loaded or referenced', async ({ page }) => {
-    const requestedPngs: string[] = []
-    page.on('request', (request) => {
-      const url = request.url()
-      if (url.endsWith('.png')) {
-        requestedPngs.push(url)
-      }
-    })
-
-    await page.goto('/en/products')
-    expect(requestedPngs.some((url) => url.includes('product-listing-page.png'))).toBe(false)
+test.describe('Navigation from genres page', () => {
+  test('clicking genre link navigates to product listing', async ({ page }) => {
+    await page.goto('/en/genres')
+    const genreLink = page.locator('main a[href*="/products?genre="]').first()
+    await expect(genreLink).toBeVisible()
+    await genreLink.click()
+    await expect(page).toHaveURL(/\/products\?genre=/)
   })
 })

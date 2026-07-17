@@ -93,7 +93,7 @@ describe('genres-page-data resolver', () => {
     })
   }
 
-  it('all category links use href="#"', () => {
+  it('all category links point to products with locale prefix', () => {
     const vm = resolveGenresPageViewModel('en')
     for (const group of vm.macroGroups) {
       for (const cat of group.categories) {
@@ -105,7 +105,7 @@ describe('genres-page-data resolver', () => {
     }
   })
 
-  it('all hot search links use href="#"', () => {
+  it('all hot search links point to products with locale prefix', () => {
     const vm = resolveGenresPageViewModel('en')
     expect(vm.hotSearches.length).toBeGreaterThan(0)
     for (const hs of vm.hotSearches) {
