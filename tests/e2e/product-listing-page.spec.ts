@@ -17,7 +17,7 @@ for (const locale of locales) {
 
   test(`${locale} products page shows at least 4 product tiles`, async ({ page }) => {
     await page.goto(`/${locale}/products?genre=genre-rice-products`)
-    const links = page.locator('main a[href="#"]')
+    const links = page.locator('main [data-testid^="product-card-"]')
     const count = await links.count()
     expect(count).toBeGreaterThanOrEqual(4)
   })
@@ -25,7 +25,7 @@ for (const locale of locales) {
   test(`${locale} products page with invalid genre shows empty state`, async ({ page }) => {
     await page.goto(`/${locale}/products?genre=genre-nonexistent`)
     await expect(page.locator('main')).toContainText(/not found|not available/i)
-    const productLinks = page.locator('main a[href="#"]')
+    const productLinks = page.locator('main [data-testid^="product-card-"]')
     await expect(productLinks).toHaveCount(0)
   })
 
@@ -48,12 +48,29 @@ for (const locale of locales) {
 }
 
 test.describe('Genre selection uniqueness', () => {
+  test('product cards render visual placeholders instead of Made-in-China images', async ({
+    page,
+  }) => {
+    await page.goto('/en/products?genre=genre-rice-products')
+    const imageSources = await page
+      .locator('main img')
+      .evaluateAll((images) =>
+        images.map((image) => decodeURIComponent(image.getAttribute('src') ?? '')),
+      )
+
+    expect(imageSources.length).toBeGreaterThanOrEqual(4)
+    for (const source of imageSources) {
+      expect(source).toContain('placehold.co')
+      expect(source).not.toMatch(/made-in-china\.com|micstatic\.com/)
+    }
+  })
+
   test('two different genres show different product sets', async ({ page }) => {
     await page.goto('/en/products?genre=genre-rice-products')
-    const titles1 = await page.locator('main a[href="#"] span').allTextContents()
+    const titles1 = await page.locator('main [data-testid^="product-card-"] h3').allTextContents()
 
     await page.goto('/en/products?genre=genre-coffee-products')
-    const titles2 = await page.locator('main a[href="#"] span').allTextContents()
+    const titles2 = await page.locator('main [data-testid^="product-card-"] h3').allTextContents()
 
     const set1 = new Set(titles1)
     const overlap = titles2.filter((t) => set1.has(t))
@@ -62,10 +79,10 @@ test.describe('Genre selection uniqueness', () => {
 
   test('HTML response does not contain products from other genres', async ({ page }) => {
     const resp1 = await page.goto('/en/products?genre=genre-rice-products')
-    const html1 = await resp1?.text() ?? ''
+    const html1 = (await resp1?.text()) ?? ''
 
     const resp2 = await page.goto('/en/products?genre=genre-coffee-products')
-    const html2 = await resp2?.text() ?? ''
+    const html2 = (await resp2?.text()) ?? ''
 
     expect(html1).toContain('ST25')
     expect(html2).toContain('Coffee')
@@ -75,7 +92,7 @@ test.describe('Genre selection uniqueness', () => {
 
   test('no duplicate product titles in a single genre page', async ({ page }) => {
     await page.goto('/en/products?genre=genre-rice-seeds')
-    const titles = await page.locator('main a[href="#"] span').allTextContents()
+    const titles = await page.locator('main [data-testid="product-card-grid"] h3').allTextContents()
     expect(new Set(titles).size).toBe(titles.length)
   })
 })

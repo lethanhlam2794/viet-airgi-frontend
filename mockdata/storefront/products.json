@@ -51,10 +51,7 @@
       "weight": "10 kg",
       "germination": "≥ 85%"
     },
-    "badges": [
-      "best_seller",
-      "verified_seller"
-    ],
+    "badges": ["best_seller", "verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -114,10 +111,7 @@
       "weight": "1 kg",
       "type": "F1 Hybrid"
     },
-    "badges": [
-      "new",
-      "verified_seller"
-    ],
+    "badges": ["new", "verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -177,10 +171,7 @@
       "weight": "5 kg",
       "brand": "Mekong"
     },
-    "badges": [
-      "best_seller",
-      "verified_seller"
-    ],
+    "badges": ["best_seller", "verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -240,9 +231,7 @@
       "weight": "25 kg",
       "moisture": "≤ 14%"
     },
-    "badges": [
-      "popular"
-    ],
+    "badges": ["popular"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 4
@@ -302,9 +291,7 @@
       "weight": "5 kg",
       "ripeness": "Tree-ripened"
     },
-    "badges": [
-      "local_product"
-    ],
+    "badges": ["local_product"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 2
@@ -364,10 +351,7 @@
       "weight": "3 kg",
       "farming": "Aeroponic"
     },
-    "badges": [
-      "new",
-      "local_product"
-    ],
+    "badges": ["new", "local_product"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -427,9 +411,7 @@
       "weight": "500 g",
       "roastLevel": "Medium"
     },
-    "badges": [
-      "local_product"
-    ],
+    "badges": ["local_product"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -489,10 +471,7 @@
       "weight": "200 g",
       "treeAge": "100+ years"
     },
-    "badges": [
-      "local_product",
-      "handmade"
-    ],
+    "badges": ["local_product", "handmade"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 4
@@ -552,9 +531,7 @@
       "weight": "500 g",
       "variety": "Black"
     },
-    "badges": [
-      "best_seller"
-    ],
+    "badges": ["best_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -614,9 +591,7 @@
       "weight": "1 kg",
       "oilContent": "≥ 3%"
     },
-    "badges": [
-      "local_product"
-    ],
+    "badges": ["local_product"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 4
@@ -676,10 +651,7 @@
       "weight": "500 g",
       "roast": "Salted"
     },
-    "badges": [
-      "best_seller",
-      "popular"
-    ],
+    "badges": ["best_seller", "popular"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 2
@@ -739,9 +711,7 @@
       "weight": "250 g",
       "additives": "None"
     },
-    "badges": [
-      "popular"
-    ],
+    "badges": ["popular"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -801,9 +771,7 @@
       "weight": "25 kg",
       "target": "Poultry"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 4
@@ -863,10 +831,7 @@
       "stage": "PL12",
       "healthStatus": "SPF certified"
     },
-    "badges": [
-      "verified_seller",
-      "new"
-    ],
+    "badges": ["verified_seller", "new"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 2
@@ -926,9 +891,7 @@
       "weight": "25 kg",
       "type": "Microbial organic"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 4
@@ -988,9 +951,7 @@
       "weight": "5 kg",
       "usage": "Vegetables and fruit trees"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 4
@@ -1050,10 +1011,7 @@
       "volume": "1 L",
       "type": "Microbial"
     },
-    "badges": [
-      "new",
-      "verified_seller"
-    ],
+    "badges": ["new", "verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -1113,9 +1071,7 @@
       "material": "Cast iron",
       "warranty": "12 months"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 5
@@ -1175,9 +1131,7 @@
       "weight": "250 g",
       "preservatives": "No"
     },
-    "badges": [
-      "popular"
-    ],
+    "badges": ["popular"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1237,9 +1191,7 @@
       "weight": "10 kg",
       "germination": ">= 87%"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1299,9 +1251,7 @@
       "weight": "5 kg",
       "type": "Glutinous"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1361,9 +1311,7 @@
       "weight": "15 kg",
       "resistance": "Brown planthopper"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1423,9 +1371,7 @@
       "weight": "500 g",
       "type": "Brassica juncea"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1485,9 +1431,7 @@
       "weight": "100 g",
       "type": "F1 Hybrid"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1547,9 +1491,7 @@
       "weight": "50 g",
       "variety": "Capsicum frutescens"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1609,9 +1551,7 @@
       "type": "Grafted",
       "height": "60-80 cm"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1671,9 +1611,7 @@
       "type": "Grafted",
       "height": "80-100 cm"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1733,9 +1671,7 @@
       "type": "Seedling",
       "height": "50-70 cm"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1795,9 +1731,7 @@
       "type": "Grafted",
       "height": "60-80 cm"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1857,9 +1791,7 @@
       "weight": "5 kg",
       "type": "Red brown rice"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1919,9 +1851,7 @@
       "weight": "2 kg",
       "cert": "GlobalG.A.P."
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1981,9 +1911,7 @@
       "weight": "10 kg",
       "type": "Broken rice"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2043,9 +1971,7 @@
       "weight": "1 kg",
       "type": "Waxy corn"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2105,9 +2031,7 @@
       "weight": "10 kg",
       "type": "Sweet corn"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2167,9 +2091,7 @@
       "weight": "2 kg",
       "type": "Yellow corn flour"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2229,9 +2151,7 @@
       "weight": "1 kg",
       "type": "Millet"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2291,9 +2211,7 @@
       "weight": "500 g",
       "type": "Red quinoa"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2353,9 +2271,7 @@
       "weight": "1 kg",
       "type": "Mung bean"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2415,9 +2331,7 @@
       "weight": "2 kg",
       "type": "Soybean"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2477,9 +2391,7 @@
       "weight": "5 kg",
       "type": "Red flesh"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2539,9 +2451,7 @@
       "weight": "5 kg",
       "type": "Nhan variety"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2601,9 +2511,7 @@
       "weight": "3 kg",
       "type": "Butter avocado"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2663,9 +2571,7 @@
       "weight": "2 kg",
       "farming": "Hydroponic"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2725,9 +2631,7 @@
       "weight": "2 kg",
       "standard": "VietGAP"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2787,9 +2691,7 @@
       "weight": "2 kg",
       "farming": "Greenhouse"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2849,9 +2751,7 @@
       "weight": "10 kg",
       "type": "Purple"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2911,9 +2811,7 @@
       "weight": "15 kg",
       "type": "Table potato"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -2973,9 +2871,7 @@
       "weight": "10 kg",
       "use": "Food and starch"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3035,9 +2931,7 @@
       "weight": "10 kg",
       "type": "Nantes"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3097,9 +2991,7 @@
       "weight": "500 g",
       "roastLevel": "Dark"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3159,9 +3051,7 @@
       "weight": "200 g",
       "type": "Weasel coffee"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -3221,9 +3111,7 @@
       "weight": "400 g",
       "servings": "20 sachets"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3283,9 +3171,7 @@
       "weight": "250 g",
       "type": "Green tea"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3345,9 +3231,7 @@
       "weight": "200 g",
       "type": "Oolong"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3407,9 +3291,7 @@
       "weight": "100 g",
       "type": "Black tea"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3469,9 +3351,7 @@
       "weight": "250 g",
       "type": "Pure cocoa"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3531,9 +3411,7 @@
       "weight": "100 g",
       "cocoaPercent": "70%"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3593,9 +3471,7 @@
       "weight": "500 g",
       "process": "Cold-pressed"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3655,9 +3531,7 @@
       "weight": "250 g",
       "type": "Roasted nibs"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3717,9 +3591,7 @@
       "weight": "200 g",
       "type": "White pepper"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3779,9 +3651,7 @@
       "weight": "100 g",
       "type": "Red peppercorn"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3841,9 +3711,7 @@
       "weight": "500 g",
       "grade": "1"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3903,9 +3771,7 @@
       "weight": "500 g",
       "type": "Star anise"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3965,9 +3831,7 @@
       "weight": "250 g",
       "type": "Cinnamon powder"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4027,9 +3891,7 @@
       "weight": "5 kg",
       "use": "Food industry"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -4089,9 +3951,7 @@
       "weight": "200 g",
       "type": "Lemongrass"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4151,9 +4011,7 @@
       "weight": "250 g",
       "type": "Turmeric powder"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4213,9 +4071,7 @@
       "weight": "200 g",
       "process": "Freeze-dried"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4275,9 +4131,7 @@
       "weight": "100 g",
       "type": "Bay leaf"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4337,9 +4191,7 @@
       "weight": "1 kg",
       "grade": "1"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -4399,9 +4251,7 @@
       "weight": "250 g",
       "flavor": "Garlic chili"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4461,9 +4311,7 @@
       "volume": "500 ml",
       "process": "Cold-pressed"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4523,9 +4371,7 @@
       "volume": "20 L",
       "grade": "1"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -4585,9 +4431,7 @@
       "weight": "33.33 kg",
       "grade": "RSS3"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -4647,9 +4491,7 @@
       "weight": "25 kg",
       "grade": "SVR10"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -4709,9 +4551,7 @@
       "material": "Recycled rubber",
       "thickness": "5 mm"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -4771,9 +4611,7 @@
       "volume": "1 L",
       "type": "Pure coconut water"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4833,9 +4671,7 @@
       "volume": "500 ml",
       "process": "Cold-pressed"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4895,9 +4731,7 @@
       "weight": "500 g",
       "type": "Desiccated"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4957,9 +4791,7 @@
       "weight": "25 kg",
       "target": "Grower pig"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5019,9 +4851,7 @@
       "weight": "25 kg",
       "target": "Layer hen"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5081,9 +4911,7 @@
       "weight": "30 kg",
       "target": "Dairy cow"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5143,9 +4971,7 @@
       "capacity": "50 chicks",
       "type": "3-tier"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5205,9 +5031,7 @@
       "capacity": "10 kg",
       "type": "Automatic"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5267,9 +5091,7 @@
       "quantity": "10 pcs",
       "feature": "Antibacterial"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5329,9 +5151,7 @@
       "type": "Infrared",
       "lifespan": "5000h"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -5391,9 +5211,7 @@
       "weight": "1 kg",
       "type": "ADE multivitamin"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -5453,9 +5271,7 @@
       "weight": "1 kg",
       "use": "Stress recovery"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -5515,9 +5331,7 @@
       "volume": "500 ml",
       "type": "Broad-spectrum"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -5577,9 +5391,7 @@
       "weight": "5 kg",
       "type": "Mineral block"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -5639,9 +5451,7 @@
       "weight": "5 kg",
       "size": "20-30 pcs/kg"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5701,9 +5511,7 @@
       "weight": "10 kg",
       "type": "Fillet"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5763,9 +5571,7 @@
       "weight": "10 kg",
       "type": "Live"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5825,9 +5631,7 @@
       "weight": "5 kg",
       "process": "Boat-frozen"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5887,9 +5691,7 @@
       "size": "3-5 cm",
       "type": "Fingerling"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5949,9 +5751,7 @@
       "stage": "PL15",
       "healthStatus": "SPF certified"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -6011,9 +5811,7 @@
       "size": "5-7 cm",
       "type": "Monosex"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -6073,9 +5871,7 @@
       "weight": "20 kg",
       "protein": "40%"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -6135,9 +5931,7 @@
       "weight": "25 kg",
       "protein": "26%"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -6197,9 +5991,7 @@
       "weight": "20 kg",
       "protein": "38%"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -6259,9 +6051,7 @@
       "weight": "1 kg",
       "type": "Probiotic"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6321,9 +6111,7 @@
       "weight": "30 kg",
       "type": "Cow manure compost"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6383,9 +6171,7 @@
       "weight": "25 kg",
       "type": "Vermicompost"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -6445,9 +6231,7 @@
       "volume": "5 L",
       "type": "Fish hydrolysate"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6507,9 +6291,7 @@
       "weight": "5 kg",
       "usage": "Fruit trees"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6569,9 +6351,7 @@
       "weight": "1 kg",
       "usage": "General purpose"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6631,9 +6411,7 @@
       "weight": "10 kg",
       "type": "Slow-release"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -6693,9 +6471,7 @@
       "weight": "1 kg",
       "solubility": "Water soluble"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6755,9 +6531,7 @@
       "volume": "1 L",
       "origin": "Nha Trang"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6817,9 +6591,7 @@
       "volume": "5 L",
       "source": "Plant-based"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -6879,9 +6651,7 @@
       "weight": "500 g",
       "use": "Plant defense"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6941,9 +6711,7 @@
       "weight": "1 kg",
       "target": "Insect pests"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -7003,9 +6771,7 @@
       "weight": "500 g",
       "target": "Caterpillars"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -7065,9 +6831,7 @@
       "volume": "1 L",
       "origin": "Ninh Thuan"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7127,9 +6891,7 @@
       "coverage": "500 sqm",
       "power": "Solar"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7189,9 +6951,7 @@
       "quantity": "10 pcs",
       "target": "Corn borer"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -7251,9 +7011,7 @@
       "quantity": "20 sheets",
       "color": "Yellow"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -7313,9 +7071,7 @@
       "material": "Galvanized iron",
       "size": "30x15x15 cm"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -7375,9 +7131,7 @@
       "weight": "25 kg",
       "use": "Soil pH adjustment"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -7437,9 +7191,7 @@
       "weight": "1 kg",
       "use": "Composting"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -7499,9 +7251,7 @@
       "volume": "5 L",
       "target": "Broadleaf weeds"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7561,9 +7311,7 @@
       "volume": "1 L",
       "use": "Spray sticker"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -7623,9 +7371,7 @@
       "type": "Gasoline",
       "warranty": "12 months"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7685,9 +7431,7 @@
       "type": "Diesel",
       "warranty": "24 months"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7747,9 +7491,7 @@
       "power": "6.5 HP",
       "warranty": "18 months"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7809,9 +7551,7 @@
       "material": "Hardened steel",
       "width": "80 cm"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7871,9 +7611,7 @@
       "type": "Submersible",
       "warranty": "12 months"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7933,9 +7671,7 @@
       "type": "Drip irrigation",
       "includes": "Drippers and pipes"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7995,9 +7731,7 @@
       "radius": "5-10 m",
       "type": "Sprinkler"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -8057,9 +7791,7 @@
       "type": "Diesel",
       "capacity": "0.2 ha/hr"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -8119,9 +7851,7 @@
       "type": "Gasoline",
       "capacity": "500 kg/hr"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -8181,9 +7911,7 @@
       "type": "Electric",
       "fuel": "Electricity"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -8243,9 +7971,7 @@
       "capacity": "200 kg/hr",
       "warranty": "12 months"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -8305,9 +8031,7 @@
       "weight": "250 g",
       "process": "Vacuum fried"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8367,9 +8091,7 @@
       "weight": "250 g",
       "preservatives": "No"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8429,9 +8151,7 @@
       "weight": "250 g",
       "process": "Freeze-dried"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8491,9 +8211,7 @@
       "weight": "1 kg",
       "type": "Rice flour"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8553,9 +8271,7 @@
       "weight": "1 kg",
       "type": "Glutinous flour"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8615,9 +8331,7 @@
       "weight": "500 g",
       "process": "Roasted"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8677,9 +8391,7 @@
       "weight": "500 g",
       "type": "Traditional"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8739,9 +8451,7 @@
       "volume": "500 ml",
       "type": "Wild honey"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8801,9 +8511,7 @@
       "volume": "1 L",
       "type": "Longan honey"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -8863,9 +8571,7 @@
       "weight": "50 g",
       "type": "Royal jelly"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -8925,9 +8631,7 @@
       "weight": "200 g",
       "type": "Bee pollen"
     },
-    "badges": [
-      "verified_seller"
-    ],
+    "badges": ["verified_seller"],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3

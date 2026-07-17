@@ -11,10 +11,7 @@ export default async function ProductsRoutePage({
   const { locale } = await params
   const { genre, category } = await searchParams
 
-  const viewModel = resolveProductListingViewModel(
-    { genreId: genre, categoryId: category },
-    locale,
-  )
+  const viewModel = resolveProductListingViewModel({ genreId: genre, categoryId: category }, locale)
 
   return <ProductListingPage viewModel={viewModel} />
 }

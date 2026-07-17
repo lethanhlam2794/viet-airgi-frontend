@@ -5,8 +5,19 @@ import { SiteHeader } from '@/components/layout/site-header'
 import { renderWithProviders } from '@/test/render-with-providers'
 
 vi.mock('@/i18n/navigation', () => ({
-  Link: ({ href, children, ...props }: { href: string; children: React.ReactNode; className?: string; 'aria-label'?: string }) => (
-    <a href={href} {...props}>{children}</a>
+  Link: ({
+    href,
+    children,
+    ...props
+  }: {
+    href: string
+    children: React.ReactNode
+    className?: string
+    'aria-label'?: string
+  }) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
   ),
 }))
 

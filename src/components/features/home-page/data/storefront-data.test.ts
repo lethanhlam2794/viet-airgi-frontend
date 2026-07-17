@@ -10,8 +10,12 @@ import {
   createPlaceholderImageUrl,
   getActiveSortedCategories,
   getGenresByCategoryId,
+  getSellerById,
   resolveStorefrontProducts,
   storefrontCategories,
+  getActiveProductBySlug,
+  getCategoryById,
+  getGenreById,
 } from '@/components/features/home-page/data/storefront-data'
 import {
   PLACEHOLDER_TONES,
@@ -65,6 +69,14 @@ describe('storefront mock integration', () => {
     }
   })
 
+  it('adapts legacy seller avatars to visual placeholders', () => {
+    for (const seller of storefrontSellers) {
+      const resolvedSeller = getSellerById(seller.id)
+      expect(resolvedSeller?.avatar).toContain('https://placehold.co/')
+      expect(resolvedSeller?.avatar).not.toMatch(/made-in-china\.com|micstatic\.com/)
+    }
+  })
+
   it('all categories are active and sorted by sortOrder', () => {
     const sorted = getActiveSortedCategories()
     expect(sorted).toHaveLength(12)
@@ -86,9 +98,10 @@ describe('storefront mock integration', () => {
       const products = storefrontProducts.filter(
         (p) => p.genreId === genre.id && p.status === 'active',
       )
-      expect(products.length, `Genre ${genre.id} needs >= 4 active products`).toBeGreaterThanOrEqual(
-        4,
-      )
+      expect(
+        products.length,
+        `Genre ${genre.id} needs >= 4 active products`,
+      ).toBeGreaterThanOrEqual(4)
     }
   })
 
@@ -168,7 +181,10 @@ describe('storefront mock integration', () => {
           .filter((p) => p.genreId === activeGenres[j].id && p.status === 'active')
           .map((p) => p.id)
         for (const id of idsB) {
-          expect(idsA.has(id), `Product ${id} appears in both ${activeGenres[i].id} and ${activeGenres[j].id}`).toBe(false)
+          expect(
+            idsA.has(id),
+            `Product ${id} appears in both ${activeGenres[i].id} and ${activeGenres[j].id}`,
+          ).toBe(false)
         }
       }
     }
@@ -180,9 +196,7 @@ describe('createPlaceholderImageUrl tones', () => {
     for (const tone of PLACEHOLDER_TONES) {
       const { background, foreground } = PLACEHOLDER_PALETTE[tone]
       const url = createPlaceholderImageUrl(400, 300, 'Test', tone)
-      expect(url).toBe(
-        `https://placehold.co/400x300/${background}/${foreground}.png?text=Test`,
-      )
+      expect(url).toBe(`https://placehold.co/400x300/${background}/${foreground}.png?text=Test`)
     }
   })
 
@@ -203,5 +217,48 @@ describe('createPlaceholderImageUrl tones', () => {
       const url = createPlaceholderImageUrl(10, 10, 'x', tone)
       expect(url).toContain('.png?text=')
     }
+  })
+})
+
+describe('storefront-data new selectors', () => {
+  it('resolves active product by slug', () => {
+    const activeProducts = storefrontProducts.filter((p) => p.status === 'active')
+    expect(activeProducts.length).toBeGreaterThan(0)
+    const targetProduct = activeProducts[0]
+    const resolved = getActiveProductBySlug(targetProduct.slug, 'en')
+    expect(resolved).toBeDefined()
+    expect(resolved?.id).toBe(targetProduct.id)
+    expect(resolved?.images[0].url).toContain('https://placehold.co/')
+  })
+
+  it('returns undefined for nonexistent or inactive slug', () => {
+    expect(getActiveProductBySlug('non-existent-slug')).toBeUndefined()
+
+    const inactiveProducts = storefrontProducts.filter((p) => p.status === 'inactive')
+    if (inactiveProducts.length > 0) {
+      expect(getActiveProductBySlug(inactiveProducts[0].slug)).toBeUndefined()
+    }
+  })
+
+  it('resolves category by ID', () => {
+    const category = storefrontCategories[0]
+    const resolved = getCategoryById(category.id)
+    expect(resolved).toBeDefined()
+    expect(resolved?.id).toBe(category.id)
+  })
+
+  it('returns undefined for nonexistent category ID', () => {
+    expect(getCategoryById('nonexistent-category')).toBeUndefined()
+  })
+
+  it('resolves genre by ID', () => {
+    const genre = storefrontGenres[0]
+    const resolved = getGenreById(genre.id)
+    expect(resolved).toBeDefined()
+    expect(resolved?.id).toBe(genre.id)
+  })
+
+  it('returns undefined for nonexistent genre ID', () => {
+    expect(getGenreById('nonexistent-genre')).toBeUndefined()
   })
 })

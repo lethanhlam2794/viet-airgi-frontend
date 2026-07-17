@@ -156,5 +156,8 @@ describe('HomePage', () => {
     expect(html).not.toContain('custom.made-in-china.com')
     expect(html).not.toContain('expo.made-in-china.com')
     expect(html).not.toContain('activity.made-in-china.com')
+    expect(html).not.toContain('pic.made-in-china.com')
+    expect(html).not.toContain('image.made-in-china.com')
+    expect(html).not.toContain('micstatic.com')
   })
 })

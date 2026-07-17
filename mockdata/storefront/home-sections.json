@@ -68,28 +68,60 @@
   },
   "heroBenefits": {
     "id": "hero-benefits",
-    "productIds": ["prod-st25-rice-seed-10kg", "prod-sweet-corn-seed-1kg", "prod-st25-rice-5kg", "prod-dried-corn-kernel-25kg"]
+    "productIds": [
+      "prod-st25-rice-seed-10kg",
+      "prod-sweet-corn-seed-1kg",
+      "prod-st25-rice-5kg",
+      "prod-dried-corn-kernel-25kg"
+    ]
   },
   "showcases": [
     {
       "id": "manufacturing-showcase",
       "categoryId": "cat-rice-grains",
       "featureProductId": "prod-st25-rice-5kg",
-      "productIds": ["prod-st25-rice-seed-10kg", "prod-sweet-corn-seed-1kg", "prod-dried-corn-kernel-25kg", "prod-cat-chu-mango-5kg", "prod-dalat-baby-vegetables-3kg", "prod-black-pepper-500g", "prod-cinnamon-sticks-1kg", "prod-roasted-cashew-500g"],
+      "productIds": [
+        "prod-st25-rice-seed-10kg",
+        "prod-sweet-corn-seed-1kg",
+        "prod-dried-corn-kernel-25kg",
+        "prod-cat-chu-mango-5kg",
+        "prod-dalat-baby-vegetables-3kg",
+        "prod-black-pepper-500g",
+        "prod-cinnamon-sticks-1kg",
+        "prod-roasted-cashew-500g"
+      ],
       "tint": "tint-blue"
     },
     {
       "id": "consumer-showcase",
       "categoryId": "cat-coffee-tea-cocoa",
       "featureProductId": "prod-arabica-coffee-500g",
-      "productIds": ["prod-shan-tuyet-tea-200g", "prod-dried-coconut-chips-250g", "prod-dried-mango-250g", "prod-st25-rice-seed-10kg", "prod-black-pepper-500g", "prod-cinnamon-sticks-1kg", "prod-roasted-cashew-500g", "prod-dalat-baby-vegetables-3kg"],
+      "productIds": [
+        "prod-shan-tuyet-tea-200g",
+        "prod-dried-coconut-chips-250g",
+        "prod-dried-mango-250g",
+        "prod-st25-rice-seed-10kg",
+        "prod-black-pepper-500g",
+        "prod-cinnamon-sticks-1kg",
+        "prod-roasted-cashew-500g",
+        "prod-dalat-baby-vegetables-3kg"
+      ],
       "tint": "tint-amber"
     },
     {
       "id": "health-showcase",
       "categoryId": "cat-fertilizers-nutrition",
       "featureProductId": "prod-organic-microbial-fertilizer-25kg",
-      "productIds": ["prod-npk-fertilizer-5kg", "prod-biopesticide-1l", "prod-probiotic-poultry-feed-25kg", "prod-vannamei-shrimp-seed", "prod-sweet-corn-seed-1kg", "prod-dried-corn-kernel-25kg", "prod-cat-chu-mango-5kg", "prod-st25-rice-seed-10kg"],
+      "productIds": [
+        "prod-npk-fertilizer-5kg",
+        "prod-biopesticide-1l",
+        "prod-probiotic-poultry-feed-25kg",
+        "prod-vannamei-shrimp-seed",
+        "prod-sweet-corn-seed-1kg",
+        "prod-dried-corn-kernel-25kg",
+        "prod-cat-chu-mango-5kg",
+        "prod-st25-rice-seed-10kg"
+      ],
       "tint": "tint-green"
     }
   ],
@@ -105,21 +137,33 @@
       "id": "awards",
       "titleKey": "solutionAwardsTitle",
       "descriptionKey": "solutionAwardsDescription",
-      "productIds": ["prod-arabica-coffee-500g", "prod-shan-tuyet-tea-200g", "prod-black-pepper-500g"],
+      "productIds": [
+        "prod-arabica-coffee-500g",
+        "prod-shan-tuyet-tea-200g",
+        "prod-black-pepper-500g"
+      ],
       "tone": "solution-awards"
     },
     {
       "id": "customize",
       "titleKey": "solutionCustomizeTitle",
       "descriptionKey": "solutionCustomizeDescription",
-      "productIds": ["prod-organic-microbial-fertilizer-25kg", "prod-npk-fertilizer-5kg", "prod-biopesticide-1l"],
+      "productIds": [
+        "prod-organic-microbial-fertilizer-25kg",
+        "prod-npk-fertilizer-5kg",
+        "prod-biopesticide-1l"
+      ],
       "tone": "solution-customize"
     },
     {
       "id": "smart-expo",
       "titleKey": "solutionExpoTitle",
       "descriptionKey": "solutionExpoDescription",
-      "productIds": ["prod-centrifugal-water-pump", "prod-vannamei-shrimp-seed", "prod-probiotic-poultry-feed-25kg"],
+      "productIds": [
+        "prod-centrifugal-water-pump",
+        "prod-vannamei-shrimp-seed",
+        "prod-probiotic-poultry-feed-25kg"
+      ],
       "tone": "solution-expo"
     }
   ],

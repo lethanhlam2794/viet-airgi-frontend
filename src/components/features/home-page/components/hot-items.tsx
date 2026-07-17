@@ -12,7 +12,7 @@ export function HotItems() {
   const hotCategoryIds = getHotCategoryIds()
   const categories = hotCategoryIds
     .map((categoryId) => storefrontCategories.find((category) => category.id === categoryId))
-    .filter((category): category is typeof storefrontCategories[number] => category !== undefined)
+    .filter((category): category is (typeof storefrontCategories)[number] => category !== undefined)
     .map((category) => ({
       ...category,
       href: `/${locale}/genres#category-${category.id}`,

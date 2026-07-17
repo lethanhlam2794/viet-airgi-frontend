@@ -23,7 +23,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
   const categoryIds = getMobileCategoryIds()
   const categories = categoryIds
     .map((id) => storefrontCategories.find((c) => c.id === id))
-    .filter((c): c is typeof storefrontCategories[number] => c !== undefined)
+    .filter((c): c is (typeof storefrontCategories)[number] => c !== undefined)
     .map((c) => ({
       ...c,
       href: `/${locale}/genres#category-${c.id}`,
@@ -71,7 +71,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
         <div className="border-border flex h-12 items-center justify-between border-b px-4">
           <a
             href={`/${locale}`}
-            className="text-brand font-bold hover:opacity-80 transition-opacity"
+            className="text-brand font-bold transition-opacity hover:opacity-80"
             onClick={onClose}
           >
             Viet Agri
@@ -88,7 +88,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
         <nav className="overflow-y-auto py-2" style={{ maxHeight: 'calc(100vh - 3rem)' }}>
           <a
             href={`/${locale}/products`}
-            className="text-foreground hover:bg-muted flex h-11 items-center px-4 text-sm font-semibold transition-colors border-b border-neutral-100"
+            className="text-foreground hover:bg-muted flex h-11 items-center border-b border-neutral-100 px-4 text-sm font-semibold transition-colors"
             onClick={onClose}
           >
             {tHeader('products')}

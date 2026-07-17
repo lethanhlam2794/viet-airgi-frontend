@@ -184,7 +184,7 @@ test.describe('Structure and semantics', () => {
 
     const h2s = page.locator('h2')
     const count = await h2s.count()
-    expect(count).toBe(7)
+    expect(count).toBe(8)
   })
 
   test('representative images have alt text', async ({ page }) => {

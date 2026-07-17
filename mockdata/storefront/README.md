@@ -33,29 +33,29 @@ pnpm mock:storefront:check
 
 ### Taxonomy (12 categories / 36 genres)
 
-| File | Description |
-|------|-------------|
+| File              | Description                                                                                                                                                                                                                                     |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `categories.json` | 12 danh mục nông nghiệp: Hạt giống & cây giống, Lúa gạo & ngũ cốc, Rau củ quả, Cà phê/Trà/Ca cao, Gia vị & thảo mộc, Hạt & cây công nghiệp, Chăn nuôi, Thủy sản, Phân bón & dinh dưỡng, Bảo vệ thực vật, Máy móc & tưới tiêu, Nông sản chế biến |
-| `genres.json` | 36 thể loại (3 active genres/category), mỗi record có `categoryId` |
+| `genres.json`     | 36 thể loại (3 active genres/category), mỗi record có `categoryId`                                                                                                                                                                              |
 
 ### Catalog
 
-| File | Description |
-|------|-------------|
+| File            | Description                                                                                                     |
+| --------------- | --------------------------------------------------------------------------------------------------------------- |
 | `products.json` | Sản phẩm nông nghiệp với giá VND, tồn kho, seller, rating. Mỗi active genre có tối thiểu 4 active product riêng |
-| `sellers.json` | 6 nhà cung cấp nông nghiệp (HTX giống, nông sản, cà phê/gia vị, chế biến, chăn nuôi/thủy sản, máy nông nghiệp) |
-| `banners.json` | 3 banner chiến dịch nông nghiệp |
+| `sellers.json`  | 6 nhà cung cấp nông nghiệp (HTX giống, nông sản, cà phê/gia vị, chế biến, chăn nuôi/thủy sản, máy nông nghiệp)  |
+| `banners.json`  | 3 banner chiến dịch nông nghiệp                                                                                 |
 
 ### Configuration
 
-| File | Description |
-|------|-------------|
+| File                 | Description                                                                                                                                                                        |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `home-sections.json` | Cấu hình tất cả section: rails (selectedForYou, recommendedProducts, recommendationRail), heroBenefits, showcases (3), sourcingSolutions (4), navigation (mobile + hot categories) |
 
 ### Demo assets
 
-| File | Description |
-|------|-------------|
+| File                   | Description                                          |
+| ---------------------- | ---------------------------------------------------- |
 | `demo-image-pool.json` | 24 URL ảnh legacy từ mockdata cũ, giữ nguyên để demo |
 
 ## Conventions

@@ -15,7 +15,7 @@ export function EasySourcing() {
 
   return (
     <section className="pt-8 pb-3" aria-labelledby="sourcing-heading">
-      <div className="relative min-h-[400px] overflow-hidden bg-home-easy-canvas">
+      <div className="bg-home-easy-canvas relative min-h-[400px] overflow-hidden">
         <Image
           src={createPlaceholderImageUrl(1440, 400, t('easySourcingImageLabel'), 'easy-sourcing')}
           alt={t('easySourcingImageAlt')}

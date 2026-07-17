@@ -137,7 +137,7 @@ export function SiteHeader() {
 
             <a
               href={`/${locale}/products`}
-              className="hover:text-brand transition-colors text-sm font-medium flex h-full items-center"
+              className="hover:text-brand flex h-full items-center text-sm font-medium transition-colors"
             >
               {t('products')}
             </a>

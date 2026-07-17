@@ -127,7 +127,9 @@ test.describe('Accessibility and structure', () => {
     for (let i = 0; i < count; i++) {
       const href = await links.nth(i).getAttribute('href')
       if (href) {
-        expect(href).toMatch(/^(#|#main-content|\/en|\/en\/products(\?.*)?|\/en\/genres|\/en\/genres#.*)$/)
+        expect(href).toMatch(
+          /^(#|#main-content|\/en|\/en\/products(\?.*)?|\/en\/products\/[a-zA-Z0-9_-]+|\/en\/genres|\/en\/genres#.*|\/en\/login|\/en\/register|\/en\/verify-code)$/,
+        )
       }
     }
   })

@@ -148,7 +148,10 @@ export function CategorySidebar() {
               ))}
             </div>
             <div className="mt-auto border-t border-neutral-200 pt-4">
-              <a href={`/${locale}/genres`} className="text-sm font-bold underline underline-offset-4">
+              <a
+                href={`/${locale}/genres`}
+                className="text-sm font-bold underline underline-offset-4"
+              >
                 {t('moreCategories')}
               </a>
               <p className="mt-3 text-sm leading-5 text-neutral-500">

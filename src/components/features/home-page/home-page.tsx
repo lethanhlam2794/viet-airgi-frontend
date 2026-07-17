@@ -45,11 +45,8 @@ export function HomePage() {
           ? toHomeProduct(featureProduct, locale)
           : ({ id: 'placeholder', title: '', image: '', href: '#' } as HomeProduct),
         gridProducts: gridProducts.map((p) => toHomeProduct(p, locale)),
-        tint: sc.tint === 'tint-amber'
-          ? '#fef3c7'
-          : sc.tint === 'tint-green'
-            ? '#f0fdf4'
-            : '#f0f9ff',
+        tint:
+          sc.tint === 'tint-amber' ? '#fef3c7' : sc.tint === 'tint-green' ? '#f0fdf4' : '#f0f9ff',
         categoryId: sc.categoryId,
         id: sc.id,
       }

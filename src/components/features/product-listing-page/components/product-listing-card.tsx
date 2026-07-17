@@ -15,11 +15,11 @@ export function ProductListingCard({ product, variant }: ProductListingCardProps
   return (
     <a
       href={product.href}
-      className="group flex flex-col h-full bg-surface rounded-md border border-neutral-200/60 p-2.5 transition-all hover:shadow-md hover:border-brand/40"
+      className="group bg-surface hover:border-brand/40 flex h-full flex-col rounded-md border border-neutral-200/60 p-2.5 transition-all hover:shadow-md"
       data-testid={`product-card-${variant}`}
     >
       {/* Image Container */}
-      <div className="relative aspect-square w-full bg-muted rounded overflow-hidden">
+      <div className="bg-muted relative aspect-square w-full overflow-hidden rounded">
         <Image
           src={product.image}
           alt={product.imageAlt}
@@ -34,25 +34,21 @@ export function ProductListingCard({ product, variant }: ProductListingCardProps
       </div>
 
       {/* Content */}
-      <div className="flex flex-col flex-1 pt-2.5">
+      <div className="flex flex-1 flex-col pt-2.5">
         {/* Title */}
-        <h3 className="text-foreground text-sm font-medium line-clamp-2 leading-tight min-h-[2.5rem] group-hover:text-brand transition-colors">
+        <h3 className="text-foreground group-hover:text-brand line-clamp-2 min-h-[2.5rem] text-sm leading-tight font-medium transition-colors">
           {product.title}
         </h3>
 
         {/* Price */}
-        <div className="mt-1 text-base font-bold text-red-700">
-          {product.price}
-        </div>
+        <div className="mt-1 text-base font-bold text-red-700">{product.price}</div>
 
         {/* MOQ (Min. Order) */}
-        <div className="mt-0.5 text-xs text-neutral-500">
-          {product.moqLabel}
-        </div>
+        <div className="mt-0.5 text-xs text-neutral-500">{product.moqLabel}</div>
 
         {/* Rating, Sold Count & Seller details (Grid Variant Only) */}
         {!isCompact && (
-          <div className="mt-auto pt-2 border-t border-neutral-100 flex flex-col gap-1.5">
+          <div className="mt-auto flex flex-col gap-1.5 border-t border-neutral-100 pt-2">
             {/* Rating and Sold Count */}
             {product.rating && (
               <div className="flex items-center gap-1.5 text-xs text-neutral-500">
@@ -76,7 +72,7 @@ export function ProductListingCard({ product, variant }: ProductListingCardProps
               <div className="flex items-center gap-1 text-xs text-neutral-500">
                 <span className="truncate font-medium">{product.seller.displayName}</span>
                 {product.seller.isVerified && (
-                  <ShieldCheck className="h-3.5 w-3.5 text-brand shrink-0" aria-hidden="true" />
+                  <ShieldCheck className="text-brand h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 )}
               </div>
             )}

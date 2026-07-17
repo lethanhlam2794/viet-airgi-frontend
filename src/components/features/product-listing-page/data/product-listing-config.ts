@@ -15,20 +15,12 @@ export const PRODUCT_LISTING_PANELS: PanelConfig[] = [
   {
     id: 'buyer-interest',
     titleKey: 'buyerInterest',
-    productIds: [
-      'prod-st25-rice-seed-10kg',
-      'prod-cat-chu-mango-5kg',
-      'prod-arabica-coffee-500g',
-    ],
+    productIds: ['prod-st25-rice-seed-10kg', 'prod-cat-chu-mango-5kg', 'prod-arabica-coffee-500g'],
   },
   {
     id: 'best-selling',
     titleKey: 'bestSelling',
-    productIds: [
-      'prod-st25-rice-5kg',
-      'prod-black-pepper-500g',
-      'prod-roasted-cashew-500g',
-    ],
+    productIds: ['prod-st25-rice-5kg', 'prod-black-pepper-500g', 'prod-roasted-cashew-500g'],
   },
   {
     id: 'highlighted-arrivals',

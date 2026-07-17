@@ -11,18 +11,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'pic.made-in-china.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'www.micstatic.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'image.made-in-china.com',
-      },
-      {
-        protocol: 'https',
         hostname: 'vdone.greensoftware.asia',
         pathname: '/assets/banners/**',
       },

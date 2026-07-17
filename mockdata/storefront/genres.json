@@ -211,7 +211,11 @@
     "id": "genre-biostimulants",
     "categoryId": "cat-fertilizers-nutrition",
     "slug": "biostimulants",
-    "name": { "vi": "Chất kích thích sinh học", "en": "Biostimulants", "ja": "バイオスティミュラント" },
+    "name": {
+      "vi": "Chất kích thích sinh học",
+      "en": "Biostimulants",
+      "ja": "バイオスティミュラント"
+    },
     "href": "#",
     "isActive": true
   },
@@ -259,7 +263,11 @@
     "id": "genre-harvest-postharvest",
     "categoryId": "cat-agricultural-machinery",
     "slug": "harvest-postharvest",
-    "name": { "vi": "Thu hoạch & sau thu hoạch", "en": "Harvest & Post-harvest", "ja": "収穫・収穫後処理" },
+    "name": {
+      "vi": "Thu hoạch & sau thu hoạch",
+      "en": "Harvest & Post-harvest",
+      "ja": "収穫・収穫後処理"
+    },
     "href": "#",
     "isActive": true
   },

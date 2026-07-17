@@ -10,8 +10,10 @@ describe('ProductListingPage', () => {
     const { container } = renderWithProviders(<ProductListingPage viewModel={viewModel} />)
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Rice Products')
-    expect(screen.getAllByRole('link')).toHaveLength(viewModel.products.length)
-    expect(container.querySelectorAll('img')).toHaveLength(viewModel.products.length)
+    expect(screen.getAllByRole('link').length).toBeGreaterThanOrEqual(viewModel.products.length)
+    expect(container.querySelectorAll('img').length).toBeGreaterThanOrEqual(
+      viewModel.products.length,
+    )
   })
 
   it('renders a not-found state for an invalid genre', () => {

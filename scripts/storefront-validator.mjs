@@ -73,10 +73,7 @@ export function validateStorefrontData(data) {
     if (!sellerIds.has(product.sellerId)) {
       throw new Error(`Product ${product.id} references unknown seller ${product.sellerId}`)
     }
-    if (
-      product.inventory.available !==
-      product.inventory.quantity - product.inventory.reserved
-    ) {
+    if (product.inventory.available !== product.inventory.quantity - product.inventory.reserved) {
       throw new Error(`Product ${product.id} has inconsistent inventory`)
     }
     if (product.href !== '#') {
@@ -125,9 +122,7 @@ export function validateStorefrontData(data) {
 
   for (const [genreId, count] of genreProductCounts) {
     if (count < 4) {
-      throw new Error(
-        `Genre ${genreId} has ${count} active product(s), minimum 4 required`,
-      )
+      throw new Error(`Genre ${genreId} has ${count} active product(s), minimum 4 required`)
     }
   }
 
@@ -164,7 +159,9 @@ export function validateStorefrontData(data) {
         )
       }
       if (showcase.categoryId && !categoryIds.has(showcase.categoryId)) {
-        throw new Error(`Showcase ${showcase.id} references unknown category ${showcase.categoryId}`)
+        throw new Error(
+          `Showcase ${showcase.id} references unknown category ${showcase.categoryId}`,
+        )
       }
       for (const productId of showcase.productIds) {
         if (!productIds.has(productId)) {

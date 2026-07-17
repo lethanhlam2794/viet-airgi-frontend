@@ -12,6 +12,7 @@ import type {
   StorefrontCategory,
   StorefrontProduct,
   StorefrontSeller,
+  StorefrontGenre,
 } from '@/components/features/home-page/types/home-page'
 import { PLACEHOLDER_PALETTE } from '@/components/features/home-page/data/storefront-visual-config'
 import type { PlaceholderTone } from '@/components/features/home-page/data/storefront-visual-config'
@@ -19,6 +20,21 @@ import type { PlaceholderTone } from '@/components/features/home-page/data/store
 export function getLocalizedStorefrontText(copy: LocalizedHomeText, locale: string): string {
   const supportedLocale: HomeLocale = locale === 'vi' || locale === 'ja' ? locale : 'en'
   return copy[supportedLocale]
+}
+
+function toVisualPlaceholderProduct(
+  product: StorefrontProduct,
+  locale: string = 'en',
+): StorefrontProduct {
+  const title = getLocalizedStorefrontText(product.title, locale)
+
+  return {
+    ...product,
+    images: product.images.map((image, index) => ({
+      ...image,
+      url: createPlaceholderImageUrl(300, 300, `${title} (${index + 1})`, 'product-thumb'),
+    })),
+  }
 }
 
 export function getActiveSortedCategories(locale?: string): StorefrontCategory[] {
@@ -37,20 +53,13 @@ export function getActiveSortedCategories(locale?: string): StorefrontCategory[]
 export function getActiveStorefrontProducts(locale?: string): StorefrontProduct[] {
   return storefrontProducts
     .filter((product) => product.status === 'active')
-    .map((product) => {
-      const title = getLocalizedStorefrontText(product.title, locale ?? 'en')
-      return {
-        ...product,
-        images: product.images.map((img, index) => ({
-          ...img,
-          url: createPlaceholderImageUrl(300, 300, `${title} (${index + 1})`, 'product-thumb'),
-        })),
-      }
-    })
+    .map((product) => toVisualPlaceholderProduct(product, locale))
 }
 
 export function getGenresByCategoryId(categoryId: string, locale?: string) {
-  const genres = storefrontGenres.filter((genre) => genre.categoryId === categoryId && genre.isActive)
+  const genres = storefrontGenres.filter(
+    (genre) => genre.categoryId === categoryId && genre.isActive,
+  )
   if (!locale) return genres
   return genres.map((g) => ({
     ...g,
@@ -59,40 +68,40 @@ export function getGenresByCategoryId(categoryId: string, locale?: string) {
 }
 
 export function getSellerById(sellerId: string): StorefrontSeller | undefined {
-  return storefrontSellers.find((seller) => seller.id === sellerId)
+  const seller = storefrontSellers.find((candidate) => candidate.id === sellerId)
+  if (!seller) return undefined
+
+  return {
+    ...seller,
+    avatar: createPlaceholderImageUrl(128, 128, seller.displayName, 'product-thumb'),
+  }
 }
 
-export function resolveStorefrontProducts(productIds: readonly string[], locale?: string): StorefrontProduct[] {
+export function resolveStorefrontProducts(
+  productIds: readonly string[],
+  locale?: string,
+): StorefrontProduct[] {
   const productsById = new Map<string, StorefrontProduct>(
-    storefrontProducts.map((product) => {
-      const title = getLocalizedStorefrontText(product.title, locale ?? 'en')
-      return [
-        product.id,
-        {
-          ...product,
-          images: product.images.map((img, index) => ({
-            ...img,
-            url: createPlaceholderImageUrl(300, 300, `${title} (${index + 1})`, 'product-thumb'),
-          })),
-        },
-      ]
-    }),
+    storefrontProducts.map((product) => [product.id, toVisualPlaceholderProduct(product, locale)]),
   )
   return productIds
     .map((productId) => productsById.get(productId))
     .filter((product): product is StorefrontProduct => product !== undefined)
 }
 
-export function getActiveProductsByGenreId(genreId: string): StorefrontProduct[] {
+export function getActiveProductsByGenreId(genreId: string, locale?: string): StorefrontProduct[] {
   return storefrontProducts
     .filter((p) => p.genreId === genreId && p.status === 'active')
-    .slice()
+    .map((product) => toVisualPlaceholderProduct(product, locale))
 }
 
-export function getActiveProductsByCategoryId(categoryId: string): StorefrontProduct[] {
+export function getActiveProductsByCategoryId(
+  categoryId: string,
+  locale?: string,
+): StorefrontProduct[] {
   return storefrontProducts
     .filter((p) => p.categoryId === categoryId && p.status === 'active')
-    .slice()
+    .map((product) => toVisualPlaceholderProduct(product, locale))
 }
 
 export function toHomeProduct(product: StorefrontProduct, locale: string): HomeProduct {
@@ -107,7 +116,7 @@ export function toHomeProduct(product: StorefrontProduct, locale: string): HomeP
 export function resolveHeroBenefitProducts(locale: string): HomeProduct[] {
   const heroBenefits = storefrontHomeSections.heroBenefits
   if (!heroBenefits) return []
-  const products = resolveStorefrontProducts(heroBenefits.productIds)
+  const products = resolveStorefrontProducts(heroBenefits.productIds, locale)
   return products.map((p) => toHomeProduct(p, locale))
 }
 
@@ -143,6 +152,23 @@ export function createPlaceholderImageUrl(
 ): string {
   const { background, foreground } = PLACEHOLDER_PALETTE[tone]
   return `https://placehold.co/${width}x${height}/${background}/${foreground}.png?text=${encodeURIComponent(text)}`
+}
+
+export function getActiveProductBySlug(
+  slug: string,
+  locale?: string,
+): StorefrontProduct | undefined {
+  const product = storefrontProducts.find((p) => p.slug === slug && p.status === 'active')
+  if (!product) return undefined
+  return toVisualPlaceholderProduct(product, locale)
+}
+
+export function getCategoryById(categoryId: string): StorefrontCategory | undefined {
+  return storefrontCategories.find((c) => c.id === categoryId)
+}
+
+export function getGenreById(genreId: string): StorefrontGenre | undefined {
+  return storefrontGenres.find((g) => g.id === genreId)
 }
 
 export { storefrontCategories }

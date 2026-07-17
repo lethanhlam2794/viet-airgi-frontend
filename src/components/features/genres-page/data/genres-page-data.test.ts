@@ -136,6 +136,8 @@ describe('genres-page-data resolver', () => {
     const vm = resolveGenresPageViewModel('en')
     for (const group of vm.macroGroups) {
       expect(group.representativeImage.length).toBeGreaterThan(0)
+      expect(group.representativeImage).toContain('https://placehold.co/')
+      expect(group.representativeImage).not.toMatch(/made-in-china\.com|micstatic\.com/)
       expect(group.representativeAlt.length).toBeGreaterThan(0)
     }
   })
