@@ -1,66 +1,34 @@
-import { describe, it, expect } from 'vitest'
-import { screen, within } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import { screen } from '@testing-library/react'
 import { renderWithProviders } from '@/test/render-with-providers'
 import { ProductListingPage } from '@/components/features/product-listing-page/product-listing-page'
+import { resolveProductListingViewModel } from '@/components/features/product-listing-page/data/product-listing-data'
 
-describe('ProductListingPage Component', () => {
-  it('renders page layout, title, and headings in correct hierarchy', () => {
-    renderWithProviders(<ProductListingPage />)
+describe('ProductListingPage', () => {
+  it('renders the server-resolved genre heading and products', () => {
+    const viewModel = resolveProductListingViewModel({ genreId: 'genre-rice-products' }, 'en')
+    const { container } = renderWithProviders(<ProductListingPage viewModel={viewModel} />)
 
-    // H1 title from hero
-    const h1 = screen.getByRole('heading', { level: 1 })
-    expect(h1).toBeInTheDocument()
-    expect(h1).toHaveTextContent('Source Smarter, Grow Further')
-
-    // 4 Curated panels headings (H2s)
-    const h2s = screen.getAllByRole('heading', { level: 2 })
-    const h2Texts = h2s.map((h) => h.textContent)
-    expect(h2Texts).toContain('Buyer Interest')
-    expect(h2Texts).toContain('Best Selling')
-    expect(h2Texts).toContain('Highlighted Arrivals')
-    expect(h2Texts).toContain('Weekly Trends')
-    expect(h2Texts).toContain('You May Like')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Rice Products')
+    expect(screen.getAllByRole('link')).toHaveLength(viewModel.products.length)
+    expect(container.querySelectorAll('img')).toHaveLength(viewModel.products.length)
   })
 
-  it('renders exactly 3 compact cards per curated panel', () => {
-    renderWithProviders(<ProductListingPage />)
+  it('renders a not-found state for an invalid genre', () => {
+    const viewModel = resolveProductListingViewModel({ genreId: 'genre-nonexistent' }, 'en')
+    renderWithProviders(<ProductListingPage viewModel={viewModel} />)
 
-    const panels = ['Buyer Interest', 'Best Selling', 'Highlighted Arrivals', 'Weekly Trends']
-    panels.forEach((panelName) => {
-      const panel = screen.getByRole('region', { name: panelName })
-      expect(panel).toBeInTheDocument()
-      const cards = within(panel).getAllByTestId('product-card-compact')
-      expect(cards).toHaveLength(3)
-    })
+    expect(screen.getByRole('heading', { name: 'Genre not found' })).toBeInTheDocument()
+    expect(screen.getByText('The requested product group is not available.')).toBeInTheDocument()
   })
 
-  it('renders exactly 19 active product cards in the main grid', () => {
-    renderWithProviders(<ProductListingPage />)
+  it('renders an empty state for a mismatched genre and category', () => {
+    const viewModel = resolveProductListingViewModel(
+      { genreId: 'genre-rice-products', categoryId: 'cat-seeds-seedlings' },
+      'en',
+    )
+    renderWithProviders(<ProductListingPage viewModel={viewModel} />)
 
-    // Filter main grid cards (which use the "grid" variant)
-    const gridCards = screen.getAllByTestId('product-card-grid')
-    expect(gridCards).toHaveLength(21)
-  })
-
-  it('ensures all images have alt attributes and no reference PNG is loaded', () => {
-    renderWithProviders(<ProductListingPage />)
-
-    const images = screen.getAllByRole('img')
-    expect(images.length).toBeGreaterThan(0)
-
-    images.forEach((img) => {
-      expect(img).toHaveAttribute('alt')
-      const src = img.getAttribute('src')
-      expect(src).not.toContain('product-listing-page.png')
-    })
-  })
-
-  it('has valid breadcrumb navigation', () => {
-    renderWithProviders(<ProductListingPage />)
-
-    const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' })
-    expect(breadcrumb).toBeInTheDocument()
-    expect(within(breadcrumb).getByText('Home')).toBeInTheDocument()
-    expect(within(breadcrumb).getByText('Products')).toBeInTheDocument()
+    expect(screen.getByText('No products found.')).toBeInTheDocument()
   })
 })
