@@ -12,7 +12,7 @@ export function ServiceHighlights({ products }: ServiceHighlightsProps) {
         <a
           key={product.id}
           href={product.href}
-          className="group bg-muted flex min-h-[112px] items-center justify-between overflow-hidden rounded-lg px-4 py-3 transition-colors hover:bg-neutral-100"
+          className="group bg-muted flex min-h-[112px] items-center justify-between overflow-hidden rounded-lg px-4 py-3 transition-colors hover:bg-surface-muted"
         >
           <span className="text-foreground max-w-[120px] text-sm leading-5 font-bold">
             {product.title}

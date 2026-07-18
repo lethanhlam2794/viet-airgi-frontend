@@ -5,12 +5,12 @@ import { ServiceHighlights } from '@/components/features/home-page/components/se
 import { RecommendationRail } from '@/components/features/home-page/components/recommendation-rail'
 import type {
   HomeProduct,
-  StorefrontProduct,
+  NavigableStorefrontProduct,
 } from '@/components/features/home-page/types/home-page'
 
 interface HeroMarketplaceProps {
   benefits: HomeProduct[]
-  recommendations: StorefrontProduct[]
+  recommendations: NavigableStorefrontProduct[]
 }
 
 export function HeroMarketplace({ benefits, recommendations }: HeroMarketplaceProps) {

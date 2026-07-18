@@ -6,10 +6,10 @@ import {
   getLocalizedStorefrontText,
   getSellerById,
 } from '@/components/features/home-page/data/storefront-data'
-import type { StorefrontProduct } from '@/components/features/home-page/types/home-page'
+import type { NavigableStorefrontProduct } from '@/components/features/home-page/types/home-page'
 
 interface RecommendedProductsProps {
-  products: StorefrontProduct[]
+  products: NavigableStorefrontProduct[]
 }
 
 export function RecommendedProducts({ products }: RecommendedProductsProps) {
@@ -37,20 +37,20 @@ export function RecommendedProducts({ products }: RecommendedProductsProps) {
                   className="object-contain p-3 transition-transform group-hover:scale-105"
                 />
               </span>
-              <span className="group-hover:text-brand mt-3 line-clamp-2 block text-sm leading-5 transition-colors">
+              <span className="group-hover:text-primary-green-strong mt-3 line-clamp-2 block text-sm leading-5 transition-colors">
                 {title}
               </span>
-              <span className="mt-1 block text-base font-bold text-red-700">
+              <span className="mt-1 block text-base font-bold text-price">
                 {formatStorefrontPrice(product, locale)}
               </span>
-              <span className="mt-1 flex items-center gap-1 text-xs text-neutral-500">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
+              <span className="mt-1 flex items-center gap-1 text-xs text-content-muted">
+                <Star className="h-3.5 w-3.5 fill-rating text-rating" aria-hidden="true" />
                 <span>{product.rating.average.toFixed(1)}</span>
                 <span>·</span>
                 <span>{t('soldCount', { count: product.soldCount.toLocaleString(locale) })}</span>
               </span>
               {seller ? (
-                <span className="mt-1 line-clamp-1 block text-xs text-neutral-500">
+                <span className="mt-1 line-clamp-1 block text-xs text-content-muted">
                   {seller.displayName}
                 </span>
               ) : null}

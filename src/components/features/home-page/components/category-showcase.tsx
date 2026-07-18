@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import type { HomeProduct } from '@/components/features/home-page/types/home-page'
 
@@ -8,6 +9,8 @@ interface CategoryShowcaseProps {
 }
 
 export function CategoryShowcase({ featureProduct, gridProducts, tint }: CategoryShowcaseProps) {
+  const t = useTranslations('home')
+
   return (
     <section className="py-6" aria-label={`Product showcase: ${featureProduct.title}`}>
       <div className="flex flex-col gap-4 xl:flex-row">
@@ -38,14 +41,14 @@ export function CategoryShowcase({ featureProduct, gridProducts, tint }: Categor
                 {featureProduct.title}
               </h3>
               <p className="text-subdued-text mt-1 text-xs">
-                View top agricultural suppliers and latest products
+                {t('viewTopCategories')}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {gridProducts.slice(0, 4).map((p) => (
                   <a
                     key={p.id}
                     href={p.href}
-                    className="border-border text-foreground hover:border-brand inline-flex h-7 items-center rounded-full border px-3 text-xs transition-colors"
+                    className="border-border text-foreground hover:border-primary-green-strong inline-flex h-7 items-center rounded-full border px-3 text-xs transition-colors"
                   >
                     {p.title}
                   </a>
@@ -61,7 +64,7 @@ export function CategoryShowcase({ featureProduct, gridProducts, tint }: Categor
               <a
                 key={product.id}
                 href={product.href}
-                className="group border-border bg-surface hover:border-brand flex flex-col rounded-md border transition-colors"
+                className="group border-border bg-surface hover:border-primary-green-strong flex flex-col rounded-md border transition-colors"
               >
                 <div
                   className="bg-muted relative w-full overflow-hidden rounded-t-md"

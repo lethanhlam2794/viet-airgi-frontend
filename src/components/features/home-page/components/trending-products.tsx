@@ -5,10 +5,10 @@ import {
   getLocalizedStorefrontText,
   getSellerById,
 } from '@/components/features/home-page/data/storefront-data'
-import type { StorefrontProduct } from '@/components/features/home-page/types/home-page'
+import type { NavigableStorefrontProduct } from '@/components/features/home-page/types/home-page'
 
 interface TrendingProductsProps {
-  products: StorefrontProduct[]
+  products: NavigableStorefrontProduct[]
 }
 
 export function TrendingProducts({ products }: TrendingProductsProps) {
@@ -40,14 +40,14 @@ export function TrendingProducts({ products }: TrendingProductsProps) {
                   className="object-contain p-3 mix-blend-multiply transition-transform group-hover:scale-105"
                 />
               </span>
-              <span className="group-hover:text-brand mt-3 line-clamp-2 text-sm leading-5 transition-colors">
+              <span className="group-hover:text-primary-green-strong mt-3 line-clamp-2 text-sm leading-5 transition-colors">
                 {title}
               </span>
-              <span className="mt-1 text-sm font-bold text-red-700">
+              <span className="mt-1 text-sm font-bold text-price">
                 {formatStorefrontPrice(product, locale)}
               </span>
               {seller ? (
-                <span className="mt-0.5 line-clamp-1 text-xs text-neutral-500">
+                <span className="mt-0.5 line-clamp-1 text-xs text-content-muted">
                   {seller.displayName}
                 </span>
               ) : null}

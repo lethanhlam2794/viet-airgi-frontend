@@ -13,9 +13,15 @@ import type {
   StorefrontProduct,
   StorefrontSeller,
   StorefrontGenre,
+  NavigableStorefrontProduct,
 } from '@/components/features/home-page/types/home-page'
 import { PLACEHOLDER_PALETTE } from '@/components/features/home-page/data/storefront-visual-config'
 import type { PlaceholderTone } from '@/components/features/home-page/data/storefront-visual-config'
+import {
+  getProductDetailHref,
+  getCategoryProductsHref,
+  getGenreProductsHref,
+} from '@/constants/routes'
 
 export function getLocalizedStorefrontText(copy: LocalizedHomeText, locale: string): string {
   const supportedLocale: HomeLocale = locale === 'vi' || locale === 'ja' ? locale : 'en'
@@ -45,25 +51,31 @@ export function getActiveSortedCategories(locale?: string): StorefrontCategory[]
       if (!locale) return c
       return {
         ...c,
-        href: `/${locale}/genres#category-${c.id}`,
+        href: getCategoryProductsHref(locale, c.id),
       }
     })
 }
 
 export function getActiveStorefrontProducts(locale?: string): StorefrontProduct[] {
+  const activeCategories = new Set(storefrontCategories.filter(c => c.isActive).map(c => c.id))
+  const activeGenres = new Set(storefrontGenres.filter(g => g.isActive && activeCategories.has(g.categoryId)).map(g => g.id))
+
   return storefrontProducts
-    .filter((product) => product.status === 'active')
+    .filter((product) => product.status === 'active' && activeCategories.has(product.categoryId) && activeGenres.has(product.genreId))
     .map((product) => toVisualPlaceholderProduct(product, locale))
 }
 
 export function getGenresByCategoryId(categoryId: string, locale?: string) {
+  const category = storefrontCategories.find(c => c.id === categoryId && c.isActive)
+  if (!category) return []
+
   const genres = storefrontGenres.filter(
     (genre) => genre.categoryId === categoryId && genre.isActive,
   )
   if (!locale) return genres
   return genres.map((g) => ({
     ...g,
-    href: `/${locale}/genres#genre-${g.id}`,
+    href: getGenreProductsHref(locale, g.id),
   }))
 }
 
@@ -81,8 +93,13 @@ export function resolveStorefrontProducts(
   productIds: readonly string[],
   locale?: string,
 ): StorefrontProduct[] {
+  const activeCategories = new Set(storefrontCategories.filter(c => c.isActive).map(c => c.id))
+  const activeGenres = new Set(storefrontGenres.filter(g => g.isActive && activeCategories.has(g.categoryId)).map(g => g.id))
+
   const productsById = new Map<string, StorefrontProduct>(
-    storefrontProducts.map((product) => [product.id, toVisualPlaceholderProduct(product, locale)]),
+    storefrontProducts
+      .filter((p) => p.status === 'active' && activeCategories.has(p.categoryId) && activeGenres.has(p.genreId))
+      .map((product) => [product.id, toVisualPlaceholderProduct(product, locale)]),
   )
   return productIds
     .map((productId) => productsById.get(productId))
@@ -90,6 +107,11 @@ export function resolveStorefrontProducts(
 }
 
 export function getActiveProductsByGenreId(genreId: string, locale?: string): StorefrontProduct[] {
+  const genre = storefrontGenres.find((g) => g.id === genreId && g.isActive)
+  if (!genre) return []
+  const category = storefrontCategories.find((c) => c.id === genre.categoryId && c.isActive)
+  if (!category) return []
+
   return storefrontProducts
     .filter((p) => p.genreId === genreId && p.status === 'active')
     .map((product) => toVisualPlaceholderProduct(product, locale))
@@ -99,8 +121,17 @@ export function getActiveProductsByCategoryId(
   categoryId: string,
   locale?: string,
 ): StorefrontProduct[] {
+  const category = storefrontCategories.find((c) => c.id === categoryId && c.isActive)
+  if (!category) return []
+
+  const activeGenreIds = new Set(
+    storefrontGenres
+      .filter((g) => g.categoryId === categoryId && g.isActive)
+      .map((g) => g.id)
+  )
+
   return storefrontProducts
-    .filter((p) => p.categoryId === categoryId && p.status === 'active')
+    .filter((p) => p.categoryId === categoryId && p.status === 'active' && activeGenreIds.has(p.genreId))
     .map((product) => toVisualPlaceholderProduct(product, locale))
 }
 
@@ -109,7 +140,7 @@ export function toHomeProduct(product: StorefrontProduct, locale: string): HomeP
     id: product.id,
     title: getLocalizedStorefrontText(product.title, locale),
     image: product.images[0]?.url ?? '',
-    href: product.href,
+    href: getProductDetailHref(locale, product.slug),
   }
 }
 
@@ -119,6 +150,27 @@ export function resolveHeroBenefitProducts(locale: string): HomeProduct[] {
   const products = resolveStorefrontProducts(heroBenefits.productIds, locale)
   return products.map((p) => toHomeProduct(p, locale))
 }
+
+export function toNavigableStorefrontProduct(
+  product: StorefrontProduct,
+  locale: string,
+): NavigableStorefrontProduct {
+  return {
+    ...product,
+    href: getProductDetailHref(locale, product.slug),
+  }
+}
+
+export function resolveNavigableStorefrontProducts(
+  productIds: readonly string[],
+  locale: string,
+): NavigableStorefrontProduct[] {
+  return resolveStorefrontProducts(productIds, locale).map((p) =>
+    toNavigableStorefrontProduct(p, locale),
+  )
+}
+
+
 
 export function getSourcingSolutionGroups() {
   return storefrontHomeSections.sourcingSolutions ?? []
@@ -136,7 +188,7 @@ export function getMobileCategoryIds(): string[] {
   return storefrontHomeSections.navigation?.mobileCategoryIds ?? []
 }
 
-export function formatStorefrontPrice(product: StorefrontProduct, locale: string): string {
+export function formatStorefrontPrice(product: StorefrontProduct | NavigableStorefrontProduct, locale: string): string {
   return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency: product.price.currency,

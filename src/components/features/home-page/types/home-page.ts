@@ -143,3 +143,8 @@ export interface HomeBannerMock {
   }
   tone: 'blue' | 'green' | 'rose'
 }
+
+export interface NavigableStorefrontProduct extends Omit<StorefrontProduct, 'href'> {
+  href: string
+}
+

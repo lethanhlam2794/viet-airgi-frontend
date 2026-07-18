@@ -33,6 +33,7 @@ import {
   getGenresByCategoryId,
   getLocalizedStorefrontText,
 } from '@/components/features/home-page/data/storefront-data'
+import { getGenresHref } from '@/constants/routes'
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
   wheat: Wheat,
@@ -64,12 +65,32 @@ export function CategorySidebar() {
   const locale = useLocale()
   const t = useTranslations('home')
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null)
+  const [pointerWithin, setPointerWithin] = useState(false)
+  const [focusWithin, setFocusWithin] = useState(false)
+
   const categories = getActiveSortedCategories(locale)
   const activeCategory = categories.find((category) => category.id === activeCategoryId)
   const activeGenres = activeCategory ? getGenresByCategoryId(activeCategory.id, locale) : []
 
   function handleBlur(event: FocusEvent<HTMLElement>) {
-    if (!event.currentTarget.contains(event.relatedTarget)) {
+    const isTargetInside = event.currentTarget.contains(event.relatedTarget as Node)
+    if (!isTargetInside) {
+      setFocusWithin(false)
+      if (!pointerWithin) {
+        setActiveCategoryId(null)
+      }
+    }
+  }
+
+  function handleMouseLeave() {
+    setPointerWithin(false)
+    if (!focusWithin) {
+      setActiveCategoryId(null)
+    }
+  }
+
+  function handleKeyDown(event: React.KeyboardEvent) {
+    if (event.key === 'Escape') {
       setActiveCategoryId(null)
     }
   }
@@ -78,11 +99,13 @@ export function CategorySidebar() {
     <aside
       className="relative hidden w-[280px] shrink-0 lg:block"
       aria-label={t('allCategories')}
-      onMouseLeave={() => setActiveCategoryId(null)}
+      onMouseEnter={() => setPointerWithin(true)}
+      onMouseLeave={handleMouseLeave}
       onBlur={handleBlur}
+      onKeyDown={handleKeyDown}
     >
       <h2 className="flex h-10 items-center gap-2 text-base font-bold">
-        <Grid2X2 className="h-5 w-5" aria-hidden="true" />
+          <Grid2X2 className="h-5 w-5" aria-hidden="true" />
         {t('allCategories')}
       </h2>
       <ul>
@@ -97,10 +120,16 @@ export function CategorySidebar() {
                 href={category.href}
                 aria-expanded={isActive}
                 aria-controls={panelId}
-                onMouseEnter={() => setActiveCategoryId(category.id)}
-                onFocus={() => setActiveCategoryId(category.id)}
-                className={`group flex min-h-9 cursor-pointer items-center gap-2 rounded-sm px-2 text-sm transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:outline-none ${
-                  isActive ? 'bg-neutral-100 font-semibold text-red-700' : 'hover:text-red-700'
+                onMouseEnter={() => {
+                  setActiveCategoryId(category.id)
+                  setPointerWithin(true)
+                }}
+                onFocus={() => {
+                  setActiveCategoryId(category.id)
+                  setFocusWithin(true)
+                }}
+                className={`group flex min-h-9 cursor-pointer items-center gap-2 rounded-sm px-2 text-sm transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary-green-strong focus-visible:outline-none ${
+                  isActive ? 'bg-primary-green-soft font-semibold text-primary-green-active' : 'hover:text-primary-green-strong'
                 }`}
               >
                 <Icon className="text-subdued-text h-4 w-4 shrink-0" aria-hidden="true" />
@@ -119,8 +148,8 @@ export function CategorySidebar() {
         })}
       </ul>
       <a
-        href={`/${locale}/genres`}
-        className="mt-1 inline-flex min-h-9 items-center gap-1 px-2 text-sm font-semibold hover:text-red-600"
+        href={getGenresHref(locale)}
+        className="mt-1 inline-flex min-h-9 items-center gap-1 px-2 text-sm font-semibold hover:text-primary-green-strong"
       >
         {t('moreCategories')}
         <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -131,9 +160,11 @@ export function CategorySidebar() {
           <section
             id={`category-genres-${activeCategory.id}`}
             aria-label={getLocalizedStorefrontText(activeCategory.name, locale)}
-            className="flex h-full flex-col rounded-lg border border-neutral-200 bg-white p-6 shadow-xl"
+            className="flex h-full flex-col rounded-lg border border-border bg-surface p-6 shadow-xl"
+            onMouseEnter={() => setPointerWithin(true)}
+            onMouseLeave={handleMouseLeave}
           >
-            <h3 className="text-lg font-bold text-neutral-950">
+            <h3 className="text-lg font-bold text-content-strong">
               {getLocalizedStorefrontText(activeCategory.name, locale)}
             </h3>
             <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-1">
@@ -141,20 +172,22 @@ export function CategorySidebar() {
                 <a
                   key={genre.id}
                   href={genre.href}
-                  className="flex min-h-10 items-center text-sm text-neutral-700 transition-colors duration-200 hover:text-red-600 focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:outline-none"
+                  onFocus={() => setFocusWithin(true)}
+                  className="flex min-h-10 items-center text-sm text-content transition-colors duration-200 hover:text-primary-green-strong focus-visible:ring-2 focus-visible:ring-primary-green-strong focus-visible:outline-none"
                 >
                   {getLocalizedStorefrontText(genre.name, locale)}
                 </a>
               ))}
             </div>
-            <div className="mt-auto border-t border-neutral-200 pt-4">
+            <div className="mt-auto border-t border-border pt-4">
               <a
-                href={`/${locale}/genres`}
+                href={getGenresHref(locale)}
+                onFocus={() => setFocusWithin(true)}
                 className="text-sm font-bold underline underline-offset-4"
               >
                 {t('moreCategories')}
               </a>
-              <p className="mt-3 text-sm leading-5 text-neutral-500">
+              <p className="mt-3 text-sm leading-5 text-content-muted">
                 {getLocalizedStorefrontText(activeCategory.description, locale)}
               </p>
             </div>

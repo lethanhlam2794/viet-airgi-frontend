@@ -8,9 +8,9 @@ import { storefrontBanners } from '@/components/features/home-page/data/storefro
 import { getLocalizedStorefrontText } from '@/components/features/home-page/data/storefront-data'
 
 const BANNER_GRADIENTS = {
-  blue: 'from-[#063f8c]/90 via-[#0b65b4]/45 to-transparent',
-  green: 'from-[#14532d]/90 via-[#15803d]/40 to-transparent',
-  rose: 'from-[#881337]/90 via-[#be123c]/40 to-transparent',
+  blue: 'from-banner-blue-from/90 via-banner-blue-via/45 to-transparent',
+  green: 'from-banner-green-from/90 via-banner-green-via/40 to-transparent',
+  rose: 'from-banner-rose-from/90 via-banner-rose-via/40 to-transparent',
 } as const
 
 export function HomeBannerCarousel() {
@@ -31,7 +31,7 @@ export function HomeBannerCarousel() {
 
   return (
     <div
-      className="group relative h-[400px] overflow-hidden rounded-lg bg-[#167bd5]"
+      className="bg-banner-fallback group relative h-[400px] overflow-hidden rounded-lg"
       role="region"
       aria-roledescription="carousel"
       aria-label={t('bannerCarousel')}
@@ -51,19 +51,19 @@ export function HomeBannerCarousel() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 flex h-full max-w-[520px] flex-col justify-center px-12 text-white md:px-16">
+      <div className="relative z-10 flex h-full max-w-[520px] flex-col justify-center px-12 text-on-color md:px-16">
         <span className="mb-3 text-sm font-bold tracking-[0.14em] uppercase">
           {getLocalizedStorefrontText(banner.eyebrow, locale)}
         </span>
         <span className="text-3xl leading-tight font-extrabold md:text-5xl" aria-live="polite">
           {getLocalizedStorefrontText(banner.title, locale)}
         </span>
-        <span className="mt-4 max-w-[460px] text-base leading-6 text-white/90">
+        <span className="mt-4 max-w-[460px] text-base leading-6 text-on-color/90">
           {getLocalizedStorefrontText(banner.description, locale)}
         </span>
         <a
           href={`/${locale}/products`}
-          className="bg-brand text-brand-foreground mt-6 inline-flex h-11 w-fit items-center rounded-full px-6 text-sm font-bold shadow-sm transition-transform duration-200 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="bg-primary-green-strong text-on-color mt-6 inline-flex h-11 w-fit items-center rounded-full px-6 text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-green-active active:bg-primary-green-deep focus-visible:ring-2 focus-visible:ring-on-color focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           {getLocalizedStorefrontText(banner.cta, locale)}
         </a>
@@ -73,7 +73,7 @@ export function HomeBannerCarousel() {
         type="button"
         onClick={showPreviousBanner}
         aria-label={t('previousBanner')}
-        className="absolute top-1/2 left-3 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-neutral-900 shadow-md transition-colors duration-200 hover:bg-white focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:outline-none"
+        className="absolute top-1/2 left-3 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-surface/90 text-content-strong shadow-md transition-colors duration-200 hover:bg-surface focus-visible:ring-2 focus-visible:ring-primary-green-strong focus-visible:ring-offset-2 focus-visible:outline-none"
       >
         <ChevronLeft className="h-6 w-6" aria-hidden="true" />
       </button>
@@ -81,12 +81,12 @@ export function HomeBannerCarousel() {
         type="button"
         onClick={showNextBanner}
         aria-label={t('nextBanner')}
-        className="absolute top-1/2 right-3 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-neutral-900 shadow-md transition-colors duration-200 hover:bg-white focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:outline-none"
+        className="absolute top-1/2 right-3 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-surface/90 text-content-strong shadow-md transition-colors duration-200 hover:bg-surface focus-visible:ring-2 focus-visible:ring-primary-green-strong focus-visible:ring-offset-2 focus-visible:outline-none"
       >
         <ChevronRight className="h-6 w-6" aria-hidden="true" />
       </button>
 
-      <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/30 px-3 py-2">
+      <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full bg-overlay/30 px-3 py-2">
         {banners.map((item, index) => (
           <button
             key={item.id}
@@ -94,11 +94,11 @@ export function HomeBannerCarousel() {
             onClick={() => setActiveIndex(index)}
             aria-label={t('goToBanner', { number: index + 1 })}
             aria-current={index === activeIndex ? 'true' : undefined}
-            className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-on-color focus-visible:outline-none"
           >
             <span
               className={`block h-2.5 w-2.5 rounded-full transition-colors duration-200 ${
-                index === activeIndex ? 'bg-red-500' : 'bg-white/65 hover:bg-white'
+                index === activeIndex ? 'bg-primary-green-strong' : 'bg-surface/65 hover:bg-surface'
               }`}
               aria-hidden="true"
             />

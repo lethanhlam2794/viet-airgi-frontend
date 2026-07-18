@@ -5,6 +5,7 @@ import {
   getShowcases,
   resolveHeroBenefitProducts,
   resolveStorefrontProducts,
+  resolveNavigableStorefrontProducts,
   toHomeProduct,
 } from '@/components/features/home-page/data/storefront-data'
 import { HeroMarketplace } from '@/components/features/home-page/components/hero-marketplace'
@@ -23,30 +24,34 @@ export function HomePage() {
 
   const heroBenefits = useMemo(() => resolveHeroBenefitProducts(locale), [locale])
   const personalized = useMemo(
-    () => resolveStorefrontProducts(storefrontHomeSections.selectedForYou.productIds),
-    [],
+    () => resolveNavigableStorefrontProducts(storefrontHomeSections.selectedForYou.productIds, locale),
+    [locale],
   )
   const recommendedProducts = useMemo(
-    () => resolveStorefrontProducts(storefrontHomeSections.recommendedProducts.productIds),
-    [],
+    () => resolveNavigableStorefrontProducts(storefrontHomeSections.recommendedProducts.productIds, locale),
+    [locale],
   )
   const recommendationRail = useMemo(
-    () => resolveStorefrontProducts(storefrontHomeSections.recommendationRail.productIds),
-    [],
+    () => resolveNavigableStorefrontProducts(storefrontHomeSections.recommendationRail.productIds, locale),
+    [locale],
   )
   const showcases = useMemo(() => {
     return getShowcases().map((sc) => {
-      const featureProduct = storefrontHomeSections.showcases?.[0]
-        ? resolveStorefrontProducts([sc.featureProductId])[0]
+      const featureProduct = sc.featureProductId
+        ? resolveStorefrontProducts([sc.featureProductId], locale)[0]
         : undefined
-      const gridProducts = resolveStorefrontProducts(sc.productIds)
+      const gridProducts = resolveStorefrontProducts(sc.productIds, locale)
       return {
         featureProduct: featureProduct
           ? toHomeProduct(featureProduct, locale)
           : ({ id: 'placeholder', title: '', image: '', href: '#' } as HomeProduct),
         gridProducts: gridProducts.map((p) => toHomeProduct(p, locale)),
         tint:
-          sc.tint === 'tint-amber' ? '#fef3c7' : sc.tint === 'tint-green' ? '#f0fdf4' : '#f0f9ff',
+          sc.tint === 'tint-amber'
+            ? 'var(--color-home-tint-amber)'
+            : sc.tint === 'tint-green'
+              ? 'var(--color-home-tint-green)'
+              : 'var(--color-home-tint-sky)',
         categoryId: sc.categoryId,
         id: sc.id,
       }
@@ -68,7 +73,7 @@ export function HomePage() {
       ))}
       <div className="relative isolate pb-4">
         <div
-          className="absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 bg-neutral-100"
+          className="absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 bg-surface-muted"
           aria-hidden="true"
         />
         <EasySourcing />

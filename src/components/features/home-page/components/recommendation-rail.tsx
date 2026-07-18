@@ -4,10 +4,10 @@ import {
   formatStorefrontPrice,
   getLocalizedStorefrontText,
 } from '@/components/features/home-page/data/storefront-data'
-import type { StorefrontProduct } from '@/components/features/home-page/types/home-page'
+import type { NavigableStorefrontProduct } from '@/components/features/home-page/types/home-page'
 
 interface RecommendationRailProps {
-  recommendations: StorefrontProduct[]
+  recommendations: NavigableStorefrontProduct[]
 }
 
 export function RecommendationRail({ recommendations }: RecommendationRailProps) {
@@ -40,10 +40,10 @@ export function RecommendationRail({ recommendations }: RecommendationRailProps)
                 />
               </span>
               <span className="min-w-0">
-                <span className="text-foreground group-hover:text-brand line-clamp-2 text-sm leading-5 transition-colors">
+                <span className="text-foreground group-hover:text-primary-green-strong line-clamp-2 text-sm leading-5 transition-colors">
                   {title}
                 </span>
-                <span className="mt-0.5 block text-sm font-bold text-red-700">
+                <span className="mt-0.5 block text-sm font-bold text-price">
                   {formatStorefrontPrice(item, locale)}
                 </span>
               </span>

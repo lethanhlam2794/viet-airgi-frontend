@@ -8,7 +8,7 @@ export function SecuredTradingBanner() {
 
   return (
     <section className="py-2" aria-labelledby="secured-heading">
-      <div className="relative min-h-[100px] overflow-hidden bg-red-600 px-6 py-5 text-white md:px-12">
+      <div className="relative min-h-[100px] overflow-hidden bg-primary-green-strong px-6 py-5 text-on-color md:px-12">
         <Image
           src={createPlaceholderImageUrl(
             1440,
@@ -28,7 +28,7 @@ export function SecuredTradingBanner() {
               <h2 id="secured-heading" className="text-2xl font-bold tracking-wide">
                 {t('securedTradingTitle')}
               </h2>
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/90">
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-on-color/90">
                 <span className="inline-flex items-center gap-1">
                   <CircleDollarSign className="h-3.5 w-3.5" aria-hidden="true" />
                   {t('securedFunds')}
@@ -44,12 +44,12 @@ export function SecuredTradingBanner() {
               </div>
             </div>
           </div>
-          <a
-            href="#"
-            className="inline-flex min-h-11 items-center rounded-full bg-white px-6 text-sm font-bold text-red-700 transition-colors hover:bg-neutral-100 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-red-600 focus-visible:outline-none"
+          <button
+            type="button"
+            className="inline-flex min-h-11 items-center rounded-full bg-surface px-6 text-sm font-bold text-primary-green-active transition-colors hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-on-color focus-visible:ring-offset-2 focus-visible:ring-offset-primary-green-strong focus-visible:outline-none"
           >
             {t('learnMore')}
-          </a>
+          </button>
         </div>
       </div>
     </section>
