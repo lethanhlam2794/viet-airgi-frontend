@@ -8,6 +8,11 @@ interface ProductTileProps {
 }
 
 export function ProductTile({ product, priority = false, aspectRatio = '1' }: ProductTileProps) {
+  const isPlaceholder = product.image.includes('placehold.co')
+  const imgClassName = isPlaceholder
+    ? 'object-contain p-3 transition-transform group-hover:scale-105'
+    : 'object-cover transition-transform group-hover:scale-105'
+
   return (
     <a href={product.href} className="group bg-surface flex min-w-0 flex-col">
       <div className="bg-muted relative w-full overflow-hidden rounded-md" style={{ aspectRatio }}>
@@ -16,7 +21,7 @@ export function ProductTile({ product, priority = false, aspectRatio = '1' }: Pr
           alt=""
           fill
           sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 20vw"
-          className="object-contain p-3 transition-transform group-hover:scale-105"
+          className={imgClassName}
           priority={priority}
         />
       </div>

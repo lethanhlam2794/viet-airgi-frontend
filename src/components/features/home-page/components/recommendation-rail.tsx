@@ -24,21 +24,27 @@ export function RecommendationRail({ recommendations }: RecommendationRailProps)
         {recommendations.slice(0, 5).map((item) => {
           const title = getLocalizedStorefrontText(item.title, locale)
 
-          return (
-            <a
-              key={item.id}
-              href={item.href}
-              className="group flex min-h-[64px] items-center gap-3"
-            >
-              <span className="bg-muted relative h-16 w-16 shrink-0 overflow-hidden rounded-md">
-                <Image
-                  src={item.images[0]?.url ?? ''}
-                  alt={title}
-                  fill
-                  sizes="64px"
-                  className="object-contain transition-transform group-hover:scale-105"
-                />
-              </span>
+            const imageUrl = item.images[0]?.url ?? ''
+            const isPlaceholder = imageUrl.includes('placehold.co')
+            const imgClassName = isPlaceholder
+              ? 'object-contain transition-transform group-hover:scale-105'
+              : 'object-cover transition-transform group-hover:scale-105'
+
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                className="group flex min-h-[64px] items-center gap-3"
+              >
+                <span className="bg-muted relative h-16 w-16 shrink-0 overflow-hidden rounded-md">
+                  <Image
+                    src={imageUrl}
+                    alt={title}
+                    fill
+                    sizes="64px"
+                    className={imgClassName}
+                  />
+                </span>
               <span className="min-w-0">
                 <span className="text-foreground group-hover:text-primary-green-strong line-clamp-2 text-sm leading-5 transition-colors">
                   {title}

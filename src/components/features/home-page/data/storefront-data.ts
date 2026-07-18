@@ -36,10 +36,19 @@ function toVisualPlaceholderProduct(
 
   return {
     ...product,
-    images: product.images.map((image, index) => ({
-      ...image,
-      url: createPlaceholderImageUrl(300, 300, `${title} (${index + 1})`, 'product-thumb'),
-    })),
+    images: product.images.map((image, index) => {
+      if (
+        image.url &&
+        (image.url.startsWith('http://') || image.url.startsWith('https://')) &&
+        !image.url.includes('placehold.co')
+      ) {
+        return image
+      }
+      return {
+        ...image,
+        url: createPlaceholderImageUrl(300, 300, `${title} (${index + 1})`, 'product-thumb'),
+      }
+    }),
   }
 }
 

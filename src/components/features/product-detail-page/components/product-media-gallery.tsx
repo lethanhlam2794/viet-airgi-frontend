@@ -22,6 +22,8 @@ export function ProductMediaGallery({ images }: ProductMediaGalleryProps) {
   }
 
   const currentImage = images[activeIndex]
+  const isPlaceholder = currentImage.url.includes('placehold.co')
+  const mainImgClassName = isPlaceholder ? 'object-contain p-4' : 'object-cover'
 
   return (
     <div className="flex flex-col gap-4">
@@ -32,7 +34,7 @@ export function ProductMediaGallery({ images }: ProductMediaGalleryProps) {
           fill
           priority
           sizes="(max-width: 1024px) 100vw, 500px"
-          className="object-contain p-4"
+          className={mainImgClassName}
         />
       </div>
 
@@ -44,6 +46,9 @@ export function ProductMediaGallery({ images }: ProductMediaGalleryProps) {
         >
           {images.map((img, idx) => {
             const isSelected = idx === activeIndex
+            const isPlaceholderThumb = img.url.includes('placehold.co')
+            const thumbImgClassName = isPlaceholderThumb ? 'object-contain p-1' : 'object-cover'
+
             return (
               <button
                 key={img.id}
@@ -69,7 +74,7 @@ export function ProductMediaGallery({ images }: ProductMediaGalleryProps) {
                   alt={img.alt}
                   fill
                   sizes="64px"
-                  className="object-contain p-1"
+                  className={thumbImgClassName}
                 />
               </button>
             )

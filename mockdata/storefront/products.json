@@ -19,7 +19,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iyqGoOrznMhI/Daily-Living-Goods1783673017000.jpg",
+        "url": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt giống lúa ST25 túi 10 kg"
       }
     ],
@@ -51,7 +51,10 @@
       "weight": "10 kg",
       "germination": "≥ 85%"
     },
-    "badges": ["best_seller", "verified_seller"],
+    "badges": [
+      "best_seller",
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -79,7 +82,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00WybGqrgPHMlD/Gifts-Festival1783672954000.jpg",
+        "url": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt giống ngô ngọt lai"
       }
     ],
@@ -111,7 +114,10 @@
       "weight": "1 kg",
       "type": "F1 Hybrid"
     },
-    "badges": ["new", "verified_seller"],
+    "badges": [
+      "new",
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -139,7 +145,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00PNbGqeulZCiD/Back-to-School1783672900000.jpg",
+        "url": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80",
         "alt": "Gạo ST25 túi 5 kg"
       }
     ],
@@ -171,7 +177,10 @@
       "weight": "5 kg",
       "brand": "Mekong"
     },
-    "badges": ["best_seller", "verified_seller"],
+    "badges": [
+      "best_seller",
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -199,7 +208,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00LnbUqduRZBVH/Yiwu-Market1783672925000.jpg",
+        "url": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt ngô khô bao 25 kg"
       }
     ],
@@ -231,7 +240,9 @@
       "weight": "25 kg",
       "moisture": "≤ 14%"
     },
-    "badges": ["popular"],
+    "badges": [
+      "popular"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 4
@@ -259,7 +270,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bNkGoVgFfBiH/Fitness-Equipment1783673069000.jpg",
+        "url": "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80",
         "alt": "Xoài Cát Chu thùng 5 kg"
       }
     ],
@@ -291,7 +302,9 @@
       "weight": "5 kg",
       "ripeness": "Tree-ripened"
     },
-    "badges": ["local_product"],
+    "badges": [
+      "local_product"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 2
@@ -319,7 +332,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Gifts-Sports.jpg",
+        "url": "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80",
         "alt": "Rau củ baby Đà Lạt"
       }
     ],
@@ -351,7 +364,10 @@
       "weight": "3 kg",
       "farming": "Aeroponic"
     },
-    "badges": ["new", "local_product"],
+    "badges": [
+      "new",
+      "local_product"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -379,7 +395,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00WybGqrgPHMlD/Gifts-Festival1783672954000.jpg",
+        "url": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
         "alt": "Cà phê Arabica rang mộc"
       }
     ],
@@ -411,7 +427,9 @@
       "weight": "500 g",
       "roastLevel": "Medium"
     },
-    "badges": ["local_product"],
+    "badges": [
+      "local_product"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -439,7 +457,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bNoYqszJkvVD/Motorcycle1783673092000.jpg",
+        "url": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
         "alt": "Trà Shan Tuyết cổ thụ"
       }
     ],
@@ -471,7 +489,10 @@
       "weight": "200 g",
       "treeAge": "100+ years"
     },
-    "badges": ["local_product", "handmade"],
+    "badges": [
+      "local_product",
+      "handmade"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 4
@@ -499,7 +520,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/bag.jpg",
+        "url": "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=600&q=80",
         "alt": "Tiêu đen nguyên hạt"
       }
     ],
@@ -531,7 +552,9 @@
       "weight": "500 g",
       "variety": "Black"
     },
-    "badges": ["best_seller"],
+    "badges": [
+      "best_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -559,7 +582,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00SOoUkyzrfBVD/Solar-Renewable-Energy1783673220000.jpg",
+        "url": "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=600&q=80",
         "alt": "Quế thanh sấy khô"
       }
     ],
@@ -591,7 +614,9 @@
       "weight": "1 kg",
       "oilContent": "≥ 3%"
     },
-    "badges": ["local_product"],
+    "badges": [
+      "local_product"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 4
@@ -619,7 +644,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00lnoGcbpJrMiH/3C-Electronics1783672988000.jpg",
+        "url": "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt điều rang muối"
       }
     ],
@@ -651,7 +676,10 @@
       "weight": "500 g",
       "roast": "Salted"
     },
-    "badges": ["best_seller", "popular"],
+    "badges": [
+      "best_seller",
+      "popular"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 2
@@ -679,7 +707,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bykYcRpqbBVP/Small-Appliances1783673046000.jpg",
+        "url": "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=600&q=80",
         "alt": "Dừa sấy giòn"
       }
     ],
@@ -711,7 +739,9 @@
       "weight": "250 g",
       "additives": "None"
     },
-    "badges": ["popular"],
+    "badges": [
+      "popular"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -739,7 +769,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Lights-Construction.jpg",
+        "url": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80",
         "alt": "Thức ăn probiotic cho gia cầm"
       }
     ],
@@ -771,7 +801,9 @@
       "weight": "25 kg",
       "target": "Poultry"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 4
@@ -799,7 +831,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10jYUfhlZERGiR/advance-1781693216000.webp",
+        "url": "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80",
         "alt": "Tôm thẻ chân trắng giống"
       }
     ],
@@ -831,7 +863,10 @@
       "stage": "PL12",
       "healthStatus": "SPF certified"
     },
-    "badges": ["verified_seller", "new"],
+    "badges": [
+      "verified_seller",
+      "new"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 2
@@ -859,7 +894,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00KykUoquFlMiH/Tools-Hardware1783673193000.jpg",
+        "url": "https://images.unsplash.com/photo-1541795795328-f073b763494e?auto=format&fit=crop&w=600&q=80",
         "alt": "Phân hữu cơ vi sinh"
       }
     ],
@@ -891,7 +926,9 @@
       "weight": "25 kg",
       "type": "Microbial organic"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 4
@@ -919,7 +956,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iFoUZKQICMVG/Furniture1783673271000.jpg",
+        "url": "https://images.unsplash.com/photo-1541795795328-f073b763494e?auto=format&fit=crop&w=600&q=80",
         "alt": "Phân NPK túi 5 kg"
       }
     ],
@@ -951,7 +988,9 @@
       "weight": "5 kg",
       "usage": "Vegetables and fruit trees"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 4
@@ -979,7 +1018,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10sUYRVSKhOGif/advance-1781693403000.webp",
+        "url": "https://images.unsplash.com/photo-1534482421-64566f976cfa?auto=format&fit=crop&w=600&q=80",
         "alt": "Chế phẩm BVTV sinh học"
       }
     ],
@@ -1011,7 +1050,10 @@
       "volume": "1 L",
       "type": "Microbial"
     },
-    "badges": ["new", "verified_seller"],
+    "badges": [
+      "new",
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -1039,7 +1081,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/industrial-equipment-components.jpg",
+        "url": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80",
         "alt": "Máy bơm ly tâm tưới tiêu"
       }
     ],
@@ -1071,7 +1113,9 @@
       "material": "Cast iron",
       "warranty": "12 months"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 5
@@ -1099,7 +1143,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10SRUYifZDRflG/advance-1781692728000.webp",
+        "url": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80",
         "alt": "Xoài sấy dẻo"
       }
     ],
@@ -1131,7 +1175,9 @@
       "weight": "250 g",
       "preservatives": "No"
     },
-    "badges": ["popular"],
+    "badges": [
+      "popular"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1159,7 +1205,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00PNbGqeulZCiD/Back-to-School1783672900000.jpg",
+        "url": "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt giống lúa Jasmine 85 túi 10 kg"
       }
     ],
@@ -1191,7 +1237,9 @@
       "weight": "10 kg",
       "germination": ">= 87%"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1219,7 +1267,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00WybGqrgPHMlD/Gifts-Festival1783672954000.jpg",
+        "url": "https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt giống lúa nếp IR4625 túi 5 kg"
       }
     ],
@@ -1251,7 +1299,9 @@
       "weight": "5 kg",
       "type": "Glutinous"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1279,7 +1329,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iFoUZKQICMVG/Furniture1783673271000.jpg",
+        "url": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt giống lúa OM5451 túi 15 kg"
       }
     ],
@@ -1311,7 +1361,9 @@
       "weight": "15 kg",
       "resistance": "Brown planthopper"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1339,7 +1391,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00SOoUkyzrfBVD/Solar-Renewable-Energy1783673220000.jpg",
+        "url": "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt giống cải bẹ xanh túi 500 g"
       }
     ],
@@ -1371,7 +1423,9 @@
       "weight": "500 g",
       "type": "Brassica juncea"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1399,7 +1453,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bNkGoVgFfBiH/Fitness-Equipment1783673069000.jpg",
+        "url": "https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt giống dưa leo F1 túi 100 g"
       }
     ],
@@ -1431,7 +1485,9 @@
       "weight": "100 g",
       "type": "F1 Hybrid"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1459,7 +1515,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iyqGoOrznMhI/Daily-Living-Goods1783673017000.jpg",
+        "url": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt giống ớt chỉ thiên túi 50 g"
       }
     ],
@@ -1491,7 +1547,9 @@
       "weight": "50 g",
       "variety": "Capsicum frutescens"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1519,7 +1577,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00LnbUqduRZBVH/Yiwu-Market1783672925000.jpg",
+        "url": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=80",
         "alt": "Cây giống bưởi da xanh chiết cành"
       }
     ],
@@ -1551,7 +1609,9 @@
       "type": "Grafted",
       "height": "60-80 cm"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1579,7 +1639,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00lnoGcbpJrMiH/3C-Electronics1783672988000.jpg",
+        "url": "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=600&q=80",
         "alt": "Cây giống sầu riêng Monthong ghép"
       }
     ],
@@ -1611,7 +1671,9 @@
       "type": "Grafted",
       "height": "80-100 cm"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1639,7 +1701,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00KykUoquFlMiH/Tools-Hardware1783673193000.jpg",
+        "url": "https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=600&q=80",
         "alt": "Cây giống mít Thái siêu sớm"
       }
     ],
@@ -1671,7 +1733,9 @@
       "type": "Seedling",
       "height": "50-70 cm"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1699,7 +1763,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bykYcRpqbBVP/Small-Appliances1783673046000.jpg",
+        "url": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80",
         "alt": "Cây giống xoài keo Đài Loan"
       }
     ],
@@ -1731,7 +1795,9 @@
       "type": "Grafted",
       "height": "60-80 cm"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1759,7 +1825,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Gifts-Sports.jpg",
+        "url": "https://images.unsplash.com/photo-1536882240095-0379873feb4e?auto=format&fit=crop&w=600&q=80",
         "alt": "Gạo lứt đỏ túi 5 kg"
       }
     ],
@@ -1791,7 +1857,9 @@
       "weight": "5 kg",
       "type": "Red brown rice"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1819,7 +1887,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Lights-Construction.jpg",
+        "url": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80",
         "alt": "Gạo hữu cơ ST24 túi 2 kg"
       }
     ],
@@ -1851,7 +1919,9 @@
       "weight": "2 kg",
       "cert": "GlobalG.A.P."
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1879,7 +1949,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Daily-Use.jpg",
+        "url": "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=600&q=80",
         "alt": "Gạo tấm thơm túi 10 kg"
       }
     ],
@@ -1911,7 +1981,9 @@
       "weight": "10 kg",
       "type": "Broken rice"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1939,7 +2011,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/electrical-electronics.jpg",
+        "url": "https://images.unsplash.com/photo-1536882240095-0379873feb4e?auto=format&fit=crop&w=600&q=80",
         "alt": "Ngô nếp tươi tách hạt túi 1 kg"
       }
     ],
@@ -1971,7 +2043,9 @@
       "weight": "1 kg",
       "type": "Waxy corn"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -1999,7 +2073,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/construction-decoration.jpg",
+        "url": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80",
         "alt": "Bắp Mỹ tươi nguyên trái thùng 10 kg"
       }
     ],
@@ -2031,7 +2105,9 @@
       "weight": "10 kg",
       "type": "Sweet corn"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2059,7 +2135,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/bag.jpg",
+        "url": "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=600&q=80",
         "alt": "Bột ngô vàng mịn túi 2 kg"
       }
     ],
@@ -2091,7 +2167,9 @@
       "weight": "2 kg",
       "type": "Yellow corn flour"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2119,7 +2197,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/torch-flashlight.jpg",
+        "url": "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt kê vàng túi 1 kg"
       }
     ],
@@ -2151,7 +2229,9 @@
       "weight": "1 kg",
       "type": "Millet"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2179,7 +2259,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10SRUYifZDRflG/advance-1781692728000.webp",
+        "url": "https://images.unsplash.com/photo-1536882240095-0379873feb4e?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt quinoa đỏ túi 500 g"
       }
     ],
@@ -2211,7 +2291,9 @@
       "weight": "500 g",
       "type": "Red quinoa"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2239,7 +2321,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10jYUfhlZERGiR/advance-1781693216000.webp",
+        "url": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt đậu xanh nguyên vỏ túi 1 kg"
       }
     ],
@@ -2271,7 +2353,9 @@
       "weight": "1 kg",
       "type": "Mung bean"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2299,7 +2383,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10sUYRVSKhOGif/advance-1781693403000.webp",
+        "url": "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt đậu nành sấy khô túi 2 kg"
       }
     ],
@@ -2331,7 +2415,9 @@
       "weight": "2 kg",
       "type": "Soybean"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2359,7 +2445,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00PNbGqeulZCiD/Back-to-School1783672900000.jpg",
+        "url": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=600&q=80",
         "alt": "Thanh long ruột đỏ thùng 5 kg"
       }
     ],
@@ -2391,7 +2477,9 @@
       "weight": "5 kg",
       "type": "Red flesh"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2419,7 +2507,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00WybGqrgPHMlD/Gifts-Festival1783672954000.jpg",
+        "url": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80",
         "alt": "Chôm chôm nhãn thùng 5 kg"
       }
     ],
@@ -2451,7 +2539,9 @@
       "weight": "5 kg",
       "type": "Nhan variety"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2479,7 +2569,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iFoUZKQICMVG/Furniture1783673271000.jpg",
+        "url": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80",
         "alt": "Bơ sáp Đắk Lắk thùng 3 kg"
       }
     ],
@@ -2511,7 +2601,9 @@
       "weight": "3 kg",
       "type": "Butter avocado"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2539,7 +2631,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00SOoUkyzrfBVD/Solar-Renewable-Energy1783673220000.jpg",
+        "url": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=600&q=80",
         "alt": "Xà lách thủy canh thùng 2 kg"
       }
     ],
@@ -2571,7 +2663,9 @@
       "weight": "2 kg",
       "farming": "Hydroponic"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2599,7 +2693,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bNkGoVgFfBiH/Fitness-Equipment1783673069000.jpg",
+        "url": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80",
         "alt": "Cải thảo Đà Lạt túi 2 kg"
       }
     ],
@@ -2631,7 +2725,9 @@
       "weight": "2 kg",
       "standard": "VietGAP"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2659,7 +2755,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iyqGoOrznMhI/Daily-Living-Goods1783673017000.jpg",
+        "url": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80",
         "alt": "Ớt chuông 3 màu thùng 2 kg"
       }
     ],
@@ -2691,7 +2787,9 @@
       "weight": "2 kg",
       "farming": "Greenhouse"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2719,7 +2817,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00LnbUqduRZBVH/Yiwu-Market1783672925000.jpg",
+        "url": "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80",
         "alt": "Khoai lang tím Nhật bao 10 kg"
       }
     ],
@@ -2751,7 +2849,9 @@
       "weight": "10 kg",
       "type": "Purple"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2779,7 +2879,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00lnoGcbpJrMiH/3C-Electronics1783672988000.jpg",
+        "url": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=600&q=80",
         "alt": "Khoai tây Đà Lạt bao 15 kg"
       }
     ],
@@ -2811,7 +2911,9 @@
       "weight": "15 kg",
       "type": "Table potato"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -2839,7 +2941,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00KykUoquFlMiH/Tools-Hardware1783673193000.jpg",
+        "url": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80",
         "alt": "Củ sắn tươi Đắk Nông bao 10 kg"
       }
     ],
@@ -2871,7 +2973,9 @@
       "weight": "10 kg",
       "use": "Food and starch"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2899,7 +3003,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bykYcRpqbBVP/Small-Appliances1783673046000.jpg",
+        "url": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80",
         "alt": "Cà rốt Đà Lạt bao 10 kg"
       }
     ],
@@ -2931,7 +3035,9 @@
       "weight": "10 kg",
       "type": "Nantes"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -2959,7 +3065,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Gifts-Sports.jpg",
+        "url": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80",
         "alt": "Cà phê Robusta rang xay 500 g"
       }
     ],
@@ -2991,7 +3097,9 @@
       "weight": "500 g",
       "roastLevel": "Dark"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3019,7 +3127,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Lights-Construction.jpg",
+        "url": "https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&w=600&q=80",
         "alt": "Cà phê chồn nguyên hạt 200 g"
       }
     ],
@@ -3051,7 +3159,9 @@
       "weight": "200 g",
       "type": "Weasel coffee"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -3079,7 +3189,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Daily-Use.jpg",
+        "url": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80",
         "alt": "Cà phê hòa tan sữa đá hộp 20 gói"
       }
     ],
@@ -3111,7 +3221,9 @@
       "weight": "400 g",
       "servings": "20 sachets"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3139,7 +3251,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/electrical-electronics.jpg",
+        "url": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80",
         "alt": "Trà xanh Thái Nguyên túi 250 g"
       }
     ],
@@ -3171,7 +3283,9 @@
       "weight": "250 g",
       "type": "Green tea"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3199,7 +3313,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/construction-decoration.jpg",
+        "url": "https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&w=600&q=80",
         "alt": "Trà Ô long Lâm Đồng túi 200 g"
       }
     ],
@@ -3231,7 +3345,9 @@
       "weight": "200 g",
       "type": "Oolong"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3259,7 +3375,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/bag.jpg",
+        "url": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80",
         "alt": "Hồng trà Bảo Lộc túi 100 g"
       }
     ],
@@ -3291,7 +3407,9 @@
       "weight": "100 g",
       "type": "Black tea"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3319,7 +3437,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/torch-flashlight.jpg",
+        "url": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
         "alt": "Bột ca cao nguyên chất 250 g"
       }
     ],
@@ -3351,7 +3469,9 @@
       "weight": "250 g",
       "type": "Pure cocoa"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3379,7 +3499,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10SRUYifZDRflG/advance-1781692728000.webp",
+        "url": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80",
         "alt": "Socola đen 70% ca cao thanh 100 g"
       }
     ],
@@ -3411,7 +3531,9 @@
       "weight": "100 g",
       "cocoaPercent": "70%"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3439,7 +3561,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10jYUfhlZERGiR/advance-1781693216000.webp",
+        "url": "https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&w=600&q=80",
         "alt": "Bơ ca cao nguyên chất 500 g"
       }
     ],
@@ -3471,7 +3593,9 @@
       "weight": "500 g",
       "process": "Cold-pressed"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3499,7 +3623,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10sUYRVSKhOGif/advance-1781693403000.webp",
+        "url": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt ca cao rang nguyên hạt 250 g"
       }
     ],
@@ -3531,7 +3655,9 @@
       "weight": "250 g",
       "type": "Roasted nibs"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3559,7 +3685,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00PNbGqeulZCiD/Back-to-School1783672900000.jpg",
+        "url": "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=600&q=80",
         "alt": "Tiêu trắng xay mịn túi 200 g"
       }
     ],
@@ -3591,7 +3717,9 @@
       "weight": "200 g",
       "type": "White pepper"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3619,7 +3747,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00WybGqrgPHMlD/Gifts-Festival1783672954000.jpg",
+        "url": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt tiêu đỏ chín cây túi 100 g"
       }
     ],
@@ -3651,7 +3779,9 @@
       "weight": "100 g",
       "type": "Red peppercorn"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3679,7 +3809,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iFoUZKQICMVG/Furniture1783673271000.jpg",
+        "url": "https://images.unsplash.com/photo-1508737027454-e6454ef45afd?auto=format&fit=crop&w=600&q=80",
         "alt": "Tiêu sọ nguyên hạt túi 500 g"
       }
     ],
@@ -3711,7 +3841,9 @@
       "weight": "500 g",
       "grade": "1"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3739,7 +3871,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bykYcRpqbBVP/Small-Appliances1783673046000.jpg",
+        "url": "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=600&q=80",
         "alt": "Hoa hồi khô túi 500 g"
       }
     ],
@@ -3771,7 +3903,9 @@
       "weight": "500 g",
       "type": "Star anise"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3799,7 +3933,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bNkGoVgFfBiH/Fitness-Equipment1783673069000.jpg",
+        "url": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80",
         "alt": "Bột quế nguyên chất túi 250 g"
       }
     ],
@@ -3831,7 +3965,9 @@
       "weight": "250 g",
       "type": "Cinnamon powder"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3859,7 +3995,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iyqGoOrznMhI/Daily-Living-Goods1783673017000.jpg",
+        "url": "https://images.unsplash.com/photo-1508737027454-e6454ef45afd?auto=format&fit=crop&w=600&q=80",
         "alt": "Quế ống bó 5 kg"
       }
     ],
@@ -3891,7 +4027,9 @@
       "weight": "5 kg",
       "use": "Food industry"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -3919,7 +4057,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00LnbUqduRZBVH/Yiwu-Market1783672925000.jpg",
+        "url": "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=600&q=80",
         "alt": "Sả khô túi 200 g"
       }
     ],
@@ -3951,7 +4089,9 @@
       "weight": "200 g",
       "type": "Lemongrass"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -3979,7 +4119,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00lnoGcbpJrMiH/3C-Electronics1783672988000.jpg",
+        "url": "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=600&q=80",
         "alt": "Nghệ vàng bột nguyên chất 250 g"
       }
     ],
@@ -4011,7 +4151,9 @@
       "weight": "250 g",
       "type": "Turmeric powder"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4039,7 +4181,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00KykUoquFlMiH/Tools-Hardware1783673193000.jpg",
+        "url": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80",
         "alt": "Gừng khô lát túi 200 g"
       }
     ],
@@ -4071,7 +4213,9 @@
       "weight": "200 g",
       "process": "Freeze-dried"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4099,7 +4243,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bykYcRpqbBVP/Small-Appliances1783673046000.jpg",
+        "url": "https://images.unsplash.com/photo-1508737027454-e6454ef45afd?auto=format&fit=crop&w=600&q=80",
         "alt": "Lá nguyệt quế khô túi 100 g"
       }
     ],
@@ -4131,7 +4275,9 @@
       "weight": "100 g",
       "type": "Bay leaf"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4159,7 +4305,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Gifts-Sports.jpg",
+        "url": "https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt điều nhân sống loại 1 kg"
       }
     ],
@@ -4191,7 +4337,9 @@
       "weight": "1 kg",
       "grade": "1"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -4219,7 +4367,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Lights-Construction.jpg",
+        "url": "https://images.unsplash.com/photo-1555529733-0e670560f7e1?auto=format&fit=crop&w=600&q=80",
         "alt": "Hạt điều rang tỏi ớt 250 g"
       }
     ],
@@ -4251,7 +4399,9 @@
       "weight": "250 g",
       "flavor": "Garlic chili"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4279,7 +4429,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Daily-Use.jpg",
+        "url": "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=600&q=80",
         "alt": "Dầu điều ép lạnh chai 500 ml"
       }
     ],
@@ -4311,7 +4461,9 @@
       "volume": "500 ml",
       "process": "Cold-pressed"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4339,7 +4491,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/electrical-electronics.jpg",
+        "url": "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=600&q=80",
         "alt": "Mủ cao su ly tâm loại 1 lốc 20 lít"
       }
     ],
@@ -4371,7 +4523,9 @@
       "volume": "20 L",
       "grade": "1"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -4399,7 +4553,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/construction-decoration.jpg",
+        "url": "https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=600&q=80",
         "alt": "Cao su tờ RSS3 33.33 kg"
       }
     ],
@@ -4431,7 +4585,9 @@
       "weight": "33.33 kg",
       "grade": "RSS3"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -4459,7 +4615,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/bag.jpg",
+        "url": "https://images.unsplash.com/photo-1555529733-0e670560f7e1?auto=format&fit=crop&w=600&q=80",
         "alt": "Cốm cao su SVR10 bao 25 kg"
       }
     ],
@@ -4491,7 +4647,9 @@
       "weight": "25 kg",
       "grade": "SVR10"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -4519,7 +4677,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/umbrella.jpg",
+        "url": "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=600&q=80",
         "alt": "Tấm cao su lót chuồng trại 5 mm"
       }
     ],
@@ -4551,7 +4709,9 @@
       "material": "Recycled rubber",
       "thickness": "5 mm"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -4579,7 +4739,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/torch-flashlight.jpg",
+        "url": "https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=600&q=80",
         "alt": "Nước dừa tươi đóng chai 1 L"
       }
     ],
@@ -4611,7 +4771,9 @@
       "volume": "1 L",
       "type": "Pure coconut water"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4639,7 +4801,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10SRUYifZDRflG/advance-1781692728000.webp",
+        "url": "https://images.unsplash.com/photo-1555529733-0e670560f7e1?auto=format&fit=crop&w=600&q=80",
         "alt": "Dầu dừa nguyên chất ép lạnh chai 500 ml"
       }
     ],
@@ -4671,7 +4833,9 @@
       "volume": "500 ml",
       "process": "Cold-pressed"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4699,7 +4863,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10jYUfhlZERGiR/advance-1781693216000.webp",
+        "url": "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=600&q=80",
         "alt": "Cơm dừa nạo sấy khô 500 g"
       }
     ],
@@ -4731,7 +4895,9 @@
       "weight": "500 g",
       "type": "Desiccated"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -4759,7 +4925,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00PNbGqeulZCiD/Back-to-School1783672900000.jpg",
+        "url": "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80",
         "alt": "Thức ăn heo thịt giai đoạn 2 bao 25 kg"
       }
     ],
@@ -4791,7 +4957,9 @@
       "weight": "25 kg",
       "target": "Grower pig"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -4819,7 +4987,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00WybGqrgPHMlD/Gifts-Festival1783672954000.jpg",
+        "url": "https://images.unsplash.com/photo-1608613304899-ea8098577e38?auto=format&fit=crop&w=600&q=80",
         "alt": "Cám gà đẻ đậm đặc bao 25 kg"
       }
     ],
@@ -4851,7 +5019,9 @@
       "weight": "25 kg",
       "target": "Layer hen"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -4879,7 +5049,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iFoUZKQICMVG/Furniture1783673271000.jpg",
+        "url": "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=600&q=80",
         "alt": "Thức ăn cho bò sữa TMR bao 30 kg"
       }
     ],
@@ -4911,7 +5081,9 @@
       "weight": "30 kg",
       "target": "Dairy cow"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -4939,7 +5111,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00SOoUkyzrfBVD/Solar-Renewable-Energy1783673220000.jpg",
+        "url": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80",
         "alt": "Chuồng úm gà con 50 con"
       }
     ],
@@ -4971,7 +5143,9 @@
       "capacity": "50 chicks",
       "type": "3-tier"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -4999,7 +5173,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bNkGoVgFfBiH/Fitness-Equipment1783673069000.jpg",
+        "url": "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80",
         "alt": "Máng ăn tự động cho gà 10 kg"
       }
     ],
@@ -5031,7 +5205,9 @@
       "capacity": "10 kg",
       "type": "Automatic"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5059,7 +5235,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iyqGoOrznMhI/Daily-Living-Goods1783673017000.jpg",
+        "url": "https://images.unsplash.com/photo-1608613304899-ea8098577e38?auto=format&fit=crop&w=600&q=80",
         "alt": "Tấm lót chuồng gà nano bạc 10 tấm"
       }
     ],
@@ -5091,7 +5267,9 @@
       "quantity": "10 pcs",
       "feature": "Antibacterial"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5119,7 +5297,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00SFqUczuMAvlH/Engineering-Construction-Machinery1783673126000.jpg",
+        "url": "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=600&q=80",
         "alt": "Đèn sưởi hồng ngoại gia cầm 250W"
       }
     ],
@@ -5151,7 +5329,9 @@
       "type": "Infrared",
       "lifespan": "5000h"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -5179,7 +5359,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00LnbUqduRZBVH/Yiwu-Market1783672925000.jpg",
+        "url": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80",
         "alt": "Vitamin tổng hợp cho heo gói 1 kg"
       }
     ],
@@ -5211,7 +5391,9 @@
       "weight": "1 kg",
       "type": "ADE multivitamin"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -5239,7 +5421,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00lnoGcbpJrMiH/3C-Electronics1783672988000.jpg",
+        "url": "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80",
         "alt": "Bột điện giải cho gia cầm gói 1 kg"
       }
     ],
@@ -5271,7 +5453,9 @@
       "weight": "1 kg",
       "use": "Stress recovery"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -5299,7 +5483,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00KykUoquFlMiH/Tools-Hardware1783673193000.jpg",
+        "url": "https://images.unsplash.com/photo-1608613304899-ea8098577e38?auto=format&fit=crop&w=600&q=80",
         "alt": "Thuốc tẩy giun sán cho bò chai 500 ml"
       }
     ],
@@ -5331,7 +5515,9 @@
       "volume": "500 ml",
       "type": "Broad-spectrum"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -5359,7 +5545,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bykYcRpqbBVP/Small-Appliances1783673046000.jpg",
+        "url": "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=600&q=80",
         "alt": "Đá liếm khoáng cho bò thỏi 5 kg"
       }
     ],
@@ -5391,7 +5577,9 @@
       "weight": "5 kg",
       "type": "Mineral block"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -5419,7 +5607,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Gifts-Sports.jpg",
+        "url": "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80",
         "alt": "Tôm sú nguyên con đông lạnh thùng 5 kg"
       }
     ],
@@ -5451,7 +5639,9 @@
       "weight": "5 kg",
       "size": "20-30 pcs/kg"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5479,7 +5669,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Lights-Construction.jpg",
+        "url": "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=600&q=80",
         "alt": "Cá tra phi lê đông lạnh thùng 10 kg"
       }
     ],
@@ -5511,7 +5701,9 @@
       "weight": "10 kg",
       "type": "Fillet"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5539,7 +5731,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Daily-Use.jpg",
+        "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80",
         "alt": "Nghêu trắng sống bao 10 kg"
       }
     ],
@@ -5571,7 +5763,9 @@
       "weight": "10 kg",
       "type": "Live"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5599,7 +5793,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/industrial-equipment-components.jpg",
+        "url": "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=600&q=80",
         "alt": "Mực ống đông lạnh thùng 5 kg"
       }
     ],
@@ -5631,7 +5825,9 @@
       "weight": "5 kg",
       "process": "Boat-frozen"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5659,7 +5855,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/electrical-electronics.jpg",
+        "url": "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=600&q=80",
         "alt": "Cá tra giống size 3-5 cm"
       }
     ],
@@ -5691,7 +5887,9 @@
       "size": "3-5 cm",
       "type": "Fingerling"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5719,7 +5917,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/construction-decoration.jpg",
+        "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80",
         "alt": "Tôm càng xanh giống PL15"
       }
     ],
@@ -5751,7 +5949,9 @@
       "stage": "PL15",
       "healthStatus": "SPF certified"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5779,7 +5979,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/bag.jpg",
+        "url": "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=600&q=80",
         "alt": "Cá rô phi đơn tính giống size 5-7 cm"
       }
     ],
@@ -5811,7 +6011,9 @@
       "size": "5-7 cm",
       "type": "Monosex"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5839,7 +6041,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/torch-flashlight.jpg",
+        "url": "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80",
         "alt": "Thức ăn tôm sú công nghiệp bao 20 kg"
       }
     ],
@@ -5871,7 +6073,9 @@
       "weight": "20 kg",
       "protein": "40%"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5899,7 +6103,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10SRUYifZDRflG/advance-1781692728000.webp",
+        "url": "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=600&q=80",
         "alt": "Thức ăn cá tra nổi bao 25 kg"
       }
     ],
@@ -5931,7 +6135,9 @@
       "weight": "25 kg",
       "protein": "26%"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -5959,7 +6165,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10jYUfhlZERGiR/advance-1781693216000.webp",
+        "url": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80",
         "alt": "Thức ăn tôm thẻ chân trắng size 2 bao 20 kg"
       }
     ],
@@ -5991,7 +6197,9 @@
       "weight": "20 kg",
       "protein": "38%"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -6019,7 +6227,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10sUYRVSKhOGif/advance-1781693403000.webp",
+        "url": "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=600&q=80",
         "alt": "Men vi sinh xử lý đáy ao gói 1 kg"
       }
     ],
@@ -6051,7 +6259,9 @@
       "weight": "1 kg",
       "type": "Probiotic"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6079,7 +6289,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00PNbGqeulZCiD/Back-to-School1783672900000.jpg",
+        "url": "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=600&q=80",
         "alt": "Phân bò ủ hoai bao 30 kg"
       }
     ],
@@ -6111,7 +6321,9 @@
       "weight": "30 kg",
       "type": "Cow manure compost"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6139,7 +6351,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00WybGqrgPHMlD/Gifts-Festival1783672954000.jpg",
+        "url": "https://images.unsplash.com/photo-1543362906-acfc16c67564?auto=format&fit=crop&w=600&q=80",
         "alt": "Phân trùn quế bao 25 kg"
       }
     ],
@@ -6171,7 +6383,9 @@
       "weight": "25 kg",
       "type": "Vermicompost"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -6199,7 +6413,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iFoUZKQICMVG/Furniture1783673271000.jpg",
+        "url": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80",
         "alt": "Phân cá thủy phân can 5 lít"
       }
     ],
@@ -6231,7 +6445,9 @@
       "volume": "5 L",
       "type": "Fish hydrolysate"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6259,7 +6475,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00SOoUkyzrfBVD/Solar-Renewable-Energy1783673220000.jpg",
+        "url": "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=600&q=80",
         "alt": "Phân NPK 20-20-15 túi 5 kg"
       }
     ],
@@ -6291,7 +6507,9 @@
       "weight": "5 kg",
       "usage": "Fruit trees"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6319,7 +6537,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bNkGoVgFfBiH/Fitness-Equipment1783673069000.jpg",
+        "url": "https://images.unsplash.com/photo-1543362906-acfc16c67564?auto=format&fit=crop&w=600&q=80",
         "alt": "Phân NPK 15-15-15 túi 1 kg"
       }
     ],
@@ -6351,7 +6569,9 @@
       "weight": "1 kg",
       "usage": "General purpose"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6379,7 +6599,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iyqGoOrznMhI/Daily-Living-Goods1783673017000.jpg",
+        "url": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80",
         "alt": "Phân NPK tan chậm 12-12-17 túi 10 kg"
       }
     ],
@@ -6411,7 +6631,9 @@
       "weight": "10 kg",
       "type": "Slow-release"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -6439,7 +6661,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00LnbUqduRZBVH/Yiwu-Market1783672925000.jpg",
+        "url": "https://images.unsplash.com/photo-1541795795328-f073b763494e?auto=format&fit=crop&w=600&q=80",
         "alt": "Axit humic dạng bột túi 1 kg"
       }
     ],
@@ -6471,7 +6693,9 @@
       "weight": "1 kg",
       "solubility": "Water soluble"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6499,7 +6723,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00lnoGcbpJrMiH/3C-Electronics1783672988000.jpg",
+        "url": "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=600&q=80",
         "alt": "Rong biển chiết xuất can 1 lít"
       }
     ],
@@ -6531,7 +6755,9 @@
       "volume": "1 L",
       "origin": "Nha Trang"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6559,7 +6785,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00KykUoquFlMiH/Tools-Hardware1783673193000.jpg",
+        "url": "https://images.unsplash.com/photo-1543362906-acfc16c67564?auto=format&fit=crop&w=600&q=80",
         "alt": "Amino acid thực vật can 5 lít"
       }
     ],
@@ -6591,7 +6817,9 @@
       "volume": "5 L",
       "source": "Plant-based"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -6619,7 +6847,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bykYcRpqbBVP/Small-Appliances1783673046000.jpg",
+        "url": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80",
         "alt": "Chitosan phòng bệnh cây trồng gói 500 g"
       }
     ],
@@ -6651,7 +6879,9 @@
       "weight": "500 g",
       "use": "Plant defense"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6679,7 +6909,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Gifts-Sports.jpg",
+        "url": "https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=600&q=80",
         "alt": "Nấm xanh Metarhizium gói 1 kg"
       }
     ],
@@ -6711,7 +6941,9 @@
       "weight": "1 kg",
       "target": "Insect pests"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6739,7 +6971,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Lights-Construction.jpg",
+        "url": "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=600&q=80",
         "alt": "Bacillus thuringiensis gói 500 g"
       }
     ],
@@ -6771,7 +7003,9 @@
       "weight": "500 g",
       "target": "Caterpillars"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6799,7 +7033,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Daily-Use.jpg",
+        "url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
         "alt": "Dầu neem nguyên chất chai 1 lít"
       }
     ],
@@ -6831,7 +7065,9 @@
       "volume": "1 L",
       "origin": "Ninh Thuan"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -6859,7 +7095,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/electrical-electronics.jpg",
+        "url": "https://images.unsplash.com/photo-1534482421-64566f976cfa?auto=format&fit=crop&w=600&q=80",
         "alt": "Bẫy đèn năng lượng mặt trời diệt côn trùng"
       }
     ],
@@ -6891,7 +7127,9 @@
       "coverage": "500 sqm",
       "power": "Solar"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -6919,7 +7157,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/construction-decoration.jpg",
+        "url": "https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=600&q=80",
         "alt": "Bẫy pheromone sâu đục thân ngô 10 cái"
       }
     ],
@@ -6951,7 +7189,9 @@
       "quantity": "10 pcs",
       "target": "Corn borer"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -6979,7 +7219,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/bag.jpg",
+        "url": "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=600&q=80",
         "alt": "Bẫy dính vàng diệt rầy 20 tờ"
       }
     ],
@@ -7011,7 +7251,9 @@
       "quantity": "20 sheets",
       "color": "Yellow"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -7039,7 +7281,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/umbrella.jpg",
+        "url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
         "alt": "Bẫy chuột hộp sắt mạ kẽm"
       }
     ],
@@ -7071,7 +7313,9 @@
       "material": "Galvanized iron",
       "size": "30x15x15 cm"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -7099,7 +7343,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/torch-flashlight.jpg",
+        "url": "https://images.unsplash.com/photo-1534482421-64566f976cfa?auto=format&fit=crop&w=600&q=80",
         "alt": "Vôi bột nông nghiệp bao 25 kg"
       }
     ],
@@ -7131,7 +7375,9 @@
       "weight": "25 kg",
       "use": "Soil pH adjustment"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -7159,7 +7405,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10SRUYifZDRflG/advance-1781692728000.webp",
+        "url": "https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=600&q=80",
         "alt": "Chế phẩm Trichoderma ủ phân gói 1 kg"
       }
     ],
@@ -7191,7 +7437,9 @@
       "weight": "1 kg",
       "use": "Composting"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -7219,7 +7467,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10jYUfhlZERGiR/advance-1781693216000.webp",
+        "url": "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=600&q=80",
         "alt": "Thuốc trừ cỏ sinh học can 5 lít"
       }
     ],
@@ -7251,7 +7499,9 @@
       "volume": "5 L",
       "target": "Broadleaf weeds"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7279,7 +7529,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10sUYRVSKhOGif/advance-1781693403000.webp",
+        "url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
         "alt": "Chất bám dính sinh học can 1 lít"
       }
     ],
@@ -7311,7 +7561,9 @@
       "volume": "1 L",
       "use": "Spray sticker"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -7339,7 +7591,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00PNbGqeulZCiD/Back-to-School1783672900000.jpg",
+        "url": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80",
         "alt": "Máy xới đất đa năng 6.5 HP"
       }
     ],
@@ -7371,7 +7623,9 @@
       "type": "Gasoline",
       "warranty": "12 months"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7399,7 +7653,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00WybGqrgPHMlD/Gifts-Festival1783672954000.jpg",
+        "url": "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80",
         "alt": "Máy kéo mini 2 bánh 15 HP"
       }
     ],
@@ -7431,7 +7685,9 @@
       "type": "Diesel",
       "warranty": "24 months"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7459,7 +7715,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iFoUZKQICMVG/Furniture1783673271000.jpg",
+        "url": "https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?auto=format&fit=crop&w=600&q=80",
         "alt": "Máy cày tay Honda GX200"
       }
     ],
@@ -7491,7 +7747,9 @@
       "power": "6.5 HP",
       "warranty": "18 months"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7519,7 +7777,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bNoYqszJkvVD/Motorcycle1783673092000.jpg",
+        "url": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80",
         "alt": "Đầu kéo máy cày mini lưỡi xới"
       }
     ],
@@ -7551,7 +7809,9 @@
       "material": "Hardened steel",
       "width": "80 cm"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7579,7 +7839,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00SOoUkyzrfBVD/Solar-Renewable-Energy1783673220000.jpg",
+        "url": "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80",
         "alt": "Máy bơm chìm nước thải 2.2 kW"
       }
     ],
@@ -7611,7 +7871,9 @@
       "type": "Submersible",
       "warranty": "12 months"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7639,7 +7901,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bNkGoVgFfBiH/Fitness-Equipment1783673069000.jpg",
+        "url": "https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?auto=format&fit=crop&w=600&q=80",
         "alt": "Hệ thống tưới nhỏ giọt 500 m"
       }
     ],
@@ -7671,7 +7933,9 @@
       "type": "Drip irrigation",
       "includes": "Drippers and pipes"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7699,7 +7963,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00iyqGoOrznMhI/Daily-Living-Goods1783673017000.jpg",
+        "url": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80",
         "alt": "Béc tưới phun mưa tự động 20 cái"
       }
     ],
@@ -7731,7 +7995,9 @@
       "radius": "5-10 m",
       "type": "Sprinkler"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7759,7 +8025,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00LnbUqduRZBVH/Yiwu-Market1783672925000.jpg",
+        "url": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80",
         "alt": "Máy gặt đập liên hợp mini 15 HP"
       }
     ],
@@ -7791,7 +8057,9 @@
       "type": "Diesel",
       "capacity": "0.2 ha/hr"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7819,7 +8087,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00lnoGcbpJrMiH/3C-Electronics1783672988000.jpg",
+        "url": "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80",
         "alt": "Máy tuốt lúa đa năng 5 HP"
       }
     ],
@@ -7851,7 +8119,9 @@
       "type": "Gasoline",
       "capacity": "500 kg/hr"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7879,7 +8149,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00KykUoquFlMiH/Tools-Hardware1783673193000.jpg",
+        "url": "https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?auto=format&fit=crop&w=600&q=80",
         "alt": "Máy sấy nông sản 500 kg/mẻ"
       }
     ],
@@ -7911,7 +8181,9 @@
       "type": "Electric",
       "fuel": "Electricity"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7939,7 +8211,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://pic.made-in-china.com/8f4j00bykYcRpqbBVP/Small-Appliances1783673046000.jpg",
+        "url": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80",
         "alt": "Máy xay xát gạo mini 2.2 kW"
       }
     ],
@@ -7971,7 +8243,9 @@
       "capacity": "200 kg/hr",
       "warranty": "12 months"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -7999,7 +8273,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Gifts-Sports.jpg",
+        "url": "https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=600&q=80",
         "alt": "Chuối sấy giòn 250 g"
       }
     ],
@@ -8031,7 +8305,9 @@
       "weight": "250 g",
       "process": "Vacuum fried"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8059,7 +8335,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Lights-Construction.jpg",
+        "url": "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=600&q=80",
         "alt": "Thơm sấy dẻo 250 g"
       }
     ],
@@ -8091,7 +8367,9 @@
       "weight": "250 g",
       "preservatives": "No"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8119,7 +8397,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/industry/Daily-Use.jpg",
+        "url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80",
         "alt": "Mít sấy giòn 250 g"
       }
     ],
@@ -8151,7 +8429,9 @@
       "weight": "250 g",
       "process": "Freeze-dried"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8179,7 +8459,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/electrical-electronics.jpg",
+        "url": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80",
         "alt": "Bột gạo tẻ mịn túi 1 kg"
       }
     ],
@@ -8211,7 +8491,9 @@
       "weight": "1 kg",
       "type": "Rice flour"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8239,7 +8521,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/mei/construction-decoration.jpg",
+        "url": "https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=600&q=80",
         "alt": "Bột nếp nguyên chất túi 1 kg"
       }
     ],
@@ -8271,7 +8553,9 @@
       "weight": "1 kg",
       "type": "Glutinous flour"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8299,7 +8583,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/bag.jpg",
+        "url": "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=600&q=80",
         "alt": "Cốm gạo lứt rang túi 500 g"
       }
     ],
@@ -8331,7 +8615,9 @@
       "weight": "500 g",
       "process": "Roasted"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8359,7 +8645,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/umbrella.jpg",
+        "url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80",
         "alt": "Bánh tráng gạo truyền thống gói 500 g"
       }
     ],
@@ -8391,7 +8677,9 @@
       "weight": "500 g",
       "type": "Traditional"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8419,7 +8707,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://www.micstatic.com/mic-search/img/home-2019/ss-ts/custom/torch-flashlight.jpg",
+        "url": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80",
         "alt": "Mật ong rừng Tây Nguyên chai 500 ml"
       }
     ],
@@ -8451,7 +8739,9 @@
       "volume": "500 ml",
       "type": "Wild honey"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3
@@ -8479,7 +8769,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10SRUYifZDRflG/advance-1781692728000.webp",
+        "url": "https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=600&q=80",
         "alt": "Mật ong hoa nhãn chai 1 lít"
       }
     ],
@@ -8511,7 +8801,9 @@
       "volume": "1 L",
       "type": "Longan honey"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -8539,7 +8831,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10jYUfhlZERGiR/advance-1781693216000.webp",
+        "url": "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=600&q=80",
         "alt": "Sữa ong chúa tươi lọ 50 g"
       }
     ],
@@ -8571,7 +8863,9 @@
       "weight": "50 g",
       "type": "Royal jelly"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": true,
       "estimatedDays": 3
@@ -8599,7 +8893,7 @@
     "images": [
       {
         "id": "img-main",
-        "url": "https://image.made-in-china.com/112f0j10sUYRVSKhOGif/advance-1781693403000.webp",
+        "url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80",
         "alt": "Phấn hoa ong sấy khô túi 200 g"
       }
     ],
@@ -8631,7 +8925,9 @@
       "weight": "200 g",
       "type": "Bee pollen"
     },
-    "badges": ["verified_seller"],
+    "badges": [
+      "verified_seller"
+    ],
     "shipping": {
       "isFree": false,
       "estimatedDays": 3

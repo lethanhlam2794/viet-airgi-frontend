@@ -26,15 +26,21 @@ export function RecommendedProducts({ products }: RecommendedProductsProps) {
           const title = getLocalizedStorefrontText(product.title, locale)
           const seller = getSellerById(product.sellerId)
 
+          const imageUrl = product.images[0]?.url ?? ''
+          const isPlaceholder = imageUrl.includes('placehold.co')
+          const imgClassName = isPlaceholder
+            ? 'object-contain p-3 transition-transform group-hover:scale-105'
+            : 'object-cover transition-transform group-hover:scale-105'
+
           return (
             <a key={product.id} href={product.href} className="group min-w-0">
               <span className="bg-muted relative block aspect-square overflow-hidden rounded-md">
                 <Image
-                  src={product.images[0]?.url ?? ''}
+                  src={imageUrl}
                   alt={title}
                   fill
                   sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 272px"
-                  className="object-contain p-3 transition-transform group-hover:scale-105"
+                  className={imgClassName}
                 />
               </span>
               <span className="group-hover:text-primary-green-strong mt-3 line-clamp-2 block text-sm leading-5 transition-colors">

@@ -11,6 +11,10 @@ interface ProductListingCardProps {
 export function ProductListingCard({ product, variant }: ProductListingCardProps) {
   const t = useTranslations('productListing')
   const isCompact = variant === 'compact'
+  const isPlaceholder = product.image.includes('placehold.co')
+  const imgClassName = isPlaceholder
+    ? 'object-contain p-2.5 transition-transform duration-300 group-hover:scale-105'
+    : 'object-cover transition-transform duration-300 group-hover:scale-105'
 
   return (
     <a
@@ -29,7 +33,7 @@ export function ProductListingCard({ product, variant }: ProductListingCardProps
               ? '(max-width: 640px) 30vw, (max-width: 1024px) 20vw, 150px'
               : '(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 240px'
           }
-          className="object-contain p-2.5 transition-transform duration-300 group-hover:scale-105"
+          className={imgClassName}
         />
       </div>
 

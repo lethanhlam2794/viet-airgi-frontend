@@ -25,6 +25,12 @@ export function TrendingProducts({ products }: TrendingProductsProps) {
           const title = getLocalizedStorefrontText(product.title, locale)
           const seller = getSellerById(product.sellerId)
 
+          const imageUrl = product.images[0]?.url ?? ''
+          const isPlaceholder = imageUrl.includes('placehold.co')
+          const imgClassName = isPlaceholder
+            ? 'object-contain p-3 mix-blend-multiply transition-transform group-hover:scale-105'
+            : 'object-cover transition-transform group-hover:scale-105'
+
           return (
             <a
               key={product.id}
@@ -33,11 +39,11 @@ export function TrendingProducts({ products }: TrendingProductsProps) {
             >
               <span className="bg-muted relative isolate aspect-square w-full max-w-[136px] overflow-hidden rounded-lg">
                 <Image
-                  src={product.images[0]?.url ?? ''}
+                  src={imageUrl}
                   alt={title}
                   fill
                   sizes="(max-width: 640px) 28vw, (max-width: 1024px) 20vw, 136px"
-                  className="object-contain p-3 mix-blend-multiply transition-transform group-hover:scale-105"
+                  className={imgClassName}
                 />
               </span>
               <span className="group-hover:text-primary-green-strong mt-3 line-clamp-2 text-sm leading-5 transition-colors">
