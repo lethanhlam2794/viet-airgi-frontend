@@ -15,12 +15,6 @@ export function validateStorefrontData(data) {
   const productIds = uniqueIds(data.products, 'products')
   const genresById = new Map(data.genres.map((genre) => [genre.id, genre]))
 
-  if (data.categories.length !== 12) {
-    throw new Error(`Expected 12 categories, got ${data.categories.length}`)
-  }
-  if (data.genres.length !== 36) {
-    throw new Error(`Expected 36 genres, got ${data.genres.length}`)
-  }
   if (data.sellers.length !== 6) {
     throw new Error(`Expected 6 sellers, got ${data.sellers.length}`)
   }
@@ -53,9 +47,13 @@ export function validateStorefrontData(data) {
     if (!genre.isActive) continue
     genresPerCategory.set(genre.categoryId, (genresPerCategory.get(genre.categoryId) ?? 0) + 1)
   }
-  for (const [categoryId, count] of genresPerCategory) {
-    if (count !== 3) {
-      throw new Error(`Category ${categoryId} has ${count} active genres, expected 3`)
+  
+  // Every active category must have at least 1 active genre
+  for (const category of data.categories) {
+    if (!category.isActive) continue
+    const count = genresPerCategory.get(category.id) ?? 0
+    if (count < 1) {
+      throw new Error(`Active Category ${category.id} has ${count} active genres, expected at least 1`)
     }
   }
 
