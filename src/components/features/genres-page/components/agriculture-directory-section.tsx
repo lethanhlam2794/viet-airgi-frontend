@@ -3,12 +3,12 @@ import Image from 'next/image'
 import type { GenresMacroGroupViewModel } from '@/components/features/genres-page/types/genres-page'
 
 const TONE_STYLES: Record<string, { bg: string; text: string }> = {
-  'tone-green': { bg: 'bg-emerald-100', text: 'text-emerald-800' },
-  'tone-orange': { bg: 'bg-orange-100', text: 'text-orange-800' },
-  'tone-amber': { bg: 'bg-amber-100', text: 'text-amber-800' },
-  'tone-blue': { bg: 'bg-sky-100', text: 'text-sky-800' },
-  'tone-slate': { bg: 'bg-slate-100', text: 'text-slate-800' },
-  'tone-rose': { bg: 'bg-rose-100', text: 'text-rose-800' },
+  'tone-green': { bg: 'bg-category-green-background', text: 'text-category-green-foreground' },
+  'tone-orange': { bg: 'bg-category-orange-background', text: 'text-category-orange-foreground' },
+  'tone-amber': { bg: 'bg-category-amber-background', text: 'text-category-amber-foreground' },
+  'tone-blue': { bg: 'bg-category-blue-background', text: 'text-category-blue-foreground' },
+  'tone-slate': { bg: 'bg-category-slate-background', text: 'text-category-slate-foreground' },
+  'tone-rose': { bg: 'bg-category-rose-background', text: 'text-category-rose-foreground' },
 }
 
 interface AgricultureDirectorySectionProps {
@@ -62,7 +62,7 @@ export function AgricultureDirectorySection({ group }: AgricultureDirectorySecti
                     <li key={genre.id}>
                       <a
                         href={genre.href}
-                        className="text-subdued-text hover:text-brand block text-xs transition-colors"
+                        className="text-subdued-text hover:text-primary-green-strong block text-xs transition-colors"
                       >
                         {genre.name}
                       </a>

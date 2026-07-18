@@ -21,7 +21,7 @@ export function GenresHotSearches({ hotSearches }: GenresHotSearchesProps) {
           <a
             key={item.id}
             href={item.href}
-            className="border-border text-subdued-text hover:border-brand hover:text-brand focus-visible:outline-focus-ring inline-flex min-h-7 items-center rounded-[2px] border bg-[#f8f8f8] px-3 py-1 text-xs leading-4 transition-colors focus-visible:outline-2"
+            className="border-border text-subdued-text hover:border-primary-green-strong hover:text-primary-green-strong focus-visible:outline-focus-ring bg-surface-subtle inline-flex min-h-7 items-center rounded-[2px] border px-3 py-1 text-xs leading-4 transition-colors focus-visible:outline-2"
           >
             {item.name}
           </a>

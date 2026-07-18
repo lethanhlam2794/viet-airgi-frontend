@@ -20,7 +20,7 @@ export function GenresCtaBand() {
           </p>
           <button
             type="button"
-            className="border-brand text-brand focus-visible:outline-focus-ring inline-flex min-h-[44px] items-center rounded-[2px] border bg-white px-4 text-xs font-medium transition-colors hover:bg-red-50 focus-visible:outline-2"
+            className="border-primary-green-strong text-primary-green-strong focus-visible:outline-focus-ring inline-flex min-h-[44px] items-center rounded-[2px] border bg-surface px-4 text-xs font-medium transition-colors hover:bg-primary-green-soft focus-visible:outline-2"
           >
             {t('sourcingRequestCta')}
           </button>
@@ -31,7 +31,7 @@ export function GenresCtaBand() {
           <p className="text-subdued-text mb-4 text-xs leading-5">{t('productAlertDescription')}</p>
           <button
             type="button"
-            className="border-border text-subdued-text hover:border-brand hover:text-brand focus-visible:outline-focus-ring inline-flex min-h-[44px] items-center rounded-[2px] border bg-white px-4 text-xs font-medium transition-colors focus-visible:outline-2"
+            className="border-border text-subdued-text hover:border-primary-green-strong hover:text-primary-green-strong focus-visible:outline-focus-ring inline-flex min-h-[44px] items-center rounded-[2px] border bg-surface px-4 text-xs font-medium transition-colors focus-visible:outline-2"
           >
             {t('productAlertCta')}
           </button>
