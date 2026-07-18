@@ -100,9 +100,9 @@ export function ProductListingPage({ viewModel }: ProductListingPageProps) {
 
       {/* You May Like Section */}
       <div>
-        <div className="mb-6 flex items-center gap-2 border-b border-neutral-200/60 pb-2 dark:border-neutral-800/40">
-          <Heart className="h-5 w-5 fill-red-500 text-red-500" />
-          <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-50">
+        <div className="mb-6 flex items-center gap-2 border-b border-border/60 pb-2 dark:border-border/40">
+          <Heart className="h-5 w-5 fill-favorite text-favorite" />
+          <h2 className="text-xl font-bold text-content-strong dark:text-content-strong">
             {t('youMayLike')}
           </h2>
         </div>

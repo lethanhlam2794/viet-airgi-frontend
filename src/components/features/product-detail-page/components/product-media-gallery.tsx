@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import type { ProductMediaImage } from '../types/product-detail-page'
 
@@ -9,12 +10,13 @@ interface ProductMediaGalleryProps {
 }
 
 export function ProductMediaGallery({ images }: ProductMediaGalleryProps) {
+  const t = useTranslations('productDetail')
   const [activeIndex, setActiveIndex] = useState(0)
 
   if (!images || images.length === 0) {
     return (
       <div className="bg-muted text-subdued-text relative flex aspect-square w-full items-center justify-center rounded-md">
-        No Image Available
+        {t('noImageAvailable')}
       </div>
     )
   }
@@ -23,8 +25,7 @@ export function ProductMediaGallery({ images }: ProductMediaGalleryProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Main Large Image */}
-      <div className="bg-muted relative aspect-square w-full overflow-hidden rounded-lg border border-neutral-200/60 dark:border-neutral-800/40">
+      <div className="bg-muted relative aspect-square w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
         <Image
           src={currentImage.url}
           alt={currentImage.alt}
@@ -35,12 +36,11 @@ export function ProductMediaGallery({ images }: ProductMediaGalleryProps) {
         />
       </div>
 
-      {/* Thumbnails list */}
       {images.length > 1 && (
         <div
           className="flex scrollbar-thin scrollbar-thumb-neutral-300 gap-2.5 overflow-x-auto py-1"
           role="tablist"
-          aria-label="Product image gallery"
+          aria-label={t('productImageGallery')}
         >
           {images.map((img, idx) => {
             const isSelected = idx === activeIndex
@@ -49,12 +49,12 @@ export function ProductMediaGallery({ images }: ProductMediaGalleryProps) {
                 key={img.id}
                 role="tab"
                 aria-selected={isSelected}
-                aria-label={`View image ${idx + 1}`}
+                aria-label={t('viewImage', { index: idx + 1 })}
                 tabIndex={0}
-                className={`bg-muted focus-visible:ring-brand relative h-16 w-16 min-w-[4rem] overflow-hidden rounded border-2 transition-all focus:outline-none focus-visible:ring-2 ${
+                className={`bg-muted focus-visible:ring-primary-green-strong relative h-16 w-16 min-w-[4rem] overflow-hidden rounded border-2 transition-all focus:outline-none focus-visible:ring-2 ${
                   isSelected
-                    ? 'border-brand shadow-sm'
-                    : 'hover:border-brand/40 border-neutral-200 dark:border-neutral-800'
+                    ? 'border-primary-green-active shadow-sm'
+                    : 'hover:border-primary-green-strong/40 border-border dark:border-border'
                 }`}
                 onClick={() => setActiveIndex(idx)}
                 onKeyDown={(e) => {

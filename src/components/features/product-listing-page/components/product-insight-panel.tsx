@@ -9,13 +9,13 @@ interface ProductInsightPanelProps {
 const getPanelIcon = (id: string) => {
   switch (id) {
     case 'buyer-interest':
-      return <Heart className="h-5 w-5 fill-red-500 text-red-500" />
+      return <Heart className="h-5 w-5 fill-favorite text-favorite" />
     case 'best-selling':
-      return <Award className="h-5 w-5 text-amber-500" />
+      return <Award className="h-5 w-5 text-rating" />
     case 'highlighted-arrivals':
-      return <Sprout className="h-5 w-5 text-green-500" />
+      return <Sprout className="h-5 w-5 text-primary-green" />
     case 'weekly-trends':
-      return <TrendingUp className="h-5 w-5 text-blue-500" />
+      return <TrendingUp className="h-5 w-5 text-info" />
     default:
       return null
   }
@@ -24,14 +24,14 @@ const getPanelIcon = (id: string) => {
 export function ProductInsightPanel({ panel }: ProductInsightPanelProps) {
   return (
     <section
-      className="flex h-full flex-col rounded-xl border border-neutral-200/50 bg-neutral-50/30 p-4 sm:p-5 dark:border-neutral-800/40 dark:bg-neutral-900/10"
+      className="flex h-full flex-col rounded-xl border border-border/50 bg-surface-subtle/30 p-4 sm:p-5 dark:border-border/40 dark:bg-surface-subtle/10"
       aria-labelledby={`panel-heading-${panel.id}`}
     >
       <div className="mb-4 flex items-center gap-2">
         {getPanelIcon(panel.id)}
         <h2
           id={`panel-heading-${panel.id}`}
-          className="dark:text-neutral-255 text-lg font-bold text-neutral-800"
+          className="dark:text-content-strong text-lg font-bold text-content-strong"
         >
           {panel.title}
         </h2>

@@ -5,9 +5,7 @@ import { useTranslations } from 'next-intl'
 import {
   Star,
   ShieldCheck,
-  MapPin,
   CheckCircle,
-  Percent,
   ChevronDown,
   ChevronUp,
   Building,
@@ -57,12 +55,11 @@ export function ProductDetailSections({
     { id: 'faq', label: t('tabFaq') },
   ]
 
-  // Handle Tab Click and Smooth Scroll
   const handleTabClick = (id: string) => {
     setActiveTab(id)
     const element = document.getElementById(id)
     if (element) {
-      const offset = 130 // height of sticky header + sticky tab bar
+      const offset = 130
       const bodyRect = document.body.getBoundingClientRect().top
       const elementRect = element.getBoundingClientRect().top
       const elementPosition = elementRect - bodyRect
@@ -75,10 +72,9 @@ export function ProductDetailSections({
     }
   }
 
-  // Scrollspy to update active tab based on scroll position
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 150 // offset for detection
+      const scrollPosition = window.scrollY + 150
 
       for (const tab of tabs) {
         const element = document.getElementById(tab.id)
@@ -97,12 +93,10 @@ export function ProductDetailSections({
     return () => window.removeEventListener('scroll', handleScroll)
   }, [tabs])
 
-  // FAQ Accordion Toggle
   const toggleFaq = (index: number) => {
     setExpandedFaq(expandedFaq === index ? null : index)
   }
 
-  // Mock Inquiry Action
   const handleSidebarInquiry = () => {
     setInquiryStatus('success')
     setTimeout(() => {
@@ -110,25 +104,35 @@ export function ProductDetailSections({
     }, 4000)
   }
 
-  // Generate mock agricultural parameters
   const packagingParameters = [
     { label: t('shippingHeading'), value: 'Standard Net Bags / Woven Bags' },
-    { label: 'Package Size', value: '45cm x 35cm x 25cm' },
-    { label: 'Gross Weight', value: '10.5 kg' },
-    { label: 'Loading Port', value: 'Hai Phong Port / Cat Lai Port, Vietnam' },
-    { label: 'Supply Ability', value: '100 Tons / Month' },
-    { label: 'Delivery Lead Time', value: '7-14 Business Days' },
+    { label: t('packageSize'), value: '45cm x 35cm x 25cm' },
+    { label: t('grossWeight'), value: '10.5 kg' },
+    { label: t('loadingPort'), value: 'Hai Phong Port / Cat Lai Port, Vietnam' },
+    { label: t('supplyAbility'), value: '100 Tons / Month' },
+    { label: t('deliveryLeadTime'), value: '7-14 Business Days' },
   ]
 
-  // FAQs data
+  const assemblySteps = [
+    { key: 'stepHarvesting', descKey: 'stepHarvestingDesc' },
+    { key: 'stepWashing', descKey: 'stepWashingDesc' },
+    { key: 'stepGrading', descKey: 'stepGradingDesc' },
+    { key: 'stepPacking', descKey: 'stepPackingDesc' },
+    { key: 'stepCooling', descKey: 'stepCoolingDesc' },
+  ]
+
+  const customizationSteps = [
+    { titleKey: 'customStep1Title', descKey: 'customStep1Desc' },
+    { titleKey: 'customStep2Title', descKey: 'customStep2Desc' },
+    { titleKey: 'customStep3Title', descKey: 'customStep3Desc' },
+    { titleKey: 'customStep4Title', descKey: 'customStep4Desc' },
+  ]
+
   const faqs = [
     { q: t('faqMoqQ'), a: t('faqMoqA') },
     { q: t('faqCustomQ'), a: t('faqCustomA') },
     { q: t('faqLeadQ'), a: t('faqLeadA') },
-    {
-      q: 'Do you support third-party quality inspection?',
-      a: 'Yes, we welcome SGS, Bureau Veritas, or any customer-appointed third-party inspectors to audit and test our products before shipping.',
-    },
+    { q: t('faqInspectionQ'), a: t('faqInspectionA') },
   ]
 
   return (
@@ -136,7 +140,7 @@ export function ProductDetailSections({
       {/* Sticky Tab Bar */}
       <div
         ref={tabContainerRef}
-        className="sticky top-[64px] z-30 border-b border-neutral-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900"
+        className="sticky top-[64px] z-30 border-b border-border bg-surface shadow-sm dark:border-border dark:bg-surface-subtle"
       >
         <div className="mx-auto max-w-7xl px-4">
           <div className="no-scrollbar flex overflow-x-auto scroll-smooth whitespace-nowrap">
@@ -146,8 +150,8 @@ export function ProductDetailSections({
                 onClick={() => handleTabClick(tab.id)}
                 className={`border-b-2 px-5 py-4 text-sm font-semibold transition-colors focus:outline-none ${
                   activeTab === tab.id
-                    ? 'border-brand text-brand'
-                    : 'border-transparent text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
+                    ? 'border-primary-green-active text-primary-green-active'
+                    : 'border-transparent text-content-muted hover:text-content-strong dark:hover:text-content'
                 }`}
               >
                 {tab.label}
@@ -159,61 +163,60 @@ export function ProductDetailSections({
 
       {/* Main Two-Column Content Layout */}
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-8 px-4 lg:grid-cols-12">
-        {/* Left Column - Detailed Content Sections (approx 75%) */}
+        {/* Left Column - Detailed Content Sections */}
         <div className="flex flex-col gap-8 lg:col-span-9">
           {/* Section 1: Overview */}
           <section
             id="overview"
-            className="bg-surface scroll-mt-[130px] rounded-xl border border-neutral-200/60 p-6 shadow-sm dark:border-neutral-800/40"
+            className="bg-surface scroll-mt-[130px] rounded-xl border border-border/60 p-6 shadow-sm dark:border-border/40"
           >
-            <div className="mb-4 flex items-center gap-2 border-b border-neutral-100 pb-3 dark:border-neutral-800">
-              <FileText className="text-brand h-5 w-5" />
-              <h2 className="text-lg font-bold text-neutral-800 dark:text-neutral-50">
+            <div className="mb-4 flex items-center gap-2 border-b border-outline-subtle pb-3 dark:border-border">
+              <FileText className="text-primary-green-strong h-5 w-5" />
+              <h2 className="text-lg font-bold text-content-strong dark:text-content-strong">
                 {t('tabOverview')}
               </h2>
             </div>
 
-            <div className="flex flex-col gap-5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
-              <p className="font-medium whitespace-pre-line text-neutral-800 dark:text-neutral-200">
+            <div className="flex flex-col gap-5 text-sm leading-relaxed text-content dark:text-content">
+              <p className="font-medium whitespace-pre-line text-content-strong dark:text-content">
                 {description}
               </p>
 
-              <div className="rounded-lg border border-neutral-100 bg-neutral-50 p-4 dark:border-neutral-800/40 dark:bg-neutral-800/20">
-                <h3 className="mb-2.5 font-bold text-neutral-800 dark:text-neutral-200">
-                  Key Product Highlights
+              <div className="rounded-lg border border-outline-subtle bg-surface-subtle p-4 dark:border-border/40 dark:bg-surface-muted/20">
+                <h3 className="mb-2.5 font-bold text-content-strong dark:text-content">
+                  {t('keyProductHighlights')}
                 </h3>
                 <ul className="grid grid-cols-1 gap-2 text-xs md:grid-cols-2">
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 flex-shrink-0 text-green-600" />
-                    <span>100% natural organic agriculture production</span>
+                    <CheckCircle className="h-4 w-4 flex-shrink-0 text-success" />
+                    <span>{t('highlightOrganic')}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 flex-shrink-0 text-green-600" />
-                    <span>Strictly selected for size and premium quality</span>
+                    <CheckCircle className="h-4 w-4 flex-shrink-0 text-success" />
+                    <span>{t('highlightSelected')}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 flex-shrink-0 text-green-600" />
-                    <span>Rich nutrition profile, fresh and healthy packaging</span>
+                    <CheckCircle className="h-4 w-4 flex-shrink-0 text-success" />
+                    <span>{t('highlightNutrition')}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 flex-shrink-0 text-green-600" />
-                    <span>HACCP & VietGAP certified export standards</span>
+                    <CheckCircle className="h-4 w-4 flex-shrink-0 text-success" />
+                    <span>{t('highlightCertified')}</span>
                   </li>
                 </ul>
               </div>
 
-              {/* Product overview visual placeholder */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-neutral-200/60 dark:border-neutral-800/40">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                 <Image
                   src="https://placehold.co/800x450/f8fafc/0f172a.png?text=Product+Overview+Diagram"
-                  alt="Sơ đồ tổng quan sản phẩm"
+                  alt={t('overviewDiagramAlt')}
                   fill
                   sizes="(max-width: 1024px) 100vw, 800px"
                   className="object-cover"
                 />
               </div>
-              <p className="mt-1 text-center text-xs text-neutral-500 italic">
-                Figure 1: Product overview specifications and sorting diagram representation.
+              <p className="mt-1 text-center text-xs text-content-muted italic">
+                {t('figureOverviewCaption')}
               </p>
             </div>
           </section>
@@ -221,22 +224,21 @@ export function ProductDetailSections({
           {/* Section 2: Product Parameters */}
           <section
             id="parameters"
-            className="bg-surface scroll-mt-[130px] rounded-xl border border-neutral-200/60 p-6 shadow-sm dark:border-neutral-800/40"
+            className="bg-surface scroll-mt-[130px] rounded-xl border border-border/60 p-6 shadow-sm dark:border-border/40"
           >
-            <div className="mb-4 flex items-center gap-2 border-b border-neutral-100 pb-3 dark:border-neutral-800">
-              <Package className="text-brand h-5 w-5" />
-              <h2 className="text-lg font-bold text-neutral-800 dark:text-neutral-50">
+            <div className="mb-4 flex items-center gap-2 border-b border-outline-subtle pb-3 dark:border-border">
+              <Package className="text-primary-green-strong h-5 w-5" />
+              <h2 className="text-lg font-bold text-content-strong dark:text-content-strong">
                 {t('tabParameters')}
               </h2>
             </div>
 
             <div className="flex flex-col gap-6">
-              {/* Table 1: Basic Specifications */}
               <div>
-                <h3 className="mb-3 text-sm font-bold text-neutral-800 dark:text-neutral-200">
-                  Basic Specifications (Thông số cơ bản)
+                <h3 className="mb-3 text-sm font-bold text-content-strong dark:text-content">
+                  {t('basicSpecifications')}
                 </h3>
-                <div className="overflow-hidden rounded-lg border border-neutral-200/60 dark:border-neutral-800/40">
+                <div className="overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                   <table className="min-w-full divide-y divide-neutral-200 text-left text-xs dark:divide-neutral-800">
                     <caption className="sr-only">{t('specificationsTitle')}</caption>
                     <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
@@ -246,13 +248,13 @@ export function ProductDetailSections({
                           className={
                             index % 2 === 0
                               ? 'bg-surface'
-                              : 'bg-neutral-50/20 dark:bg-neutral-800/10'
+                              : 'bg-surface-subtle/20 dark:bg-surface-muted/10'
                           }
                         >
-                          <td className="w-1/3 bg-neutral-50/40 px-4 py-3 font-semibold text-neutral-700 dark:bg-neutral-800/5 dark:text-neutral-300">
+                          <td className="w-1/3 bg-surface-subtle/40 px-4 py-3 font-semibold text-content dark:bg-surface-muted/5 dark:text-content">
                             {spec.label}
                           </td>
-                          <td className="px-4 py-3 text-neutral-600 dark:text-neutral-400">
+                          <td className="px-4 py-3 text-content dark:text-content-muted">
                             {spec.value}
                           </td>
                         </tr>
@@ -262,12 +264,11 @@ export function ProductDetailSections({
                 </div>
               </div>
 
-              {/* Table 2: Packaging & Delivery */}
               <div>
-                <h3 className="mb-3 text-sm font-bold text-neutral-800 dark:text-neutral-200">
-                  Packaging & Delivery (Đóng gói & Giao nhận)
+                <h3 className="mb-3 text-sm font-bold text-content-strong dark:text-content">
+                  {t('packagingDelivery')}
                 </h3>
-                <div className="overflow-hidden rounded-lg border border-neutral-200/60 dark:border-neutral-800/40">
+                <div className="overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                   <table className="min-w-full divide-y divide-neutral-200 text-left text-xs dark:divide-neutral-800">
                     <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
                       {packagingParameters.map((param, index) => (
@@ -276,13 +277,13 @@ export function ProductDetailSections({
                           className={
                             index % 2 === 0
                               ? 'bg-surface'
-                              : 'bg-neutral-50/20 dark:bg-neutral-800/10'
+                              : 'bg-surface-subtle/20 dark:bg-surface-muted/10'
                           }
                         >
-                          <td className="w-1/3 bg-neutral-50/40 px-4 py-3 font-semibold text-neutral-700 dark:bg-neutral-800/5 dark:text-neutral-300">
+                          <td className="w-1/3 bg-surface-subtle/40 px-4 py-3 font-semibold text-content dark:bg-surface-muted/5 dark:text-content">
                             {param.label}
                           </td>
-                          <td className="px-4 py-3 text-neutral-600 dark:text-neutral-400">
+                          <td className="px-4 py-3 text-content dark:text-content-muted">
                             {param.value}
                           </td>
                         </tr>
@@ -297,92 +298,85 @@ export function ProductDetailSections({
           {/* Section 3: Company Profile */}
           <section
             id="profile"
-            className="bg-surface scroll-mt-[130px] rounded-xl border border-neutral-200/60 p-6 shadow-sm dark:border-neutral-800/40"
+            className="bg-surface scroll-mt-[130px] rounded-xl border border-border/60 p-6 shadow-sm dark:border-border/40"
           >
-            <div className="mb-4 flex items-center gap-2 border-b border-neutral-100 pb-3 dark:border-neutral-800">
-              <Building className="text-brand h-5 w-5" />
-              <h2 className="text-lg font-bold text-neutral-800 dark:text-neutral-50">
+            <div className="mb-4 flex items-center gap-2 border-b border-outline-subtle pb-3 dark:border-border">
+              <Building className="text-primary-green-strong h-5 w-5" />
+              <h2 className="text-lg font-bold text-content-strong dark:text-content-strong">
                 {t('tabProfile')}
               </h2>
             </div>
 
-            <div className="flex flex-col gap-5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
-              <p>
-                <strong>{seller.displayName}</strong> is a premier verified supplier in local
-                agricultural industry. Established in 2018, the cooperative operates modern
-                high-tech farms and processing hubs, adhering strictly to global standards like
-                VietGAP, GlobalGAP, and ISO. We strive to provide premium quality {unit} with
-                transparent origin and sustainable agriculture footprints.
-              </p>
+            <div className="flex flex-col gap-5 text-sm leading-relaxed text-content dark:text-content">
+              <p>{t('companyDescription', { displayName: seller.displayName, unit })}</p>
 
-              <div className="grid grid-cols-2 gap-3 rounded-lg border border-neutral-100 bg-neutral-50 p-4 text-center md:grid-cols-4 dark:border-neutral-800/40 dark:bg-neutral-800/20">
+              <div className="grid grid-cols-2 gap-3 rounded-lg border border-outline-subtle bg-surface-subtle p-4 text-center md:grid-cols-4 dark:border-border/40 dark:bg-surface-muted/20">
                 <div className="flex flex-col">
-                  <span className="text-brand text-lg font-bold">2018</span>
-                  <span className="text-[10px] tracking-wider text-neutral-500 uppercase">
-                    Established
+                  <span className="text-primary-green-strong text-lg font-bold">2018</span>
+                  <span className="text-[10px] tracking-wider text-content-muted uppercase">
+                    {t('established')}
                   </span>
                 </div>
-                <div className="flex flex-col border-l border-neutral-200 dark:border-neutral-800">
-                  <span className="text-brand text-lg font-bold">VietGAP</span>
-                  <span className="text-[10px] tracking-wider text-neutral-500 uppercase">
-                    Certificates
+                <div className="flex flex-col border-l border-border dark:border-border">
+                  <span className="text-primary-green-strong text-lg font-bold">VietGAP</span>
+                  <span className="text-[10px] tracking-wider text-content-muted uppercase">
+                    {t('certificates')}
                   </span>
                 </div>
-                <div className="flex flex-col border-l border-neutral-200 dark:border-neutral-800">
-                  <span className="text-brand text-lg font-bold">50+ Tons</span>
-                  <span className="text-[10px] tracking-wider text-neutral-500 uppercase">
-                    Monthly Supply
+                <div className="flex flex-col border-l border-border dark:border-border">
+                  <span className="text-primary-green-strong text-lg font-bold">50+ Tons</span>
+                  <span className="text-[10px] tracking-wider text-content-muted uppercase">
+                    {t('monthlySupply')}
                   </span>
                 </div>
-                <div className="flex flex-col border-l border-neutral-200 dark:border-neutral-800">
-                  <span className="text-brand text-lg font-bold">Japan, EU</span>
-                  <span className="text-[10px] tracking-wider text-neutral-500 uppercase">
-                    Export Markets
+                <div className="flex flex-col border-l border-border dark:border-border">
+                  <span className="text-primary-green-strong text-lg font-bold">Japan, EU</span>
+                  <span className="text-[10px] tracking-wider text-content-muted uppercase">
+                    {t('exportMarkets')}
                   </span>
                 </div>
               </div>
 
-              {/* Company photos grid */}
               <div className="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div className="flex flex-col gap-1.5">
-                  <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-neutral-200/60 dark:border-neutral-800/40">
+                  <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                     <Image
                       src="https://placehold.co/400x300/e2e8f0/1e293b.png?text=Company+Headquarters"
-                      alt="Văn phòng làm việc"
+                      alt={t('companyHqAlt')}
                       fill
                       sizes="300px"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <span className="text-center text-xs text-neutral-500">
-                    Corporate HQ & Office
+                  <span className="text-center text-xs text-content-muted">
+                    {t('corporateHqOffice')}
                   </span>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-neutral-200/60 dark:border-neutral-800/40">
+                  <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                     <Image
                       src="https://placehold.co/400x300/e2e8f0/1e293b.png?text=Sorting+Workshop"
-                      alt="Khu vực sơ chế"
+                      alt={t('gradingWorkshopAlt')}
                       fill
                       sizes="300px"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <span className="text-center text-xs text-neutral-500">
-                    HACCP Grading Workshop
+                  <span className="text-center text-xs text-content-muted">
+                    {t('haccpWorkshop')}
                   </span>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-neutral-200/60 dark:border-neutral-800/40">
+                  <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                     <Image
                       src="https://placehold.co/400x300/e2e8f0/1e293b.png?text=Greenhouse+Farm"
-                      alt="Nông trại nhà màng"
+                      alt={t('farmBaseAlt')}
                       fill
                       sizes="300px"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <span className="text-center text-xs text-neutral-500">High-Tech Farm Base</span>
+                  <span className="text-center text-xs text-content-muted">{t('highTechFarm')}</span>
                 </div>
               </div>
             </div>
@@ -391,50 +385,45 @@ export function ProductDetailSections({
           {/* Section 4: Workshop */}
           <section
             id="workshop"
-            className="bg-surface scroll-mt-[130px] rounded-xl border border-neutral-200/60 p-6 shadow-sm dark:border-neutral-800/40"
+            className="bg-surface scroll-mt-[130px] rounded-xl border border-border/60 p-6 shadow-sm dark:border-border/40"
           >
-            <div className="mb-4 flex items-center gap-2 border-b border-neutral-100 pb-3 dark:border-neutral-800">
-              <Factory className="text-brand h-5 w-5" />
-              <h2 className="text-lg font-bold text-neutral-800 dark:text-neutral-50">
+            <div className="mb-4 flex items-center gap-2 border-b border-outline-subtle pb-3 dark:border-border">
+              <Factory className="text-primary-green-strong h-5 w-5" />
+              <h2 className="text-lg font-bold text-content-strong dark:text-content-strong">
                 {t('tabWorkshop')}
               </h2>
             </div>
 
-            <div className="flex flex-col gap-5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
-              <p>
-                Our cooperative maintains a modern processing workshop covering an area of 5,000
-                square meters. The facilities are equipped with automated grading lines, dry
-                cleaning systems, and temperature-controlled cold rooms to maintain freshness and
-                lock in quality from harvest to shipping.
-              </p>
+            <div className="flex flex-col gap-5 text-sm leading-relaxed text-content dark:text-content">
+              <p>{t('workshopDescription')}</p>
 
               <div className="mt-2 grid grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-neutral-200/60 dark:border-neutral-800/40">
+                  <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                     <Image
                       src="https://placehold.co/600x375/e2e8f0/1e293b.png?text=Processing+Line"
-                      alt="Dây chuyền chế biến"
+                      alt={t('processingLineAlt')}
                       fill
                       sizes="400px"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <span className="text-center text-xs text-neutral-500">
-                    Semi-Automated Washing & Sizing
+                  <span className="text-center text-xs text-content-muted">
+                    {t('semiAutomated')}
                   </span>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-neutral-200/60 dark:border-neutral-800/40">
+                  <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                     <Image
                       src="https://placehold.co/600x375/e2e8f0/1e293b.png?text=Cold+Storage+Warehouse"
-                      alt="Kho lạnh bảo quản"
+                      alt={t('coldStorageAlt')}
                       fill
                       sizes="400px"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <span className="text-center text-xs text-neutral-500">
-                    2-5°C Temperature Controlled Logistics
+                  <span className="text-center text-xs text-content-muted">
+                    {t('tempControlled')}
                   </span>
                 </div>
               </div>
@@ -444,45 +433,31 @@ export function ProductDetailSections({
           {/* Section 5: Assembly Process */}
           <section
             id="assembly"
-            className="bg-surface scroll-mt-[130px] rounded-xl border border-neutral-200/60 p-6 shadow-sm dark:border-neutral-800/40"
+            className="bg-surface scroll-mt-[130px] rounded-xl border border-border/60 p-6 shadow-sm dark:border-border/40"
           >
-            <div className="mb-4 flex items-center gap-2 border-b border-neutral-100 pb-3 dark:border-neutral-800">
-              <RefreshCw className="text-brand h-5 w-5" />
-              <h2 className="text-lg font-bold text-neutral-800 dark:text-neutral-50">
+            <div className="mb-4 flex items-center gap-2 border-b border-outline-subtle pb-3 dark:border-border">
+              <RefreshCw className="text-primary-green-strong h-5 w-5" />
+              <h2 className="text-lg font-bold text-content-strong dark:text-content-strong">
                 {t('tabAssembly')}
               </h2>
             </div>
 
-            <div className="flex flex-col gap-5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
-              <p>
-                Our rigorous harvesting and grading workflow ensures that only top-quality produce
-                reaches clients, maximizing shelf-life and meeting export visual standards.
-              </p>
+            <div className="flex flex-col gap-5 text-sm leading-relaxed text-content dark:text-content">
+              <p>{t('assemblyDescription')}</p>
 
-              {/* Step flow display */}
               <div className="mt-2 grid grid-cols-1 gap-3 md:grid-cols-5">
-                {[
-                  {
-                    step: '01',
-                    title: 'Harvesting',
-                    desc: 'Handpicked at peak maturity from organic fields',
-                  },
-                  { step: '02', title: 'Washing', desc: 'Double water wash & clean air drying' },
-                  { step: '03', title: 'Grading', desc: 'Sized & checked for blemishes' },
-                  { step: '04', title: 'Packing', desc: 'Sterile bag/carton sealing' },
-                  { step: '05', title: 'Cooling', desc: 'Rapid cooling & dry storage' },
-                ].map((s, idx) => (
+                {assemblySteps.map((s, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col items-center rounded-lg border border-neutral-200/50 bg-neutral-50 p-3 text-center dark:border-neutral-800/40 dark:bg-neutral-800/20"
+                    className="flex flex-col items-center rounded-lg border border-border/50 bg-surface-subtle p-3 text-center dark:border-border/40 dark:bg-surface-muted/20"
                   >
-                    <span className="mb-2 rounded-full bg-red-700 px-2 py-0.5 text-[10px] font-extrabold text-white dark:bg-red-800 dark:text-neutral-100">
-                      STEP {s.step}
+                    <span className="mb-2 rounded-full bg-primary-green-active px-2 py-0.5 text-[10px] font-extrabold text-on-color dark:bg-primary-green-active dark:text-content-strong">
+                      {t('stepBadge', { step: String(idx + 1).padStart(2, '0') })}
                     </span>
-                    <h3 className="mb-1 text-xs font-bold text-neutral-800 dark:text-neutral-200">
-                      {s.title}
+                    <h3 className="mb-1 text-xs font-bold text-content-strong dark:text-content">
+                      {t(s.key)}
                     </h3>
-                    <p className="text-[10px] leading-relaxed text-neutral-500">{s.desc}</p>
+                    <p className="text-[10px] leading-relaxed text-content-muted">{t(s.descKey)}</p>
                   </div>
                 ))}
               </div>
@@ -492,50 +467,45 @@ export function ProductDetailSections({
           {/* Section 6: Customer Visit */}
           <section
             id="visit"
-            className="bg-surface scroll-mt-[130px] rounded-xl border border-neutral-200/60 p-6 shadow-sm dark:border-neutral-800/40"
+            className="bg-surface scroll-mt-[130px] rounded-xl border border-border/60 p-6 shadow-sm dark:border-border/40"
           >
-            <div className="mb-4 flex items-center gap-2 border-b border-neutral-100 pb-3 dark:border-neutral-800">
-              <Users className="text-brand h-5 w-5" />
-              <h2 className="text-lg font-bold text-neutral-800 dark:text-neutral-50">
+            <div className="mb-4 flex items-center gap-2 border-b border-outline-subtle pb-3 dark:border-border">
+              <Users className="text-primary-green-strong h-5 w-5" />
+              <h2 className="text-lg font-bold text-content-strong dark:text-content-strong">
                 {t('tabVisit')}
               </h2>
             </div>
 
-            <div className="flex flex-col gap-5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
-              <p>
-                We welcome global buyers and inspection delegates to visit our farms and packing
-                facilities. Our export team regularly hosts visitors from Japan, South Korea, China,
-                and Europe to discuss bulk logistics, quality agreements, and customized packaging
-                options.
-              </p>
+            <div className="flex flex-col gap-5 text-sm leading-relaxed text-content dark:text-content">
+              <p>{t('visitDescription')}</p>
 
               <div className="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="flex flex-col gap-1.5">
-                  <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-neutral-200/60 dark:border-neutral-800/40">
+                  <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                     <Image
                       src="https://placehold.co/600x375/e2e8f0/1e293b.png?text=Overseas+Buyers+Visit"
-                      alt="Khách quốc tế tham quan"
+                      alt={t('overseasBuyerVisitAlt')}
                       fill
                       sizes="400px"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <span className="text-center text-xs text-neutral-500">
-                    Bulk Buyer Quality Inspection Audit
+                  <span className="text-center text-xs text-content-muted">
+                    {t('inspectionAudit')}
                   </span>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-neutral-200/60 dark:border-neutral-800/40">
+                  <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                     <Image
                       src="https://placehold.co/600x375/e2e8f0/1e293b.png?text=Exhibition+Booth"
-                      alt="Hội chợ nông sản"
+                      alt={t('agriExpoAlt')}
                       fill
                       sizes="400px"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <span className="text-center text-xs text-neutral-500">
-                    VietAgri International Sourcing Expo
+                  <span className="text-center text-xs text-content-muted">
+                    {t('sourcingExpo')}
                   </span>
                 </div>
               </div>
@@ -545,48 +515,26 @@ export function ProductDetailSections({
           {/* Section 7: Product Customization Process */}
           <section
             id="customization"
-            className="bg-surface scroll-mt-[130px] rounded-xl border border-neutral-200/60 p-6 shadow-sm dark:border-neutral-800/40"
+            className="bg-surface scroll-mt-[130px] rounded-xl border border-border/60 p-6 shadow-sm dark:border-border/40"
           >
-            <div className="mb-4 flex items-center gap-2 border-b border-neutral-100 pb-3 dark:border-neutral-800">
-              <RefreshCw className="text-brand h-5 w-5" />
-              <h2 className="text-lg font-bold text-neutral-800 dark:text-neutral-50">
+            <div className="mb-4 flex items-center gap-2 border-b border-outline-subtle pb-3 dark:border-border">
+              <RefreshCw className="text-primary-green-strong h-5 w-5" />
+              <h2 className="text-lg font-bold text-content-strong dark:text-content-strong">
                 {t('tabCustomization')}
               </h2>
             </div>
 
-            <div className="flex flex-col gap-5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
-              <p>
-                We offer OEM/ODM packaging solutions for bulk buyers, distributors, and supermarket
-                chains. We can customize bag types, net weights, labels, and design shipping cartons
-                with your brand logo.
-              </p>
+            <div className="flex flex-col gap-5 text-sm leading-relaxed text-content dark:text-content">
+              <p>{t('customizationDescription')}</p>
 
-              {/* Customization steps */}
               <div className="mt-2 grid grid-cols-1 gap-4 md:grid-cols-4">
-                {[
-                  {
-                    title: '1. Sourcing Demand',
-                    desc: 'Client specifies parameters, weights, and packaging styles.',
-                  },
-                  {
-                    title: '2. Mockup & Samples',
-                    desc: 'We prepare sample designs and mock packagings for review.',
-                  },
-                  {
-                    title: '3. Bulk Production',
-                    desc: 'Fresh harvest and customized packaging matching specifications.',
-                  },
-                  {
-                    title: '4. Export Logistics',
-                    desc: 'Customs clearance handling and door-to-port shipping support.',
-                  },
-                ].map((step, idx) => (
+                {customizationSteps.map((step, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col gap-1.5 rounded-lg border border-neutral-100 bg-neutral-50/50 p-4 dark:border-neutral-800/40 dark:bg-neutral-800/10"
+                    className="flex flex-col gap-1.5 rounded-lg border border-outline-subtle bg-surface-subtle/50 p-4 dark:border-border/40 dark:bg-surface-muted/10"
                   >
-                    <h3 className="text-brand text-xs font-semibold">{step.title}</h3>
-                    <p className="text-[11px] leading-normal text-neutral-500">{step.desc}</p>
+                    <h3 className="text-primary-green-strong text-xs font-semibold">{t(step.titleKey)}</h3>
+                    <p className="text-[11px] leading-normal text-content-muted">{t(step.descKey)}</p>
                   </div>
                 ))}
               </div>
@@ -596,37 +544,36 @@ export function ProductDetailSections({
           {/* Section 8: FAQ */}
           <section
             id="faq"
-            className="bg-surface scroll-mt-[130px] rounded-xl border border-neutral-200/60 p-6 shadow-sm dark:border-neutral-800/40"
+            className="bg-surface scroll-mt-[130px] rounded-xl border border-border/60 p-6 shadow-sm dark:border-border/40"
           >
-            <div className="mb-4 flex items-center gap-2 border-b border-neutral-100 pb-3 dark:border-neutral-800">
-              <HelpCircle className="text-brand h-5 w-5" />
-              <h2 className="text-lg font-bold text-neutral-800 dark:text-neutral-50">
+            <div className="mb-4 flex items-center gap-2 border-b border-outline-subtle pb-3 dark:border-border">
+              <HelpCircle className="text-primary-green-strong h-5 w-5" />
+              <h2 className="text-lg font-bold text-content-strong dark:text-content-strong">
                 {t('tabFaq')}
               </h2>
             </div>
 
-            {/* Interactive accordion FAQ list */}
             <div className="flex flex-col gap-3">
               {faqs.map((faq, index) => {
                 const isOpen = expandedFaq === index
                 return (
                   <div
                     key={index}
-                    className="overflow-hidden rounded-lg border border-neutral-200/50 transition-colors dark:border-neutral-800/60"
+                    className="overflow-hidden rounded-lg border border-border/50 transition-colors dark:border-border/60"
                   >
                     <button
                       onClick={() => toggleFaq(index)}
-                      className="flex w-full items-center justify-between bg-neutral-50/50 p-4 text-left text-xs font-bold text-neutral-800 transition-colors hover:bg-neutral-100/50 focus:outline-none md:text-sm dark:bg-neutral-800/10 dark:text-neutral-200 dark:hover:bg-neutral-800/30"
+                      className="flex w-full items-center justify-between bg-surface-subtle/50 p-4 text-left text-xs font-bold text-content-strong transition-colors hover:bg-surface-muted/50 focus:outline-none md:text-sm dark:bg-surface-muted/10 dark:text-content dark:hover:bg-surface-muted/30"
                     >
                       <span>{faq.q}</span>
                       {isOpen ? (
-                        <ChevronUp className="h-4 w-4 text-neutral-500" />
+                        <ChevronUp className="h-4 w-4 text-content-muted" />
                       ) : (
-                        <ChevronDown className="h-4 w-4 text-neutral-500" />
+                        <ChevronDown className="h-4 w-4 text-content-muted" />
                       )}
                     </button>
                     {isOpen && (
-                      <div className="bg-surface border-t border-neutral-100 p-4 text-xs leading-relaxed text-neutral-600 md:text-sm dark:border-neutral-800 dark:text-neutral-400">
+                      <div className="bg-surface border-t border-outline-subtle p-4 text-xs leading-relaxed text-content md:text-sm dark:border-border dark:text-content-muted">
                         {faq.a}
                       </div>
                     )}
@@ -637,17 +584,15 @@ export function ProductDetailSections({
           </section>
         </div>
 
-        {/* Right Column - Sticky Supplier Sidebar (approx 25%) */}
+        {/* Right Column - Sticky Supplier Sidebar */}
         <aside className="z-20 flex w-full flex-col gap-4 lg:sticky lg:top-[130px] lg:col-span-3">
-          <div className="bg-surface rounded-xl border border-neutral-200/60 p-5 shadow-sm dark:border-neutral-800/40">
-            <h3 className="mb-4 text-xs font-bold tracking-wider text-neutral-500 uppercase">
+          <div className="bg-surface rounded-xl border border-border/60 p-5 shadow-sm dark:border-border/40">
+            <h3 className="mb-4 text-xs font-bold tracking-wider text-content-muted uppercase">
               {t('supplierTitle')}
             </h3>
 
-            {/* Representative profile box */}
             <div className="flex flex-col items-center gap-3 text-center">
-              {/* Fake Nancy Representative face */}
-              <div className="border-brand relative h-16 w-16 overflow-hidden rounded-full border-2 bg-neutral-100 p-0.5">
+              <div className="border-primary-green-strong relative h-16 w-16 overflow-hidden rounded-full border-2 bg-surface-muted p-0.5">
                 <Image
                   src="https://placehold.co/100x100/ecfdf5/047857.png?text=Nancy"
                   alt={t('sourcingRepresentative')}
@@ -658,85 +603,80 @@ export function ProductDetailSections({
               </div>
 
               <div className="flex flex-col gap-0.5">
-                <h3 className="text-sm font-bold text-neutral-800 dark:text-neutral-50">
+                <h3 className="text-sm font-bold text-content-strong dark:text-content-strong">
                   {t('sourcingRepresentative')}
                 </h3>
-                <span className="text-[10px] font-medium text-neutral-500">
-                  Sourcing Representative
+                <span className="text-[10px] font-medium text-content-muted">
+                  {t('sourcingRepresentativeRole')}
                 </span>
               </div>
 
-              {/* Verified badge */}
               {seller.isVerified && (
-                <div className="flex items-center gap-0.5 rounded border border-red-200 bg-red-50 px-2 py-0.5 text-[9px] font-bold text-red-700 dark:border-red-800/40 dark:bg-red-950/20 dark:text-red-400">
-                  <ShieldCheck className="h-3 w-3 fill-red-500 text-white dark:text-red-950" />
+                <div className="flex items-center gap-0.5 rounded border border-primary-green-border bg-primary-green-soft px-2 py-0.5 text-[9px] font-bold text-primary-green-active dark:border-primary-green-active/40 dark:bg-primary-green-deep/20 dark:text-primary-green-active">
+                  <ShieldCheck className="h-3 w-3 fill-primary-green-strong text-on-color dark:text-primary-green-deep" />
                   <span>{t('verifiedSupplier')}</span>
                 </div>
               )}
 
-              <hr className="my-1 w-full border-neutral-100 dark:border-neutral-800" />
+              <hr className="my-1 w-full border-outline-subtle dark:border-border" />
 
-              {/* Cooperate name */}
-              <h3 className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+              <h3 className="text-xs font-semibold text-content dark:text-content">
                 {seller.displayName}
               </h3>
 
-              {/* Stats column list */}
-              <div className="mt-2 flex w-full flex-col gap-2 text-xs text-neutral-500">
+              <div className="mt-2 flex w-full flex-col gap-2 text-xs text-content-muted">
                 <div className="flex items-center justify-between">
-                  <span className="text-neutral-500">Rating:</span>
+                  <span>{t('ratingLabel')}</span>
                   <div className="flex items-center gap-0.5">
-                    <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-                    <span className="font-bold text-neutral-700 dark:text-neutral-200">
+                    <Star className="h-3.5 w-3.5 fill-rating text-rating" />
+                    <span className="font-bold text-content dark:text-content">
                       {seller.rating.toFixed(1)}
                     </span>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <span className="text-neutral-500">Response:</span>
-                  <span className="font-medium text-neutral-700 dark:text-neutral-200">
+                  <span>{t('responseLabel')}</span>
+                  <span className="font-medium text-content dark:text-content">
                     {seller.responseRate}%
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <span className="text-neutral-500">Experience:</span>
-                  <span className="font-medium text-neutral-700 dark:text-neutral-200">
-                    {seller.yearsActive} years
+                  <span>{t('experienceLabel')}</span>
+                  <span className="font-medium text-content dark:text-content">
+                    {t('yearsLabel', { count: seller.yearsActive })}
                   </span>
                 </div>
 
                 <div className="flex items-start justify-between gap-2">
-                  <span className="text-neutral-500">Location:</span>
-                  <span className="max-w-[120px] truncate text-right font-medium text-neutral-700 dark:text-neutral-200">
+                  <span>{t('locationLabel')}</span>
+                  <span className="max-w-[120px] truncate text-right font-medium text-content dark:text-content">
                     {seller.location}
                   </span>
                 </div>
               </div>
 
-              {/* CTAs */}
               <div className="mt-4 flex w-full flex-col gap-2">
                 <button
                   type="button"
                   onClick={handleSidebarInquiry}
-                  className="bg-brand text-brand-foreground focus:ring-brand flex w-full items-center justify-center gap-1.5 rounded-md py-2.5 text-xs font-semibold transition-opacity hover:opacity-90 focus:ring-1 focus:outline-none"
+                  className="bg-primary-green-strong text-on-color focus:ring-primary-green-strong flex w-full items-center justify-center gap-1.5 rounded-md py-2.5 text-xs font-semibold transition-colors hover:bg-primary-green-active active:bg-primary-green-deep focus:ring-1 focus:outline-none"
                 >
                   <Mail className="h-3.5 w-3.5" />
                   <span>{t('sendInquiry')}</span>
                 </button>
                 <button
                   type="button"
-                  className="flex w-full items-center justify-center gap-1.5 rounded-md border border-neutral-300 py-2.5 text-xs font-semibold text-neutral-700 transition-colors hover:bg-neutral-50 focus:outline-none dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-md border border-outline-strong py-2.5 text-xs font-semibold text-content transition-colors hover:bg-surface-subtle focus:outline-none dark:border-outline-strong dark:text-content dark:hover:bg-surface-muted"
                 >
-                  <MessageSquare className="h-3.5 w-3.5 text-neutral-500" />
+                  <MessageSquare className="h-3.5 w-3.5 text-content-muted" />
                   <span>{t('contactNow')}</span>
                 </button>
               </div>
 
-              {/* Success Toast / Notification */}
               {inquiryStatus === 'success' && (
-                <p className="mt-1 text-[10px] font-semibold text-green-600" role="alert">
+                <p className="mt-1 text-[10px] font-semibold text-success" role="alert">
                   {t('inquirySuccess')}
                 </p>
               )}

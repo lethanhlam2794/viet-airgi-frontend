@@ -131,30 +131,33 @@ export function resolveProductListingViewModel(
 
     if (!genre || !genre.isActive) {
       emptyReason = 'genre_not_found'
-    } else if (filter.categoryId && genre.categoryId !== filter.categoryId) {
-      emptyReason = 'genre_category_mismatch'
     } else {
-      matchingProducts = getActiveProductsByGenreId(filter.genreId, locale)
-      genreName = getLocalizedStorefrontText(genre.name, locale)
-
-      const category = storefrontCategories.find((c) => c.id === genre.categoryId)
-      if (category) {
+      const category = storefrontCategories.find((c) => c.id === genre.categoryId && c.isActive)
+      if (!category) {
+        emptyReason = 'genre_not_found'
+      } else if (filter.categoryId && genre.categoryId !== filter.categoryId) {
+        emptyReason = 'genre_category_mismatch'
+      } else {
+        matchingProducts = getActiveProductsByGenreId(filter.genreId, locale)
+        genreName = getLocalizedStorefrontText(genre.name, locale)
         categoryName = getLocalizedStorefrontText(category.name, locale)
         description = getLocalizedStorefrontText(category.description, locale)
       }
     }
   } else if (filter.categoryId) {
-    const activeGenres = storefrontGenres.filter(
-      (g) => g.categoryId === filter.categoryId && g.isActive,
-    )
+    const category = storefrontCategories.find((c) => c.id === filter.categoryId && c.isActive)
 
-    if (activeGenres.length === 0) {
+    if (!category) {
       emptyReason = 'category_not_found'
     } else {
-      matchingProducts = getActiveProductsByCategoryId(filter.categoryId, locale)
+      const activeGenres = storefrontGenres.filter(
+        (g) => g.categoryId === filter.categoryId && g.isActive,
+      )
 
-      const category = storefrontCategories.find((c) => c.id === filter.categoryId)
-      if (category) {
+      if (activeGenres.length === 0) {
+        emptyReason = 'category_not_found'
+      } else {
+        matchingProducts = getActiveProductsByCategoryId(filter.categoryId, locale)
         categoryName = getLocalizedStorefrontText(category.name, locale)
         description = getLocalizedStorefrontText(category.description, locale)
       }
