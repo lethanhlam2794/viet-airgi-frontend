@@ -76,12 +76,12 @@ export function VerificationCodeForm() {
           autoComplete="one-time-code"
           placeholder={t('otpPlaceholder')}
           maxLength={6}
-          className={`border-border bg-surface text-foreground placeholder:text-subdued-text focus:border-brand focus:ring-brand w-full rounded-md border px-3 py-2 text-center text-lg tracking-widest outline-none focus:ring-1 ${errors.otp ? 'border-red-500' : ''}`}
+          className={`border-border bg-surface text-foreground placeholder:text-subdued-text focus:border-primary-green-strong focus:ring-primary-green-strong w-full rounded-md border px-3 py-2 text-center text-lg tracking-widest outline-none focus:ring-1 ${errors.otp ? 'border-destructive' : ''}`}
           disabled={isSubmitting}
           {...register('otp')}
         />
         {errors.otp && (
-          <p className="mt-1 text-xs text-red-600" role="alert">
+          <p className="mt-1 text-xs text-destructive" role="alert">
             {errors.otp.message}
           </p>
         )}
@@ -90,7 +90,7 @@ export function VerificationCodeForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="bg-brand text-brand-foreground w-full rounded-md py-2.5 text-sm font-semibold transition-opacity hover:opacity-90 disabled:opacity-60"
+        className="bg-primary-green-strong text-on-color w-full rounded-md py-2.5 text-sm font-semibold transition-colors hover:bg-primary-green-active active:bg-primary-green-deep disabled:opacity-60"
       >
         {isSubmitting ? '...' : t('verifyButton')}
       </button>

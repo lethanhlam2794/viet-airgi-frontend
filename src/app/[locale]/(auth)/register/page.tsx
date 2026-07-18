@@ -1,13 +1,9 @@
-import { getTranslations } from 'next-intl/server'
-import { AuthShell } from '@/components/features/auth-page/components/auth-shell'
-import { RegisterForm } from '@/components/features/auth-page/components/register-form'
+import { MultistepRegisterForm } from '@/components/features/auth-page/components/multistep-register-form'
 
-export default async function RegisterPage() {
-  const t = await getTranslations('auth')
-
+export default function RegisterPage() {
   return (
-    <AuthShell title={t('registerTitle')} subtitle={t('registerSubtitle')}>
-      <RegisterForm />
-    </AuthShell>
+    <div className="bg-surface border-border w-full rounded-2xl border p-6 shadow-md sm:p-8 animate-in fade-in zoom-in-95 duration-200">
+      <MultistepRegisterForm />
+    </div>
   )
 }

@@ -66,12 +66,12 @@ export function LoginForm() {
           type="text"
           autoComplete="username"
           placeholder={t('identifierPlaceholder')}
-          className={`border-border bg-surface text-foreground placeholder:text-subdued-text focus:border-brand focus:ring-brand w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-1 ${errors.identifier ? 'border-red-500' : ''}`}
+          className={`border-border bg-surface text-foreground placeholder:text-subdued-text focus:border-primary-green-strong focus:ring-primary-green-strong w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-1 ${errors.identifier ? 'border-destructive' : ''}`}
           disabled={isSubmitting}
           {...register('identifier')}
         />
         {errors.identifier && (
-          <p className="mt-1 text-xs text-red-600" role="alert">
+          <p className="mt-1 text-xs text-destructive" role="alert">
             {errors.identifier.message}
           </p>
         )}
@@ -94,13 +94,13 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="bg-brand text-brand-foreground w-full rounded-md py-2.5 text-sm font-semibold transition-opacity hover:opacity-90 disabled:opacity-60"
+        className="bg-primary-green-strong text-on-color w-full rounded-md py-2.5 text-sm font-semibold transition-colors hover:bg-primary-green-active active:bg-primary-green-deep disabled:opacity-60"
       >
         {isSubmitting ? '...' : t('loginButton')}
       </button>
 
       <p className="text-subdued-text text-center text-sm">
-        <Link href="/register" className="text-brand hover:underline">
+        <Link href="/register" className="text-primary-green-strong hover:underline">
           {t('registerLink')}
         </Link>
       </p>

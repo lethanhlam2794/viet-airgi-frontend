@@ -1,9 +1,15 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
+
 interface AuthStatusProps {
   kind: 'idle' | 'loading' | 'success' | 'error'
   message?: string
 }
 
 export function AuthStatus({ kind, message }: AuthStatusProps) {
+  const t = useTranslations('common')
+
   if (kind === 'idle') return null
 
   if (kind === 'loading') {
@@ -13,7 +19,7 @@ export function AuthStatus({ kind, message }: AuthStatusProps) {
         role="status"
         aria-live="polite"
       >
-        Processing...
+        {t('processing')}
       </div>
     )
   }
@@ -21,7 +27,7 @@ export function AuthStatus({ kind, message }: AuthStatusProps) {
   if (kind === 'success' && message) {
     return (
       <div
-        className="rounded-md bg-green-50 px-4 py-3 text-center text-sm text-green-700"
+        className="rounded-md bg-success-soft px-4 py-3 text-center text-sm text-success-strong"
         role="status"
         aria-live="polite"
       >
@@ -33,7 +39,7 @@ export function AuthStatus({ kind, message }: AuthStatusProps) {
   if (kind === 'error' && message) {
     return (
       <div
-        className="rounded-md bg-red-50 px-4 py-3 text-center text-sm text-red-700"
+        className="rounded-md bg-destructive-soft px-4 py-3 text-center text-sm text-destructive-strong"
         role="alert"
         aria-live="assertive"
       >

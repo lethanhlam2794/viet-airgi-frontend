@@ -70,12 +70,12 @@ export function RegisterForm() {
           type="text"
           autoComplete="name"
           placeholder={t('fullNamePlaceholder')}
-          className={`border-border bg-surface text-foreground placeholder:text-subdued-text focus:border-brand focus:ring-brand w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-1 ${errors.full_name ? 'border-red-500' : ''}`}
+          className={`border-border bg-surface text-foreground placeholder:text-subdued-text focus:border-primary-green-strong focus:ring-primary-green-strong w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-1 ${errors.full_name ? 'border-destructive' : ''}`}
           disabled={isSubmitting}
           {...register('full_name')}
         />
         {errors.full_name && (
-          <p className="mt-1 text-xs text-red-600" role="alert">
+          <p className="mt-1 text-xs text-destructive" role="alert">
             {errors.full_name.message}
           </p>
         )}
@@ -90,12 +90,12 @@ export function RegisterForm() {
           type="tel"
           autoComplete="tel"
           placeholder={t('phonePlaceholder')}
-          className={`border-border bg-surface text-foreground placeholder:text-subdued-text focus:border-brand focus:ring-brand w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-1 ${errors.phone ? 'border-red-500' : ''}`}
+          className={`border-border bg-surface text-foreground placeholder:text-subdued-text focus:border-primary-green-strong focus:ring-primary-green-strong w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-1 ${errors.phone ? 'border-destructive' : ''}`}
           disabled={isSubmitting}
           {...register('phone')}
         />
         {errors.phone && (
-          <p className="mt-1 text-xs text-red-600" role="alert">
+          <p className="mt-1 text-xs text-destructive" role="alert">
             {errors.phone.message}
           </p>
         )}
@@ -110,12 +110,12 @@ export function RegisterForm() {
           type="email"
           autoComplete="email"
           placeholder={t('emailPlaceholder')}
-          className={`border-border bg-surface text-foreground placeholder:text-subdued-text focus:border-brand focus:ring-brand w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-1 ${errors.email ? 'border-red-500' : ''}`}
+          className={`border-border bg-surface text-foreground placeholder:text-subdued-text focus:border-primary-green-strong focus:ring-primary-green-strong w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-1 ${errors.email ? 'border-destructive' : ''}`}
           disabled={isSubmitting}
           {...register('email')}
         />
         {errors.email && (
-          <p className="mt-1 text-xs text-red-600" role="alert">
+          <p className="mt-1 text-xs text-destructive" role="alert">
             {errors.email.message}
           </p>
         )}
@@ -138,13 +138,13 @@ export function RegisterForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="bg-brand text-brand-foreground w-full rounded-md py-2.5 text-sm font-semibold transition-opacity hover:opacity-90 disabled:opacity-60"
+        className="bg-primary-green-strong text-on-color w-full rounded-md py-2.5 text-sm font-semibold transition-colors hover:bg-primary-green-active active:bg-primary-green-deep disabled:opacity-60"
       >
         {isSubmitting ? '...' : t('registerButton')}
       </button>
 
       <p className="text-subdued-text text-center text-sm">
-        <Link href="/login" className="text-brand hover:underline">
+        <Link href="/login" className="text-primary-green-strong hover:underline">
           {t('loginLink')}
         </Link>
       </p>
