@@ -2,9 +2,12 @@
 
 import { useCallback, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
+import Image from 'next/image'
 import { ChevronDown, FileText, Menu, Search, ShoppingCart, Smartphone, User } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { MobileNavigation } from '@/components/layout/mobile-navigation'
+import { AllCategoriesNavigation } from '@/components/layout/all-categories-navigation'
+import { LocaleSwitcher } from '@/components/layout/locale-switcher'
 
 export function SiteHeader() {
   const locale = useLocale()
@@ -24,21 +27,30 @@ export function SiteHeader() {
               className="inline-flex h-11 w-11 items-center justify-center rounded-md lg:hidden"
               onClick={() => setMobileMenuOpen((open) => !open)}
               aria-label={t('menu')}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
 
             <a
               href={`/${locale}`}
-              className="text-brand text-2xl font-extrabold tracking-tight whitespace-nowrap"
+              className="inline-flex items-center shrink-0"
             >
-              Viet Agri
+              <Image
+                src="/images/logo-viet-agri-v2.png"
+                alt="Viet Agri"
+                width={160}
+                height={48}
+                priority
+                className="h-12 w-auto"
+              />
             </a>
           </div>
 
           <form
             data-testid="desktop-search"
-            className="border-brand hidden h-11 min-w-0 items-center overflow-hidden rounded-full border-2 lg:flex"
+            className="border-primary-green-strong hidden h-11 min-w-0 items-center overflow-hidden rounded-full border-2 lg:flex"
             onSubmit={(event) => event.preventDefault()}
             role="search"
           >
@@ -56,7 +68,7 @@ export function SiteHeader() {
             />
             <button
               type="submit"
-              className="bg-brand text-brand-foreground flex h-full w-14 shrink-0 items-center justify-center"
+              className="bg-primary-green-strong text-on-color flex h-full w-14 shrink-0 items-center justify-center"
               aria-label={t('search')}
             >
               <Search className="h-5 w-5" aria-hidden="true" />
@@ -73,13 +85,10 @@ export function SiteHeader() {
               <Search className="h-5 w-5" aria-hidden="true" />
             </button>
 
-            <a
-              href="#"
-              className="text-brand hidden min-h-11 items-center gap-2 px-2 text-center text-xs font-medium lg:flex"
-            >
+            <span className="text-primary-green-strong hidden min-h-11 items-center gap-2 px-2 text-center text-xs font-medium lg:flex">
               <FileText className="h-5 w-5" aria-hidden="true" />
               <span>{t('postRequest')}</span>
-            </a>
+            </span>
 
             <button
               type="button"
@@ -88,6 +97,8 @@ export function SiteHeader() {
             >
               <ShoppingCart className="h-5 w-5" aria-hidden="true" />
             </button>
+
+            <LocaleSwitcher />
 
             <Link
               href="/login"
@@ -102,7 +113,7 @@ export function SiteHeader() {
 
         {searchOpen && (
           <form
-            className="border-brand mb-3 flex h-11 items-center overflow-hidden rounded-full border-2 lg:hidden"
+            className="border-primary-green-strong mb-3 flex h-11 items-center overflow-hidden rounded-full border-2 lg:hidden"
             onSubmit={(event) => event.preventDefault()}
             role="search"
           >
@@ -113,7 +124,7 @@ export function SiteHeader() {
             />
             <button
               type="submit"
-              className="bg-brand text-brand-foreground flex h-full w-12 items-center justify-center"
+              className="bg-primary-green-strong text-on-color flex h-full w-12 items-center justify-center"
               aria-label={t('search')}
             >
               <Search className="h-5 w-5" aria-hidden="true" />
@@ -126,35 +137,28 @@ export function SiteHeader() {
           aria-label={t('mainNavigation')}
         >
           <div className="flex h-full items-center gap-6">
-            <a
-              href={`/${locale}/genres`}
-              className="flex h-full items-center gap-2 text-sm font-medium"
-            >
-              <Menu className="h-4 w-4" aria-hidden="true" />
-              {t('allCategories')}
-              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            <AllCategoriesNavigation />
 
             <a
               href={`/${locale}/products`}
-              className="hover:text-brand flex h-full items-center text-sm font-medium transition-colors"
+              className="hover:text-primary-green-strong flex h-full items-center text-sm font-medium transition-colors"
             >
               {t('products')}
             </a>
           </div>
 
           <div className="text-subdued-text flex h-full items-center gap-7 text-sm">
-            <a href="#" className="hover:text-brand flex items-center gap-1 transition-colors">
+            <span className="hover:text-primary-green-strong flex items-center gap-1 transition-colors">
               {t('buyer')}
               <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-            <a href="#" className="hover:text-brand transition-colors">
+            </span>
+            <span className="hover:text-primary-green-strong transition-colors">
               {t('help')}
-            </a>
-            <a href="#" className="hover:text-brand flex items-center gap-1 transition-colors">
+            </span>
+            <span className="hover:text-primary-green-strong flex items-center gap-1 transition-colors">
               <Smartphone className="h-4 w-4" aria-hidden="true" />
               {t('apps')}
-            </a>
+            </span>
           </div>
         </nav>
       </div>
@@ -163,3 +167,4 @@ export function SiteHeader() {
     </header>
   )
 }
+

@@ -1,14 +1,13 @@
 'use client'
 
-import { useEffect, useRef, useCallback } from 'react'
+import { useEffect, useRef, useCallback, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { X, LogIn, UserPlus } from 'lucide-react'
+import Image from 'next/image'
+import { X, LogIn, UserPlus, ChevronDown } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import {
-  getLocalizedStorefrontText,
-  getMobileCategoryIds,
-} from '@/components/features/home-page/data/storefront-data'
-import { storefrontCategories } from '@/components/features/home-page/data/storefront-mock.generated'
+import { resolveStorefrontNavigation } from '@/components/features/storefront-navigation/data/storefront-navigation-data'
+import { getLocalizedStorefrontText } from '@/components/features/home-page/data/storefront-data'
+import { getGenresHref } from '@/constants/routes'
 
 interface MobileNavigationProps {
   open: boolean
@@ -20,14 +19,11 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
   const tHeader = useTranslations('header')
   const tAuth = useTranslations('auth')
   const drawerRef = useRef<HTMLDivElement>(null)
-  const categoryIds = getMobileCategoryIds()
-  const categories = categoryIds
-    .map((id) => storefrontCategories.find((c) => c.id === id))
-    .filter((c): c is (typeof storefrontCategories)[number] => c !== undefined)
-    .map((c) => ({
-      ...c,
-      href: `/${locale}/genres#category-${c.id}`,
-    }))
+  const previousFocusRef = useRef<HTMLElement | null>(null)
+  const [expandedCategoryId, setExpandedCategoryId] = useState<string | null>(null)
+
+  const navTree = resolveStorefrontNavigation(locale)
+  const categories = navTree.categories
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -45,9 +41,12 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
 
   useEffect(() => {
     if (open) {
+      previousFocusRef.current = document.activeElement as HTMLElement
       document.body.style.overflow = 'hidden'
+      drawerRef.current?.focus()
     } else {
       document.body.style.overflow = ''
+      previousFocusRef.current?.focus()
     }
     return () => {
       document.body.style.overflow = ''
@@ -56,25 +55,37 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
 
   if (!open) return null
 
+  const toggleCategory = (catId: string) => {
+    setExpandedCategoryId(expandedCategoryId === catId ? null : catId)
+  }
+
   return (
     <div
+      id="mobile-navigation"
       className="fixed inset-0 z-50 lg:hidden"
       role="dialog"
       aria-modal="true"
       aria-label="Navigation menu"
     >
-      <div className="fixed inset-0 bg-black/50" onClick={onClose} aria-hidden="true" />
+      <div className="fixed inset-0 bg-overlay/50" onClick={onClose} aria-hidden="true" />
       <div
         ref={drawerRef}
-        className="bg-surface animate-in slide-in-from-left fixed inset-y-0 left-0 w-72 max-w-[80vw] shadow-lg"
+        tabIndex={-1}
+        className="bg-surface animate-in slide-in-from-left fixed inset-y-0 left-0 w-72 max-w-[80vw] shadow-lg focus-visible:outline-none flex flex-col"
       >
-        <div className="border-border flex h-12 items-center justify-between border-b px-4">
+        <div className="border-border flex h-12 items-center justify-between border-b px-4 shrink-0">
           <a
             href={`/${locale}`}
-            className="text-brand font-bold transition-opacity hover:opacity-80"
+            className="inline-flex items-center shrink-0"
             onClick={onClose}
           >
-            Viet Agri
+            <Image
+              src="/images/logo-viet-agri-v2.png"
+              alt="Viet Agri"
+              width={130}
+              height={40}
+              className="h-10 w-auto"
+            />
           </a>
           <button
             type="button"
@@ -85,24 +96,63 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
-        <nav className="overflow-y-auto py-2" style={{ maxHeight: 'calc(100vh - 3rem)' }}>
+        <nav className="overflow-y-auto py-2 flex-1" style={{ maxHeight: 'calc(100vh - 3rem)' }}>
+          <a
+            href={getGenresHref(locale)}
+            className="text-foreground hover:bg-muted flex h-11 items-center border-b border-outline-subtle px-4 text-sm font-semibold transition-colors"
+            onClick={onClose}
+          >
+            {tHeader('allCategories') || 'Tất cả danh mục'}
+          </a>
           <a
             href={`/${locale}/products`}
-            className="text-foreground hover:bg-muted flex h-11 items-center border-b border-neutral-100 px-4 text-sm font-semibold transition-colors"
+            className="text-foreground hover:bg-muted flex h-11 items-center border-b border-outline-subtle px-4 text-sm font-semibold transition-colors"
             onClick={onClose}
           >
             {tHeader('products')}
           </a>
+
           {categories.map((category) => (
-            <a
-              key={category.id}
-              href={category.href}
-              className="text-foreground hover:bg-muted flex h-11 items-center px-4 text-sm transition-colors"
-              onClick={onClose}
-            >
-              {getLocalizedStorefrontText(category.name, locale)}
-            </a>
+            <div key={category.id} className="flex flex-col">
+              <div className="flex items-center justify-between border-b border-outline-subtle pr-2">
+                <a
+                  href={category.href}
+                  className="text-foreground hover:bg-muted flex h-11 flex-1 items-center px-4 text-sm transition-colors"
+                  onClick={onClose}
+                >
+                  {getLocalizedStorefrontText(category.name, locale)}
+                </a>
+                <button
+                  type="button"
+                  aria-expanded={expandedCategoryId === category.id}
+                  aria-label={tHeader('toggleGenres') || 'Toggle genres'}
+                  onClick={() => toggleCategory(category.id)}
+                  className="flex h-11 w-11 items-center justify-center text-content-muted focus-visible:outline-none"
+                >
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform duration-200 ${expandedCategoryId === category.id ? 'rotate-180' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+              {expandedCategoryId === category.id && (
+                <ul className="bg-surface-subtle pl-6 divide-y divide-neutral-100">
+                  {category.genres.map((genre) => (
+                    <li key={genre.id}>
+                      <a
+                        href={genre.href}
+                        className="text-foreground hover:bg-muted flex h-11 items-center px-4 text-sm transition-colors"
+                        onClick={onClose}
+                      >
+                        {getLocalizedStorefrontText(genre.name, locale)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           ))}
+
           <div className="border-border mt-2 border-t pt-2">
             <Link
               href="/login"
