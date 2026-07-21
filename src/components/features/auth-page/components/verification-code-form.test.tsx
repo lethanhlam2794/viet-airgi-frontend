@@ -28,15 +28,15 @@ describe('VerificationCodeForm', () => {
   it('renders OTP input field', () => {
     renderWithProviders(<VerificationCodeForm />)
 
-    expect(screen.getByLabelText('OTP Code')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Verify' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Mã OTP')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Xác minh' })).toBeInTheDocument()
   })
 
   it('shows validation error for empty OTP', async () => {
     const user = userEvent.setup()
     renderWithProviders(<VerificationCodeForm />)
 
-    await user.click(screen.getByRole('button', { name: 'Verify' }))
+    await user.click(screen.getByRole('button', { name: 'Xác minh' }))
 
     await waitFor(() => {
       expect(screen.getByText('OTP is required')).toBeInTheDocument()
@@ -47,8 +47,8 @@ describe('VerificationCodeForm', () => {
     const user = userEvent.setup()
     renderWithProviders(<VerificationCodeForm />)
 
-    await user.type(screen.getByLabelText('OTP Code'), '12345')
-    await user.click(screen.getByRole('button', { name: 'Verify' }))
+    await user.type(screen.getByLabelText('Mã OTP'), '12345')
+    await user.click(screen.getByRole('button', { name: 'Xác minh' }))
 
     await waitFor(() => {
       expect(screen.getByText('OTP must be exactly 6 digits')).toBeInTheDocument()
@@ -64,8 +64,8 @@ describe('VerificationCodeForm', () => {
     const user = userEvent.setup()
     renderWithProviders(<VerificationCodeForm />)
 
-    await user.type(screen.getByLabelText('OTP Code'), '123456')
-    await user.click(screen.getByRole('button', { name: 'Verify' }))
+    await user.type(screen.getByLabelText('Mã OTP'), '123456')
+    await user.click(screen.getByRole('button', { name: 'Xác minh' }))
 
     await waitFor(() => {
       expect(mockVerifyOtp).toHaveBeenCalledWith({
@@ -88,12 +88,12 @@ describe('VerificationCodeForm', () => {
     const user = userEvent.setup()
     renderWithProviders(<VerificationCodeForm />)
 
-    await user.type(screen.getByLabelText('OTP Code'), '654321')
-    await user.click(screen.getByRole('button', { name: 'Verify' }))
+    await user.type(screen.getByLabelText('Mã OTP'), '654321')
+    await user.click(screen.getByRole('button', { name: 'Xác minh' }))
 
     await waitFor(() => {
       expect(screen.getByRole('alert')).toBeInTheDocument()
-      expect(screen.getByText('Invalid OTP code.')).toBeInTheDocument()
+      expect(screen.getByText('Mã OTP không đúng.')).toBeInTheDocument()
     })
   })
 
@@ -111,14 +111,14 @@ describe('VerificationCodeForm', () => {
     const user = userEvent.setup()
     renderWithProviders(<VerificationCodeForm />)
 
-    await user.type(screen.getByLabelText('OTP Code'), '123456')
+    await user.type(screen.getByLabelText('Mã OTP'), '123456')
 
-    const button = screen.getByRole('button', { name: 'Verify' })
+    const button = screen.getByRole('button', { name: 'Xác minh' })
     await user.click(button)
 
     await waitFor(() => {
       expect(button).toBeDisabled()
-      expect(screen.getByLabelText('OTP Code')).toBeDisabled()
+      expect(screen.getByLabelText('Mã OTP')).toBeDisabled()
     })
   })
 })

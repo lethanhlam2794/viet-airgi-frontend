@@ -208,7 +208,7 @@ export function ProductDetailSections({
 
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                 <Image
-                  src="https://placehold.co/800x450/f8fafc/0f172a.png?text=Product+Overview+Diagram"
+                  src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80"
                   alt={t('overviewDiagramAlt')}
                   fill
                   sizes="(max-width: 1024px) 100vw, 800px"
@@ -341,7 +341,7 @@ export function ProductDetailSections({
                 <div className="flex flex-col gap-1.5">
                   <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                     <Image
-                      src="https://placehold.co/400x300/e2e8f0/1e293b.png?text=Company+Headquarters"
+                      src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80"
                       alt={t('companyHqAlt')}
                       fill
                       sizes="300px"
@@ -355,7 +355,7 @@ export function ProductDetailSections({
                 <div className="flex flex-col gap-1.5">
                   <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                     <Image
-                      src="https://placehold.co/400x300/e2e8f0/1e293b.png?text=Sorting+Workshop"
+                      src="https://images.unsplash.com/photo-1590247813693-5541d1c609fd?auto=format&fit=crop&w=400&q=80"
                       alt={t('gradingWorkshopAlt')}
                       fill
                       sizes="300px"
@@ -369,7 +369,7 @@ export function ProductDetailSections({
                 <div className="flex flex-col gap-1.5">
                   <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                     <Image
-                      src="https://placehold.co/400x300/e2e8f0/1e293b.png?text=Greenhouse+Farm"
+                      src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=400&q=80"
                       alt={t('farmBaseAlt')}
                       fill
                       sizes="300px"
@@ -401,7 +401,7 @@ export function ProductDetailSections({
                 <div className="flex flex-col gap-1.5">
                   <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                     <Image
-                      src="https://placehold.co/600x375/e2e8f0/1e293b.png?text=Processing+Line"
+                      src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80"
                       alt={t('processingLineAlt')}
                       fill
                       sizes="400px"
@@ -415,7 +415,7 @@ export function ProductDetailSections({
                 <div className="flex flex-col gap-1.5">
                   <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                     <Image
-                      src="https://placehold.co/600x375/e2e8f0/1e293b.png?text=Cold+Storage+Warehouse"
+                      src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80"
                       alt={t('coldStorageAlt')}
                       fill
                       sizes="400px"
@@ -483,7 +483,7 @@ export function ProductDetailSections({
                 <div className="flex flex-col gap-1.5">
                   <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                     <Image
-                      src="https://placehold.co/600x375/e2e8f0/1e293b.png?text=Overseas+Buyers+Visit"
+                      src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80"
                       alt={t('overseasBuyerVisitAlt')}
                       fill
                       sizes="400px"
@@ -497,7 +497,7 @@ export function ProductDetailSections({
                 <div className="flex flex-col gap-1.5">
                   <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-border/60 dark:border-border/40">
                     <Image
-                      src="https://placehold.co/600x375/e2e8f0/1e293b.png?text=Exhibition+Booth"
+                      src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=600&q=80"
                       alt={t('agriExpoAlt')}
                       fill
                       sizes="400px"
@@ -594,7 +594,7 @@ export function ProductDetailSections({
             <div className="flex flex-col items-center gap-3 text-center">
               <div className="border-primary-green-strong relative h-16 w-16 overflow-hidden rounded-full border-2 bg-surface-muted p-0.5">
                 <Image
-                  src="https://placehold.co/100x100/ecfdf5/047857.png?text=Nancy"
+                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80"
                   alt={t('sourcingRepresentative')}
                   fill
                   sizes="64px"

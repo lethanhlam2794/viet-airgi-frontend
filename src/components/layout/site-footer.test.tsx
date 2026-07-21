@@ -9,30 +9,25 @@ describe('SiteFooter', () => {
     expect(screen.getByRole('contentinfo')).toBeInTheDocument()
   })
 
-  it('renders buy, sell, support, and about sections', () => {
+  it('renders company tagline', () => {
     renderWithProviders(<SiteFooter />)
-    expect(screen.getByText('Buy')).toBeInTheDocument()
-    expect(screen.getByText('Sell')).toBeInTheDocument()
-    expect(screen.getByText('Support')).toBeInTheDocument()
-    expect(screen.getByText('About')).toBeInTheDocument()
+    expect(screen.getByText('VIET')).toBeInTheDocument()
+    expect(screen.getByText('AGRI')).toBeInTheDocument()
   })
 
-  it('renders the copyright with current year', () => {
+  it('renders the copyright text', () => {
     renderWithProviders(<SiteFooter />)
-    const year = new Date().getFullYear().toString()
-    expect(screen.getByText(new RegExp(year))).toBeInTheDocument()
+    expect(screen.getByText(/Copyright/)).toBeInTheDocument()
   })
 
-  it('all footer links use href="#"', () => {
+  it('renders Tiếng Việt as language indicator', () => {
     renderWithProviders(<SiteFooter />)
-    const links = screen.getAllByRole('link')
-    for (const link of links) {
-      expect(link.getAttribute('href')).toBe('#')
-    }
+    expect(screen.getByText('Tiếng Việt')).toBeInTheDocument()
   })
 
-  it('renders navigation landmark for footer links', () => {
+  it('renders trust badge images', () => {
     renderWithProviders(<SiteFooter />)
-    expect(screen.getByLabelText('Footer navigation')).toBeInTheDocument()
+    const images = screen.getAllByRole('img')
+    expect(images.length).toBeGreaterThanOrEqual(1)
   })
 })

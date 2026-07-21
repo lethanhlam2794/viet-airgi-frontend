@@ -46,16 +46,16 @@ describe('LoginForm', () => {
   it('renders all form fields', () => {
     renderWithProviders(<LoginForm />)
 
-    expect(screen.getByLabelText('Phone number or Email')).toBeInTheDocument()
-    expect(screen.getByLabelText('Password')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Login' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Số điện thoại hoặc Email')).toBeInTheDocument()
+    expect(screen.getByLabelText('Mật khẩu')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Đăng nhập' })).toBeInTheDocument()
   })
 
   it('shows validation errors for empty fields', async () => {
     const user = userEvent.setup()
     renderWithProviders(<LoginForm />)
 
-    await user.click(screen.getByRole('button', { name: 'Login' }))
+    await user.click(screen.getByRole('button', { name: 'Đăng nhập' }))
 
     await waitFor(() => {
       expect(screen.getByText('Phone or email is required')).toBeInTheDocument()
@@ -83,9 +83,9 @@ describe('LoginForm', () => {
     const user = userEvent.setup()
     renderWithProviders(<LoginForm />)
 
-    await user.type(screen.getByLabelText('Phone number or Email'), '0901234567')
-    await user.type(screen.getByLabelText('Password'), 'P@ssw0rd123')
-    await user.click(screen.getByRole('button', { name: 'Login' }))
+    await user.type(screen.getByLabelText('Số điện thoại hoặc Email'), '0901234567')
+    await user.type(screen.getByLabelText('Mật khẩu'), 'P@ssw0rd123')
+    await user.click(screen.getByRole('button', { name: 'Đăng nhập' }))
 
     await waitFor(() => {
       expect(mockLogin).toHaveBeenCalledWith({
@@ -113,9 +113,9 @@ describe('LoginForm', () => {
     const user = userEvent.setup()
     renderWithProviders(<LoginForm />)
 
-    await user.type(screen.getByLabelText('Phone number or Email'), '0901234567')
-    await user.type(screen.getByLabelText('Password'), 'P@ssw0rd123')
-    await user.click(screen.getByRole('button', { name: 'Login' }))
+    await user.type(screen.getByLabelText('Số điện thoại hoặc Email'), '0901234567')
+    await user.type(screen.getByLabelText('Mật khẩu'), 'P@ssw0rd123')
+    await user.click(screen.getByRole('button', { name: 'Đăng nhập' }))
 
     await waitFor(() => {
       expect(mockSetCookie).toHaveBeenCalledWith(loginData)
@@ -134,13 +134,13 @@ describe('LoginForm', () => {
     const user = userEvent.setup()
     renderWithProviders(<LoginForm />)
 
-    await user.type(screen.getByLabelText('Phone number or Email'), '0901234567')
-    await user.type(screen.getByLabelText('Password'), 'wrong')
-    await user.click(screen.getByRole('button', { name: 'Login' }))
+    await user.type(screen.getByLabelText('Số điện thoại hoặc Email'), '0901234567')
+    await user.type(screen.getByLabelText('Mật khẩu'), 'wrong')
+    await user.click(screen.getByRole('button', { name: 'Đăng nhập' }))
 
     await waitFor(() => {
       expect(screen.getByRole('alert')).toBeInTheDocument()
-      expect(screen.getByText('Invalid phone/email or password.')).toBeInTheDocument()
+      expect(screen.getByText('Số điện thoại/email hoặc mật khẩu không đúng.')).toBeInTheDocument()
       expect(mockSetCookie).not.toHaveBeenCalled()
       expect(mockPush).not.toHaveBeenCalled()
     })
@@ -157,9 +157,9 @@ describe('LoginForm', () => {
     const user = userEvent.setup()
     renderWithProviders(<LoginForm />)
 
-    await user.type(screen.getByLabelText('Phone number or Email'), '0901234567')
-    await user.type(screen.getByLabelText('Password'), 'P@ssw0rd123')
-    await user.click(screen.getByRole('button', { name: 'Login' }))
+    await user.type(screen.getByLabelText('Số điện thoại hoặc Email'), '0901234567')
+    await user.type(screen.getByLabelText('Mật khẩu'), 'P@ssw0rd123')
+    await user.click(screen.getByRole('button', { name: 'Đăng nhập' }))
 
     await waitFor(() => {
       expect(mockSetCookie).not.toHaveBeenCalled()
@@ -181,16 +181,16 @@ describe('LoginForm', () => {
     const user = userEvent.setup()
     renderWithProviders(<LoginForm />)
 
-    await user.type(screen.getByLabelText('Phone number or Email'), '0901234567')
-    await user.type(screen.getByLabelText('Password'), 'P@ssw0rd123')
+    await user.type(screen.getByLabelText('Số điện thoại hoặc Email'), '0901234567')
+    await user.type(screen.getByLabelText('Mật khẩu'), 'P@ssw0rd123')
 
-    const button = screen.getByRole('button', { name: 'Login' })
+    const button = screen.getByRole('button', { name: 'Đăng nhập' })
     await user.click(button)
 
     await waitFor(() => {
       expect(button).toBeDisabled()
-      expect(screen.getByLabelText('Phone number or Email')).toBeDisabled()
-      expect(screen.getByLabelText('Password')).toBeDisabled()
+      expect(screen.getByLabelText('Số điện thoại hoặc Email')).toBeDisabled()
+      expect(screen.getByLabelText('Mật khẩu')).toBeDisabled()
     })
   })
 })

@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { ChevronDown, ChevronRight, Grid2X2 } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
+import Link from 'next/link'
 import { resolveStorefrontNavigation } from '@/components/features/storefront-navigation/data/storefront-navigation-data'
 import { getLocalizedStorefrontText } from '@/components/features/home-page/data/storefront-data'
 import { getGenresHref } from '@/constants/routes'

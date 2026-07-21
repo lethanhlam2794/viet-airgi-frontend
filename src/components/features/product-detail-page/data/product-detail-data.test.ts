@@ -39,23 +39,23 @@ describe('product-detail-data resolver', () => {
     expect(vmJa?.breadcrumbs[1].label).toBe('製品')
   })
 
-  it('only exposes placehold.co images and no Made-in-China hosts', () => {
+  it('only exposes placehold.co or unsplash.com images and no Made-in-China hosts', () => {
     const vm = resolveProductDetailPageViewModel(testSlug, 'en')
     expect(vm).toBeDefined()
 
     // Check main gallery images
     for (const img of vm!.gallery) {
-      expect(img.url).toContain('https://placehold.co/')
+      expect(img.url).toMatch(/https:\/\/placehold\.co\/|https:\/\/images\.unsplash\.com\//)
       expect(img.url).not.toMatch(/made-in-china\.com|micstatic\.com/)
     }
 
     // Check seller avatar
-    expect(vm!.seller.avatar).toContain('https://placehold.co/')
+    expect(vm!.seller.avatar).toMatch(/https:\/\/placehold\.co\/|https:\/\/images\.unsplash\.com\//)
     expect(vm!.seller.avatar).not.toMatch(/made-in-china\.com|micstatic\.com/)
 
     // Check related products
     for (const rel of vm!.relatedProducts) {
-      expect(rel.image).toContain('https://placehold.co/')
+      expect(rel.image).toMatch(/https:\/\/placehold\.co\/|https:\/\/images\.unsplash\.com\//)
       expect(rel.image).not.toMatch(/made-in-china\.com|micstatic\.com/)
     }
   })

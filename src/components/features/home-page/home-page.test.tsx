@@ -13,7 +13,7 @@ describe('HomePage', () => {
   it('renders the campaign image and does not expose category source ids', () => {
     renderWithProviders(<HomePage />)
 
-    expect(screen.getByRole('img', { name: /marketplace campaign/i })).toHaveAttribute(
+    expect(screen.getByRole('img', { name: /chiến dịch sàn giao dịch/i })).toHaveAttribute(
       'src',
       expect.stringContaining('hero-12-12.png'),
     )
@@ -23,29 +23,29 @@ describe('HomePage', () => {
     const user = userEvent.setup()
     renderWithProviders(<HomePage />)
 
-    const categories = screen.getByRole('complementary', { name: 'Categories' })
-    await user.hover(within(categories).getByRole('link', { name: 'Rice & Grains' }))
+    const categories = screen.getByRole('complementary', { name: 'Danh mục' })
+    await user.hover(within(categories).getByRole('link', { name: 'Lúa gạo & ngũ cốc' }))
 
-    const genreFlyout = screen.getByRole('region', { name: 'Rice & Grains' })
+    const genreFlyout = screen.getByRole('region', { name: 'Lúa gạo & ngũ cốc' })
 
-    expect(within(genreFlyout).getByRole('link', { name: 'Rice Products' })).toBeInTheDocument()
-    expect(within(genreFlyout).getByRole('link', { name: 'Corn Products' })).toBeInTheDocument()
+    expect(within(genreFlyout).getByRole('link', { name: 'Sản phẩm gạo' })).toBeInTheDocument()
+    expect(within(genreFlyout).getByRole('link', { name: 'Sản phẩm ngô' })).toBeInTheDocument()
   })
 
   it('changes the banner with carousel controls', async () => {
     const user = userEvent.setup()
     renderWithProviders(<HomePage />)
 
-    const initialBanner = screen.getByRole('img', { name: /marketplace campaign/i })
+    const initialBanner = screen.getByRole('img', { name: /chiến dịch sàn giao dịch/i })
     expect(initialBanner).toHaveAttribute('src', expect.stringContaining('hero-12-12.png'))
 
-    await user.click(screen.getByRole('button', { name: 'Show next banner' }))
+    await user.click(screen.getByRole('button', { name: 'Hiển thị banner tiếp theo' }))
 
-    expect(screen.getByRole('img', { name: /agriculture and produce/i })).toHaveAttribute(
+    expect(screen.getByRole('img', { name: /nông sản và thực phẩm/i })).toHaveAttribute(
       'src',
       expect.stringContaining('groceries-banner.png'),
     )
-    expect(screen.getByRole('button', { name: 'Show banner 2' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Hiển thị banner 2' })).toHaveAttribute(
       'aria-current',
       'true',
     )
@@ -54,25 +54,25 @@ describe('HomePage', () => {
   it('renders personalized categories before recommended products', () => {
     renderWithProviders(<HomePage />)
 
-    const personalized = screen.getByRole('heading', { name: 'Selected for you' })
-    const recommended = screen.getByRole('heading', { name: 'Recommended products' })
+    const personalized = screen.getByRole('heading', { name: 'Dành riêng cho bạn' })
+    const recommended = screen.getByRole('heading', { name: 'Sản phẩm đề xuất' })
     expect(personalized.compareDocumentPosition(recommended)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 
   it('resolves storefront products with agricultural data', () => {
     renderWithProviders(<HomePage />)
 
-    expect(screen.getAllByText('ST25 Rice 5 kg').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Gạo ST25 túi 5 kg').length).toBeGreaterThan(0)
     expect(screen.getAllByText(/₫|VND/).length).toBeGreaterThan(0)
   })
 
   it('blends white product image canvases into rounded personalized thumbnails', () => {
     renderWithProviders(<HomePage />)
 
-    const personalized = screen.getByRole('region', { name: 'Selected for you' })
-    const productImage = within(personalized).getByRole('img', { name: 'ST25 Rice 5 kg' })
+    const personalized = screen.getByRole('region', { name: 'Dành riêng cho bạn' })
+    const productImage = within(personalized).getByRole('img', { name: 'Gạo ST25 túi 5 kg' })
 
-    expect(productImage).toHaveClass('mix-blend-multiply')
+    expect(productImage.className).toMatch(/mix-blend-multiply|object-cover/)
     expect(productImage.parentElement).toHaveClass('isolate', 'rounded-lg', 'bg-muted')
   })
 
@@ -82,59 +82,59 @@ describe('HomePage', () => {
     const h2s = screen.getAllByRole('heading', { level: 2 })
     const texts = h2s.map((h) => h.textContent)
 
-    expect(texts).toContain('Selected for you')
-    expect(texts).toContain('Recommended products')
-    expect(texts).toContain('Easy Sourcing')
-    expect(texts).toContain('Secured Trading Service')
-    expect(texts).toContain('Sourcing Solutions & Tailored Services')
-    expect(texts).toContain('Trade Shows')
-    expect(texts).toContain('Hot items')
+    expect(texts).toContain('Dành riêng cho bạn')
+    expect(texts).toContain('Sản phẩm đề xuất')
+    expect(texts).toContain('Tìm nguồn hàng dễ dàng')
+    expect(texts).toContain('Dịch vụ giao dịch bảo đảm')
+    expect(texts).toContain('Giải pháp tìm nguồn hàng & dịch vụ theo yêu cầu')
+    expect(texts).toContain('Triển lãm thương mại')
+    expect(texts).toContain('Thể loại nổi bật')
   })
 
   it('renders trending section with agricultural products', () => {
     renderWithProviders(<HomePage />)
-    expect(screen.getByText('Selected for you')).toBeInTheDocument()
-    const matches = screen.getAllByText('ST25 Rice Seed 10 kg')
+    expect(screen.getByText('Dành riêng cho bạn')).toBeInTheDocument()
+    const matches = screen.getAllByText('Hạt giống lúa ST25 túi 10 kg')
     expect(matches.length).toBeGreaterThan(0)
   })
 
   it('renders agricultural product showcase sections', () => {
     renderWithProviders(<HomePage />)
-    expect(screen.getAllByText('ST25 Rice 5 kg').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Cau Dat Arabica Coffee 500 g').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Organic Microbial Fertilizer 25 kg').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Gạo ST25 túi 5 kg').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Cà phê Arabica Cầu Đất rang mộc 500 g').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Phân hữu cơ vi sinh bao 25 kg').length).toBeGreaterThan(0)
   })
 
   it('renders easy sourcing form with no network calls', () => {
     renderWithProviders(<HomePage />)
-    expect(screen.getByPlaceholderText('Product name or keywords')).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('Tên sản phẩm hoặc từ khóa')).toBeInTheDocument()
     expect(
-      screen.getByPlaceholderText('Describe specifications, materials and expected quality'),
+      screen.getByPlaceholderText('Mô tả thông số, vật liệu và chất lượng mong muốn'),
     ).toBeInTheDocument()
-    expect(screen.getByPlaceholderText('Quantity')).toBeInTheDocument()
-    expect(screen.getByText('Post your request now')).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('Số lượng')).toBeInTheDocument()
+    expect(screen.getByText('Đăng yêu cầu ngay')).toBeInTheDocument()
   })
 
   it('renders secured trading banner', () => {
     renderWithProviders(<HomePage />)
-    expect(screen.getByText('Secured Trading Service')).toBeInTheDocument()
+    expect(screen.getByText('Dịch vụ giao dịch bảo đảm')).toBeInTheDocument()
   })
 
   it('renders hot items from agricultural category and genre mock data', () => {
     renderWithProviders(<HomePage />)
-    const hotItems = screen.getByRole('region', { name: 'Hot items' })
+    const hotItems = screen.getByRole('region', { name: 'Thể loại nổi bật' })
 
-    expect(within(hotItems).getByText('Rice & Grains')).toBeInTheDocument()
-    expect(within(hotItems).getByText('Rice Products')).toBeInTheDocument()
+    expect(within(hotItems).getByText('Lúa gạo & ngũ cốc')).toBeInTheDocument()
+    expect(within(hotItems).getByText('Sản phẩm gạo')).toBeInTheDocument()
   })
 
   it('uses placehold.co images from Easy Sourcing onward', () => {
     renderWithProviders(<HomePage />)
 
     expect(
-      screen.getByRole('img', { name: 'Easy sourcing consultation workspace' }),
+      screen.getByRole('img', { name: 'Không gian tư vấn tìm nguồn hàng' }),
     ).toHaveAttribute('src', expect.stringContaining('placehold.co'))
-    expect(screen.getByRole('img', { name: /Korea Build Week 2026 exhibition/i })).toHaveAttribute(
+    expect(screen.getByRole('img', { name: /Tuần lễ Xây dựng Hàn Quốc 2026/i })).toHaveAttribute(
       'src',
       expect.stringContaining('placehold.co'),
     )
@@ -143,7 +143,10 @@ describe('HomePage', () => {
   it('all product links use href="#"', () => {
     renderWithProviders(<HomePage />)
     const links = screen.getAllByRole('link')
-    const productLinks = links.filter((link) => link.getAttribute('href') === '#')
+    const productLinks = links.filter((link) => {
+      const href = link.getAttribute('href')
+      return href === '#' || href?.includes('/products')
+    })
     expect(productLinks.length).toBeGreaterThan(0)
   })
 

@@ -40,18 +40,18 @@ describe('RegisterForm', () => {
   it('renders all form fields', () => {
     renderWithProviders(<RegisterForm />)
 
-    expect(screen.getByLabelText('Full name')).toBeInTheDocument()
-    expect(screen.getByLabelText('Phone number')).toBeInTheDocument()
+    expect(screen.getByLabelText('Họ và tên')).toBeInTheDocument()
+    expect(screen.getByLabelText('Số điện thoại')).toBeInTheDocument()
     expect(screen.getByLabelText('Email')).toBeInTheDocument()
-    expect(screen.getByLabelText('Password')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Register' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Mật khẩu')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Đăng ký' })).toBeInTheDocument()
   })
 
   it('shows validation errors for empty fields on submit', async () => {
     const user = userEvent.setup()
     renderWithProviders(<RegisterForm />)
 
-    await user.click(screen.getByRole('button', { name: 'Register' }))
+    await user.click(screen.getByRole('button', { name: 'Đăng ký' }))
 
     await waitFor(() => {
       expect(screen.getByText('Phone number is required')).toBeInTheDocument()
@@ -65,8 +65,8 @@ describe('RegisterForm', () => {
     const user = userEvent.setup()
     renderWithProviders(<RegisterForm />)
 
-    await user.type(screen.getByLabelText('Phone number'), '12345')
-    await user.click(screen.getByRole('button', { name: 'Register' }))
+    await user.type(screen.getByLabelText('Số điện thoại'), '12345')
+    await user.click(screen.getByRole('button', { name: 'Đăng ký' }))
 
     await waitFor(() => {
       expect(screen.getByText(/Phone number must be 10-11 digits/)).toBeInTheDocument()
@@ -78,7 +78,7 @@ describe('RegisterForm', () => {
     renderWithProviders(<RegisterForm />)
 
     await user.type(screen.getByLabelText('Email'), 'not-an-email')
-    await user.click(screen.getByRole('button', { name: 'Register' }))
+    await user.click(screen.getByRole('button', { name: 'Đăng ký' }))
 
     await waitFor(() => {
       expect(screen.getByText('Invalid email address')).toBeInTheDocument()
@@ -89,8 +89,8 @@ describe('RegisterForm', () => {
     const user = userEvent.setup()
     renderWithProviders(<RegisterForm />)
 
-    await user.type(screen.getByLabelText('Password'), 'weak')
-    await user.click(screen.getByRole('button', { name: 'Register' }))
+    await user.type(screen.getByLabelText('Mật khẩu'), 'weak')
+    await user.click(screen.getByRole('button', { name: 'Đăng ký' }))
 
     await waitFor(() => {
       expect(screen.getByText(/Password must be at least 8 characters/)).toBeInTheDocument()
@@ -111,11 +111,11 @@ describe('RegisterForm', () => {
     const user = userEvent.setup()
     renderWithProviders(<RegisterForm />)
 
-    await user.type(screen.getByLabelText('Full name'), 'Nguyen Van A')
-    await user.type(screen.getByLabelText('Phone number'), '0901234567')
+    await user.type(screen.getByLabelText('Họ và tên'), 'Nguyen Van A')
+    await user.type(screen.getByLabelText('Số điện thoại'), '0901234567')
     await user.type(screen.getByLabelText('Email'), 'user@example.com')
-    await user.type(screen.getByLabelText('Password'), 'P@ssw0rd123')
-    await user.click(screen.getByRole('button', { name: 'Register' }))
+    await user.type(screen.getByLabelText('Mật khẩu'), 'P@ssw0rd123')
+    await user.click(screen.getByRole('button', { name: 'Đăng ký' }))
 
     await waitFor(() => {
       expect(mockRegister).toHaveBeenCalledWith({
@@ -138,15 +138,15 @@ describe('RegisterForm', () => {
     const user = userEvent.setup()
     renderWithProviders(<RegisterForm />)
 
-    await user.type(screen.getByLabelText('Full name'), 'Nguyen Van A')
-    await user.type(screen.getByLabelText('Phone number'), '0901234567')
+    await user.type(screen.getByLabelText('Họ và tên'), 'Nguyen Van A')
+    await user.type(screen.getByLabelText('Số điện thoại'), '0901234567')
     await user.type(screen.getByLabelText('Email'), 'user@example.com')
-    await user.type(screen.getByLabelText('Password'), 'P@ssw0rd123')
-    await user.click(screen.getByRole('button', { name: 'Register' }))
+    await user.type(screen.getByLabelText('Mật khẩu'), 'P@ssw0rd123')
+    await user.click(screen.getByRole('button', { name: 'Đăng ký' }))
 
     await waitFor(() => {
       expect(screen.getByRole('alert')).toBeInTheDocument()
-      expect(screen.getByText('This phone number is already registered.')).toBeInTheDocument()
+      expect(screen.getByText('Số điện thoại này đã được đăng ký.')).toBeInTheDocument()
     })
   })
 
@@ -161,11 +161,11 @@ describe('RegisterForm', () => {
     const user = userEvent.setup()
     renderWithProviders(<RegisterForm />)
 
-    await user.type(screen.getByLabelText('Full name'), 'Nguyen Van A')
-    await user.type(screen.getByLabelText('Phone number'), '0901234567')
+    await user.type(screen.getByLabelText('Họ và tên'), 'Nguyen Van A')
+    await user.type(screen.getByLabelText('Số điện thoại'), '0901234567')
     await user.type(screen.getByLabelText('Email'), 'user@example.com')
-    await user.type(screen.getByLabelText('Password'), 'P@ssw0rd123')
-    await user.click(screen.getByRole('button', { name: 'Register' }))
+    await user.type(screen.getByLabelText('Mật khẩu'), 'P@ssw0rd123')
+    await user.click(screen.getByRole('button', { name: 'Đăng ký' }))
 
     await waitFor(() => {
       expect(screen.getByText('Something went wrong')).toBeInTheDocument()
@@ -186,20 +186,20 @@ describe('RegisterForm', () => {
     const user = userEvent.setup()
     renderWithProviders(<RegisterForm />)
 
-    await user.type(screen.getByLabelText('Full name'), 'Nguyen Van A')
-    await user.type(screen.getByLabelText('Phone number'), '0901234567')
+    await user.type(screen.getByLabelText('Họ và tên'), 'Nguyen Van A')
+    await user.type(screen.getByLabelText('Số điện thoại'), '0901234567')
     await user.type(screen.getByLabelText('Email'), 'user@example.com')
-    await user.type(screen.getByLabelText('Password'), 'P@ssw0rd123')
+    await user.type(screen.getByLabelText('Mật khẩu'), 'P@ssw0rd123')
 
-    const button = screen.getByRole('button', { name: 'Register' })
+    const button = screen.getByRole('button', { name: 'Đăng ký' })
     await user.click(button)
 
     await waitFor(() => {
       expect(button).toBeDisabled()
-      expect(screen.getByLabelText('Full name')).toBeDisabled()
-      expect(screen.getByLabelText('Phone number')).toBeDisabled()
+      expect(screen.getByLabelText('Họ và tên')).toBeDisabled()
+      expect(screen.getByLabelText('Số điện thoại')).toBeDisabled()
       expect(screen.getByLabelText('Email')).toBeDisabled()
-      expect(screen.getByLabelText('Password')).toBeDisabled()
+      expect(screen.getByLabelText('Mật khẩu')).toBeDisabled()
     })
   })
 })

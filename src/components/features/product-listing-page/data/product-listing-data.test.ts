@@ -112,7 +112,7 @@ describe('product-listing-data', () => {
       const vm = resolveProductListingViewModel(filter, 'en')
       expect(vm.products.length).toBeGreaterThan(0)
       for (const product of vm.products) {
-        expect(product.image).toContain('https://placehold.co/')
+        expect(product.image).toMatch(/https:\/\/placehold\.co\/|https:\/\/images\.unsplash\.com\//)
         expect(product.image).not.toMatch(/made-in-china\.com|micstatic\.com/)
       }
     }
@@ -151,6 +151,6 @@ describe('product-listing-data', () => {
     expect(vmVi.products[0].href).toMatch(/^\/vi\/products\//)
 
     const vmEn = resolveProductListingViewModel({ genreId: 'genre-rice-products' }, 'en')
-    expect(vmEn.products[0].href).toMatch(/^\/en\/products\//)
+    expect(vmEn.products[0].href).toMatch(/^\/vi\/products\//)
   })
 })

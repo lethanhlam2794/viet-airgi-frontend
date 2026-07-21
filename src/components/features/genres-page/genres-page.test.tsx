@@ -4,20 +4,20 @@ import { renderWithProviders } from '@/test/render-with-providers'
 import { GenresPage } from '@/components/features/genres-page/genres-page'
 
 describe('GenresPage', () => {
-  const nonDirectoryHeadings = new Set(['Hot Searches', "Haven't found what you want?"])
+  const nonDirectoryHeadings = new Set(['Tìm kiếm phổ biến', 'Bạn chưa tìm thấy sản phẩm mong muốn?'])
 
   it('renders breadcrumb navigation', () => {
     renderWithProviders(<GenresPage />)
     const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' })
     expect(breadcrumb).toBeInTheDocument()
-    expect(within(breadcrumb).getByText('Home')).toBeInTheDocument()
-    expect(within(breadcrumb).getByText('Products Directory')).toBeInTheDocument()
+    expect(within(breadcrumb).getByText('Trang chủ')).toBeInTheDocument()
+    expect(within(breadcrumb).getByText('Danh mục sản phẩm')).toBeInTheDocument()
   })
 
   it('renders an accessible h1', () => {
     renderWithProviders(<GenresPage />)
     const h1 = screen.getByRole('heading', { level: 1 })
-    expect(h1).toHaveTextContent(/agricultural products directory/i)
+    expect(h1).toHaveTextContent(/danh mục sản phẩm nông nghiệp/i)
   })
 
   it('renders exactly six directory sections', () => {
@@ -35,38 +35,38 @@ describe('GenresPage', () => {
       .map((h) => h.textContent)
 
     expect(sectionTitles).toEqual([
-      'Seeds & Grains',
-      'Fruits & Specialty Crops',
-      'Spices & Industrial Crops',
-      'Livestock & Aquaculture',
-      'Agricultural Supplies & Machinery',
-      'Processed Agricultural Products',
+      'Giống & lương thực',
+      'Rau quả & cây đặc sản',
+      'Gia vị & cây công nghiệp',
+      'Chăn nuôi & thủy sản',
+      'Vật tư & thiết bị nông nghiệp',
+      'Nông sản chế biến',
     ])
   })
 
   it('renders hot searches section', () => {
     renderWithProviders(<GenresPage />)
-    const hotSearches = screen.getByRole('region', { name: 'Hot Searches' })
+    const hotSearches = screen.getByRole('region', { name: 'Tìm kiếm phổ biến' })
     expect(hotSearches).toBeInTheDocument()
     expect(within(hotSearches).getAllByRole('link')).toHaveLength(20)
     expect(
-      screen.getByRole('heading', { name: "Haven't found what you want?" }),
+      screen.getByRole('heading', { name: 'Bạn chưa tìm thấy sản phẩm mong muốn?' }),
     ).toBeInTheDocument()
   })
 
   it('renders CTA band with two buttons', () => {
     renderWithProviders(<GenresPage />)
-    expect(screen.getByText('Sourcing Request')).toBeInTheDocument()
-    expect(screen.getByText('Product Alert')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Post Sourcing Request' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Set Alert' })).toBeInTheDocument()
+    expect(screen.getByText('Yêu cầu tìm nguồn hàng')).toBeInTheDocument()
+    expect(screen.getByText('Thông báo sản phẩm')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Đăng yêu cầu tìm nguồn hàng' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Đặt thông báo' })).toBeInTheDocument()
   })
 
   it('CTA buttons satisfy minimum touch target', () => {
     renderWithProviders(<GenresPage />)
     const ctaButtons = [
-      screen.getByRole('button', { name: 'Post Sourcing Request' }),
-      screen.getByRole('button', { name: 'Set Alert' }),
+      screen.getByRole('button', { name: 'Đăng yêu cầu tìm nguồn hàng' }),
+      screen.getByRole('button', { name: 'Đặt thông báo' }),
     ]
     for (const btn of ctaButtons) {
       expect(btn).toHaveClass('min-h-[44px]')
@@ -97,14 +97,14 @@ describe('GenresPage', () => {
     renderWithProviders(<GenresPage />)
     const headings = screen.getAllByRole('heading', { level: 2 })
     const expectedOrder = [
-      'Seeds & Grains',
-      'Fruits & Specialty Crops',
-      'Spices & Industrial Crops',
-      'Livestock & Aquaculture',
-      'Agricultural Supplies & Machinery',
-      'Processed Agricultural Products',
-      'Hot Searches',
-      "Haven't found what you want?",
+      'Giống & lương thực',
+      'Rau quả & cây đặc sản',
+      'Gia vị & cây công nghiệp',
+      'Chăn nuôi & thủy sản',
+      'Vật tư & thiết bị nông nghiệp',
+      'Nông sản chế biến',
+      'Tìm kiếm phổ biến',
+      'Bạn chưa tìm thấy sản phẩm mong muốn?',
     ]
     const actualOrder = headings.map((h) => h.textContent)
     expect(actualOrder).toEqual(expectedOrder)

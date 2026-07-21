@@ -228,7 +228,7 @@ describe('storefront-data new selectors', () => {
     const resolved = getActiveProductBySlug(targetProduct.slug, 'en')
     expect(resolved).toBeDefined()
     expect(resolved?.id).toBe(targetProduct.id)
-    expect(resolved?.images[0].url).toContain('https://placehold.co/')
+    expect(resolved?.images[0].url).toMatch(/https:\/\/placehold\.co\/|https:\/\/images\.unsplash\.com\//)
   })
 
   it('returns undefined for nonexistent or inactive slug', () => {

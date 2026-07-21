@@ -83,7 +83,7 @@ describe('genres-page-data resolver', () => {
           expect(cat.genres.length).toBeGreaterThan(0)
           for (const genre of cat.genres) {
             expect(genre.name).toBeTruthy()
-            expect(genre.href).toBe(`/${locale}/products?genre=${genre.id}`)
+            expect(genre.href).toBe(`/vi/products?genre=${genre.id}`)
           }
         }
 
@@ -94,22 +94,22 @@ describe('genres-page-data resolver', () => {
   }
 
   it('all category links point to products with locale prefix', () => {
-    const vm = resolveGenresPageViewModel('en')
+    const vm = resolveGenresPageViewModel('vi')
     for (const group of vm.macroGroups) {
       for (const cat of group.categories) {
-        expect(cat.href).toBe(`/en/products?category=${cat.id}`)
+        expect(cat.href).toBe(`/vi/products?category=${cat.id}`)
         for (const genre of cat.genres) {
-          expect(genre.href).toBe(`/en/products?genre=${genre.id}`)
+          expect(genre.href).toBe(`/vi/products?genre=${genre.id}`)
         }
       }
     }
   })
 
   it('all hot search links point to products with locale prefix', () => {
-    const vm = resolveGenresPageViewModel('en')
+    const vm = resolveGenresPageViewModel('vi')
     expect(vm.hotSearches.length).toBeGreaterThan(0)
     for (const hs of vm.hotSearches) {
-      expect(hs.href).toBe(`/en/products?genre=${hs.id}`)
+      expect(hs.href).toBe(`/vi/products?genre=${hs.id}`)
     }
   })
 
@@ -136,7 +136,7 @@ describe('genres-page-data resolver', () => {
     const vm = resolveGenresPageViewModel('en')
     for (const group of vm.macroGroups) {
       expect(group.representativeImage.length).toBeGreaterThan(0)
-      expect(group.representativeImage).toContain('https://placehold.co/')
+      expect(group.representativeImage).toMatch(/https:\/\/placehold\.co\/|https:\/\/images\.unsplash\.com\//)
       expect(group.representativeImage).not.toMatch(/made-in-china\.com|micstatic\.com/)
       expect(group.representativeAlt.length).toBeGreaterThan(0)
     }
