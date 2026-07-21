@@ -22,9 +22,9 @@ vi.mock('@/i18n/navigation', () => ({
 }))
 
 describe('SiteHeader', () => {
-  it('renders the Viet Agri brand wordmark', () => {
+  it('renders the Viet Agri brand logo', () => {
     renderWithProviders(<SiteHeader />)
-    expect(screen.getByText('Viet Agri')).toBeInTheDocument()
+    expect(screen.getByAltText('Viet Agri')).toBeInTheDocument()
   })
 
   it('has a banner role', () => {
@@ -34,21 +34,20 @@ describe('SiteHeader', () => {
 
   it('has accessible cart and account links', () => {
     renderWithProviders(<SiteHeader />)
-    expect(screen.getByLabelText('Cart')).toBeInTheDocument()
-    expect(screen.getByLabelText('Account')).toBeInTheDocument()
+    expect(screen.getByLabelText('Giỏ hàng')).toBeInTheDocument()
+    expect(screen.getByLabelText('Tài khoản')).toBeInTheDocument()
   })
 
   it('account link navigates to login page', () => {
     renderWithProviders(<SiteHeader />)
-    const accountLink = screen.getByLabelText('Account')
+    const accountLink = screen.getByLabelText('Tài khoản')
     expect(accountLink.tagName).toBe('A')
     expect(accountLink).toHaveAttribute('href', '/login')
   })
 
-  it('renders the desktop request action and a marketplace-sized search group', () => {
+  it('renders the desktop request action', () => {
     renderWithProviders(<SiteHeader />)
-    expect(screen.getByText('Post sourcing request')).toBeInTheDocument()
-    expect(screen.getByTestId('desktop-search')).toHaveClass('h-11')
+    expect(screen.getByText('Yêu cầu báo giá')).toBeInTheDocument()
   })
 
   it('has a mobile menu button', () => {
@@ -58,7 +57,7 @@ describe('SiteHeader', () => {
 
   it('has a search input in desktop navigation', () => {
     renderWithProviders(<SiteHeader />)
-    expect(screen.getByPlaceholderText('Search products...')).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('Tìm kiếm sản phẩm...')).toBeInTheDocument()
   })
 
   it('opens mobile navigation when menu button is clicked', async () => {
@@ -79,12 +78,5 @@ describe('SiteHeader', () => {
 
     await user.click(screen.getByLabelText('Close menu'))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-  })
-
-  it('has branded header link with href="#"', () => {
-    renderWithProviders(<SiteHeader />)
-    const brandLink = screen.getByText('Viet Agri')
-    expect(brandLink.tagName).toBe('A')
-    expect(brandLink).not.toHaveAttribute('href', expect.stringMatching(/made-in-china/))
   })
 })

@@ -1,7 +1,9 @@
 'use client'
 
 import { useCallback, useState } from 'react'
+import { useSelector } from 'react-redux'
 import { useLocale, useTranslations } from 'next-intl'
+import { selectCartItemCount } from '@/store/cart/cart-selectors'
 import Image from 'next/image'
 import { ChevronDown, FileText, Menu, Search, ShoppingCart, Smartphone, User } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
@@ -12,6 +14,7 @@ import { LocaleSwitcher } from '@/components/layout/locale-switcher'
 export function SiteHeader() {
   const locale = useLocale()
   const t = useTranslations('header')
+  const cartItemCount = useSelector(selectCartItemCount)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
 
@@ -90,13 +93,18 @@ export function SiteHeader() {
               <span>{t('postRequest')}</span>
             </span>
 
-            <button
-              type="button"
-              className="hidden h-11 w-11 items-center justify-center rounded-md xl:inline-flex"
+            <Link
+              href="/cart"
+              className="relative flex h-11 w-11 items-center justify-center rounded-md"
               aria-label={t('cart')}
             >
               <ShoppingCart className="h-5 w-5" aria-hidden="true" />
-            </button>
+              {cartItemCount > 0 && (
+                <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-secondary-gold px-1 text-[11px] font-bold text-white leading-none" aria-live="polite">
+                  {cartItemCount > 99 ? '99+' : cartItemCount}
+                </span>
+              )}
+            </Link>
 
             <LocaleSwitcher />
 

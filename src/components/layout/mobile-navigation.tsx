@@ -1,9 +1,11 @@
 'use client'
 
 import { useEffect, useRef, useCallback, useState } from 'react'
+import { useSelector } from 'react-redux'
 import { useLocale, useTranslations } from 'next-intl'
+import { selectCartItemCount } from '@/store/cart/cart-selectors'
 import Image from 'next/image'
-import { X, LogIn, UserPlus, ChevronDown } from 'lucide-react'
+import { X, LogIn, UserPlus, ChevronDown, ShoppingCart } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { resolveStorefrontNavigation } from '@/components/features/storefront-navigation/data/storefront-navigation-data'
 import { getLocalizedStorefrontText } from '@/components/features/home-page/data/storefront-data'
@@ -18,6 +20,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
   const locale = useLocale()
   const tHeader = useTranslations('header')
   const tAuth = useTranslations('auth')
+  const cartItemCount = useSelector(selectCartItemCount)
   const drawerRef = useRef<HTMLDivElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
   const [expandedCategoryId, setExpandedCategoryId] = useState<string | null>(null)
@@ -154,6 +157,19 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
           ))}
 
           <div className="border-border mt-2 border-t pt-2">
+            <Link
+              href="/cart"
+              className="text-foreground hover:bg-muted flex h-11 items-center gap-3 px-4 text-sm transition-colors relative"
+              onClick={onClose}
+            >
+              <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+              {tHeader('cart')}
+              {cartItemCount > 0 && (
+                <span className="ml-auto flex h-5 min-w-[20px] items-center justify-center rounded-full bg-secondary-gold px-1 text-[11px] font-bold text-white leading-none">
+                  {cartItemCount > 99 ? '99+' : cartItemCount}
+                </span>
+              )}
+            </Link>
             <Link
               href="/login"
               className="text-foreground hover:bg-muted flex h-11 items-center gap-3 px-4 text-sm transition-colors"

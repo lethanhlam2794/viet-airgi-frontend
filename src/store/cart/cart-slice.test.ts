@@ -7,6 +7,7 @@ import cartReducer, {
   cartToggled,
   cartOpened,
   cartClosed,
+  hydrateFromStorage,
   type CartSliceState,
 } from './cart-slice'
 
@@ -14,7 +15,7 @@ describe('cart slice', () => {
   let initialState: CartSliceState
 
   beforeEach(() => {
-    initialState = { items: [], isOpen: false }
+    initialState = { items: [], isOpen: false, isHydrated: false, selectedIds: [] }
   })
 
   it('returns the initial state', () => {
