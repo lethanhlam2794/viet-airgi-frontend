@@ -1,21 +1,10 @@
 'use client'
 
-import { useLocale, useTranslations } from 'next-intl'
-import { useRouter, usePathname } from '@/i18n/navigation'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 
 export function SiteFooter() {
-  const locale = useLocale()
-  const router = useRouter()
-  const pathname = usePathname()
   const t = useTranslations('footer')
-
-  const handleLocaleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const nextLocale = e.target.value
-    if (nextLocale && nextLocale !== locale) {
-      router.push(pathname, { locale: nextLocale })
-    }
-  }
 
   return (
     <footer className="border-t border-border bg-surface-subtle py-10 text-content text-xs leading-relaxed" role="contentinfo">
@@ -122,21 +111,12 @@ export function SiteFooter() {
             </a>
           </div>
 
-          {/* Language Switcher */}
+          {/* Language indicator */}
           <div className="space-y-1.5">
-            <label htmlFor="footer-lang-switcher" className="block font-semibold text-content-strong">
+            <span className="block font-semibold text-content-strong">
               {t('languageSwitcher')}
-            </label>
-            <select
-              id="footer-lang-switcher"
-              value={locale}
-              onChange={handleLocaleChange}
-              className="border border-outline-strong rounded bg-surface text-content text-xs px-3 py-1.5 outline-none focus:border-primary-green focus:ring-1 focus:ring-primary-green w-full max-w-[200px] cursor-pointer"
-            >
-              <option value="vi">Tiếng Việt</option>
-              <option value="en">English</option>
-              <option value="ja">日本語</option>
-            </select>
+            </span>
+            <span className="text-content text-xs">Tiếng Việt</span>
           </div>
         </div>
 

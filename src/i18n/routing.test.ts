@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest'
 import { routing } from './routing'
 
 describe('i18n routing', () => {
-  it('declares vi, en, ja as supported locales', () => {
-    expect(routing.locales).toEqual(['vi', 'en', 'ja'])
+  it('declares vi as the only supported locale', () => {
+    expect(routing.locales).toEqual(['vi'])
   })
 
   it('sets vi as the default locale', () => {

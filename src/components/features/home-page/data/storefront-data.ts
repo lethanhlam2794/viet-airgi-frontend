@@ -24,7 +24,7 @@ import {
 } from '@/constants/routes'
 
 export function getLocalizedStorefrontText(copy: LocalizedHomeText, locale: string): string {
-  const supportedLocale: HomeLocale = locale === 'vi' || locale === 'ja' ? locale : 'en'
+  const supportedLocale: HomeLocale = locale === 'vi' || locale === 'en' || locale === 'ja' ? locale : 'vi'
   return copy[supportedLocale]
 }
 

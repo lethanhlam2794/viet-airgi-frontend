@@ -90,7 +90,8 @@
     "postRequest": "Post sourcing request",
     "buyer": "Buyer",
     "help": "Help",
-    "apps": "Apps"
+    "apps": "Apps",
+    "toggleGenres": "Toggle genres"
   },
   "footer": {
     "footerNavigation": "Footer navigation",
@@ -267,6 +268,7 @@
     "supplierTitle": "Supplier Profile",
     "contactSupplier": "Contact Supplier",
     "sendInquiry": "Send Sourcing Inquiry",
+    "addToCart": "Add to Cart",
     "yearsActive": "{count} yrs active",
     "responseRate": "{rate}% response rate",
     "verifiedSupplier": "Verified Supplier",

@@ -4,7 +4,7 @@ import { Provider } from 'react-redux'
 import { makeStore, type AppStore, type RootState } from '@/store/store'
 import { NextIntlClientProvider } from 'next-intl'
 
-import enMessages from '@/i18n/locales/en.json'
+import viMessages from '@/i18n/locales/vi.json'
 
 interface ProvidersWrapperProps {
   children: React.ReactNode
@@ -25,7 +25,7 @@ function ProvidersWrapper({ children, preloadedState, store }: ProvidersWrapperP
 
   return (
     <Provider store={resolvedStore}>
-      <NextIntlClientProvider locale="en" messages={enMessages}>
+      <NextIntlClientProvider locale="vi" messages={viMessages}>
         {children}
       </NextIntlClientProvider>
     </Provider>

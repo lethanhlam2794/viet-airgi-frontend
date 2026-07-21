@@ -90,7 +90,8 @@
     "postRequest": "見積もりを依頼",
     "buyer": "購入者",
     "help": "ヘルプ",
-    "apps": "アプリ"
+    "apps": "アプリ",
+    "toggleGenres": "ジャンル切替"
   },
   "footer": {
     "footerNavigation": "フッターナビゲーション",
@@ -267,6 +268,7 @@
     "supplierTitle": "サプライヤー情報",
     "contactSupplier": "サプライヤーに連絡",
     "sendInquiry": "見積もりを依頼",
+    "addToCart": "カートに追加",
     "yearsActive": "活動期間 {count} 年",
     "responseRate": "返答率 {rate}%",
     "verifiedSupplier": "認証済みサプライヤー",
