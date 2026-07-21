@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { Star, Heart, ChevronRight } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
+import Link from 'next/link'
 import type { ProductDetailPageViewModel } from './types/product-detail-page'
 import { ProductMediaGallery } from './components/product-media-gallery'
 import { ProductPurchasePanel } from './components/product-purchase-panel'
@@ -105,6 +105,7 @@ export function ProductDetailPage({ viewModel }: ProductDetailPageProps) {
 
           {/* Purchase Panel Controls */}
           <ProductPurchasePanel
+            productId={viewModel.id}
             purchase={viewModel.purchase}
             inventory={viewModel.inventory}
             shipping={viewModel.shipping}

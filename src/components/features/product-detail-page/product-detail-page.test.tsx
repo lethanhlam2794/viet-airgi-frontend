@@ -3,6 +3,24 @@ import { screen, fireEvent } from '@testing-library/react'
 import { renderWithProviders } from '@/test/render-with-providers'
 import { ProductDetailPage } from './product-detail-page'
 import { resolveProductDetailPageViewModel } from './data/product-detail-data'
+import { vi } from 'vitest'
+
+vi.mock('@/i18n/navigation', () => ({
+  Link: ({
+    href,
+    children,
+    ...props
+  }: {
+    href: string
+    children: React.ReactNode
+    className?: string
+    'aria-label'?: string
+  }) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  ),
+}))
 
 describe('ProductDetailPage Component', () => {
   const testSlug = 'may-bom-ly-tam-tuoi-tieu-15kw'
@@ -30,7 +48,7 @@ describe('ProductDetailPage Component', () => {
     expect(screen.getAllByText(/MOQ: 1 Piece/i).length).toBeGreaterThan(0)
 
     // Specifications
-    expect(screen.getByRole('table', { name: 'Product Specifications' })).toBeInTheDocument()
+    expect(screen.getByRole('table', { name: /Product Specifications|Thông số sản phẩm/i })).toBeInTheDocument()
     expect(screen.getByText('SKU')).toBeInTheDocument()
     expect(screen.getByText(viewModel!.sku)).toBeInTheDocument()
 
@@ -48,8 +66,8 @@ describe('ProductDetailPage Component', () => {
     const input = screen.getByRole('spinbutton') as HTMLInputElement
     expect(input.value).toBe(String(viewModel!.purchase.minQuantity))
 
-    const incButton = screen.getByLabelText('Increase quantity')
-    const decButton = screen.getByLabelText('Decrease quantity')
+    const incButton = screen.getByLabelText(/Increase quantity|Tăng số lượng/i)
+    const decButton = screen.getByLabelText(/Decrease quantity|Giảm số lượng/i)
 
     // Click increment
     fireEvent.click(incButton)

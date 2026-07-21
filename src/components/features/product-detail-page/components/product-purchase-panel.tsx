@@ -1,10 +1,16 @@
 'use client'
 
 import { useState } from 'react'
+import { useDispatch } from 'react-redux'
 import { useTranslations } from 'next-intl'
-import { Plus, Minus, Mail, Calendar, PackageOpen, CheckCircle2, AlertTriangle } from 'lucide-react'
+import { Plus, Minus, Mail, Calendar, PackageOpen, AlertTriangle, ShoppingCart } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { itemAdded } from '@/store/cart/cart-slice'
+import { AlertMessage } from '@/components/shared/alert-message'
 
 interface ProductPurchasePanelProps {
+  productId: string
   purchase: {
     minQuantity: number
     maxQuantity: number
@@ -24,14 +30,17 @@ interface ProductPurchasePanelProps {
 }
 
 export function ProductPurchasePanel({
+  productId,
   purchase,
   inventory,
   shipping,
   unit,
 }: ProductPurchasePanelProps) {
   const t = useTranslations('productDetail')
+  const dispatch = useDispatch()
   const [quantity, setQuantity] = useState(purchase.minQuantity)
   const [inquiryStatus, setInquiryStatus] = useState<'idle' | 'success' | 'error'>('idle')
+  const [addedFeedback, setAddedFeedback] = useState(false)
 
   const handleIncrement = () => {
     setQuantity((prev) => {
@@ -51,9 +60,7 @@ export function ProductPurchasePanel({
     const parsed = parseInt(val, 10)
     if (isNaN(parsed)) return
 
-    // Clamp to bounds
     let clamped = Math.max(purchase.minQuantity, Math.min(purchase.maxQuantity, parsed))
-    // Align with step
     const remainder = (clamped - purchase.minQuantity) % purchase.step
     if (remainder !== 0) {
       clamped = clamped - remainder
@@ -61,9 +68,15 @@ export function ProductPurchasePanel({
     setQuantity(clamped)
   }
 
+  const handleAddToCart = () => {
+    if (isOutOfStock) return
+    dispatch(itemAdded({ productId, quantity }))
+    setAddedFeedback(true)
+    setTimeout(() => setAddedFeedback(false), 2500)
+  }
+
   const handleSendInquiry = (e: React.FormEvent) => {
     e.preventDefault()
-    // Mock B2B RFQ submission
     setInquiryStatus('success')
     setTimeout(() => {
       setInquiryStatus('idle')
@@ -75,7 +88,6 @@ export function ProductPurchasePanel({
 
   return (
     <div className="bg-surface flex flex-col gap-5 rounded-lg border border-border/60 p-5 shadow-sm dark:border-border/40">
-      {/* Inventory & Shipping Info */}
       <div className="flex flex-col gap-2.5">
         <div className="flex items-center gap-2">
           {isOutOfStock ? (
@@ -104,7 +116,6 @@ export function ProductPurchasePanel({
 
       <hr className="border-border/60 dark:border-border/40" />
 
-      {/* Quantity Selector */}
       <div className="flex flex-col gap-2">
         <label
           htmlFor="purchase-qty-input"
@@ -115,16 +126,17 @@ export function ProductPurchasePanel({
 
         <div className="flex items-center gap-3">
           <div className="flex items-center overflow-hidden rounded border border-outline-strong dark:border-outline-strong">
-            <button
-              type="button"
-              aria-label="Decrease quantity"
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-10 w-10 rounded-none"
+              aria-label="Giảm số lượng"
               disabled={quantity <= purchase.minQuantity || isOutOfStock}
               onClick={handleDecrement}
-              className="flex h-10 w-10 items-center justify-center bg-surface-subtle text-content transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50 dark:bg-surface-muted dark:text-content dark:hover:bg-surface-control-hover"
             >
               <Minus className="h-4 w-4" />
-            </button>
-            <input
+            </Button>
+            <Input
               id="purchase-qty-input"
               type="number"
               min={purchase.minQuantity}
@@ -133,17 +145,18 @@ export function ProductPurchasePanel({
               value={quantity}
               disabled={isOutOfStock}
               onChange={(e) => handleInputChange(e.target.value)}
-              className="bg-surface text-foreground h-10 w-16 [appearance:textfield] border-x border-outline-strong text-center font-medium focus:outline-none dark:border-outline-strong [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              className="h-10 w-16 rounded-none border-x border-outline-strong text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             />
-            <button
-              type="button"
-              aria-label="Increase quantity"
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-10 w-10 rounded-none"
+              aria-label="Tăng số lượng"
               disabled={quantity >= purchase.maxQuantity || isOutOfStock}
               onClick={handleIncrement}
-              className="flex h-10 w-10 items-center justify-center bg-surface-subtle text-content transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50 dark:bg-surface-muted dark:text-content dark:hover:bg-surface-control-hover"
             >
               <Plus className="h-4 w-4" />
-            </button>
+            </Button>
           </div>
 
           <span className="text-xs text-content-muted">
@@ -152,38 +165,46 @@ export function ProductPurchasePanel({
         </div>
       </div>
 
-      {/* Action Buttons */}
+      <Button
+        disabled={isOutOfStock}
+        onClick={handleAddToCart}
+        className="h-11 bg-secondary-gold hover:brightness-110 text-white font-semibold w-full"
+        aria-live="polite"
+      >
+        <ShoppingCart className="h-4 w-4" />
+        {t('addToCart') || 'Thêm vào giỏ'}
+      </Button>
+
+      {addedFeedback && (
+        <AlertMessage variant="success">Đã thêm vào giỏ hàng</AlertMessage>
+      )}
+
       <form onSubmit={handleSendInquiry} className="mt-2 flex flex-col gap-3">
-        <button
+        <Button
           type="submit"
           disabled={isOutOfStock}
-          className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded bg-primary-green-strong font-semibold text-on-color transition-all hover:bg-primary-green-active active:bg-primary-green-deep hover:shadow disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-none"
+          className="h-11 bg-primary-green-strong hover:bg-primary-green-active font-semibold w-full"
         >
           <Mail className="h-4 w-4" />
           {t('sendInquiry')}
-        </button>
+        </Button>
 
-        <button
+        <Button
           type="button"
+          variant="outline"
           disabled={isOutOfStock}
+          className="h-11 font-semibold w-full"
           onClick={() => {
             setInquiryStatus('success')
             setTimeout(() => setInquiryStatus('idle'), 4000)
           }}
-          className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded border border-outline-strong font-semibold text-content-strong transition-colors hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-50 dark:border-outline-strong dark:text-content dark:hover:bg-surface-muted/40"
         >
           {t('contactSupplier')}
-        </button>
+        </Button>
       </form>
 
-      {/* Success Feedback message */}
       {inquiryStatus === 'success' && (
-        <div className="border-success-border bg-success-soft animate-fadeIn flex items-start gap-2 rounded border p-3">
-          <CheckCircle2 className="text-success mt-0.5 h-5 w-5 shrink-0" />
-          <span className="text-success-strong text-xs font-medium">
-            {t('inquirySuccess')}
-          </span>
-        </div>
+        <AlertMessage variant="success">{t('inquirySuccess')}</AlertMessage>
       )}
     </div>
   )
