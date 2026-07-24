@@ -1,9 +1,6 @@
-import { MultistepRegisterForm } from '@/components/features/auth-page/components/multistep-register-form'
+import { redirect } from 'next/navigation'
 
-export default function RegisterPage() {
-  return (
-    <div className="bg-surface border-border w-full rounded-2xl border p-6 shadow-md sm:p-8 animate-in fade-in zoom-in-95 duration-200">
-      <MultistepRegisterForm />
-    </div>
-  )
+export default async function RegisterPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  redirect(`/${locale}/login?register=true`)
 }

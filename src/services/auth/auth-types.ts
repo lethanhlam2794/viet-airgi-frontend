@@ -1,70 +1,78 @@
-export interface AuthCommandResponse {
-  success: boolean
+export const OTP_PURPOSE = {
+  ACCOUNT_ACTIVATION: 'account_activation',
+} as const
+
+export type OtpPurpose = (typeof OTP_PURPOSE)[keyof typeof OTP_PURPOSE]
+
+export interface ApiSuccess<T> {
+  success: true
+  data: T
+}
+
+export interface ApiErrorBody {
+  success: false
+  message: string
   code_message?: string
-  message?: string
   errors?: Record<string, string[]>
 }
 
+export type AuthSuccess<T> = { kind: 'success'; data: T }
+
+export type AuthFailure = {
+  kind: 'error'
+  status: number
+  message: string
+  code_message?: string
+  errors?: Record<string, string[]>
+}
+
+export type AuthResult<T> = AuthSuccess<T> | AuthFailure
+
 export interface RegisterPayload {
-  phone: string
   email: string
   password: string
-  full_name: string
+  confirm_password?: string
+  fullName: string
+  phone?: string
+  countryCode?: string
 }
 
 export interface RegisterData {
   user_id: string
-  phone: string
-  otp_required: boolean
+  email: string
+  activation_required: boolean
   otp_expires_in: number
-}
-
-export interface RegisterResponse extends AuthCommandResponse {
-  data?: RegisterData
+  countryCode: string | null
 }
 
 export interface VerifyOtpPayload {
-  user_id: string
-  phone: string
+  email: string
   otp: string
-  purpose: 'register' | 'forgot-password' | 'change-phone'
-}
-
-export interface VerifyOtpData {
-  user_id: string
-  verified: boolean
-}
-
-export interface VerifyOtpResponse extends AuthCommandResponse {
-  data?: VerifyOtpData
+  purpose: OtpPurpose
 }
 
 export interface LoginPayload {
-  identifier: string
-  password: string
-}
-
-export interface LoginUser {
-  user_id: string
-  full_name: string
-  phone: string
   email: string
+  password: string
 }
 
 export interface LoginData {
   access_token: string
   refresh_token: string
-  token_type: string
   expires_in: number
-  user: LoginUser
+  token_type: 'Bearer'
 }
 
-export interface LoginResponse extends AuthCommandResponse {
-  data?: LoginData
+export interface RefreshTokenPayload {
+  refresh_token: string
 }
 
-export type AuthSuccess<T> = { kind: 'success'; data: T }
-
-export type AuthFailure = { kind: 'error'; status: number; message: string; code_message?: string }
-
-export type AuthResult<T> = AuthSuccess<T> | AuthFailure
+export interface UserProfile {
+  id: string
+  email: string
+  fullName: string
+  phone: string | null
+  role: 'buyer'
+  status: 'pending_verification' | 'active' | 'suspended'
+  countryCode: string | null
+}

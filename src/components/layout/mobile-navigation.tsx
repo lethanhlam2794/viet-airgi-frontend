@@ -5,11 +5,14 @@ import { useSelector } from 'react-redux'
 import { useLocale, useTranslations } from 'next-intl'
 import { selectCartItemCount } from '@/store/cart/cart-selectors'
 import Image from 'next/image'
-import { X, LogIn, UserPlus, ChevronDown, ShoppingCart } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
+import { X, LogIn, UserPlus, ChevronDown, ShoppingCart, User } from 'lucide-react'
+import { Link, useRouter } from '@/i18n/navigation'
 import { resolveStorefrontNavigation } from '@/components/features/storefront-navigation/data/storefront-navigation-data'
 import { getLocalizedStorefrontText } from '@/components/features/home-page/data/storefront-data'
 import { getGenresHref } from '@/constants/routes'
+import { useAppDispatch } from '@/store/hooks'
+import { performLogout } from '@/store/auth/auth-slice'
+import { selectAuthUser, selectIsAuthenticated } from '@/store/auth/auth-selectors'
 
 interface MobileNavigationProps {
   open: boolean
@@ -20,10 +23,21 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
   const locale = useLocale()
   const tHeader = useTranslations('header')
   const tAuth = useTranslations('auth')
+  const router = useRouter()
+  const dispatch = useAppDispatch()
+
   const cartItemCount = useSelector(selectCartItemCount)
+  const user = useSelector(selectAuthUser)
+  const isAuthenticated = useSelector(selectIsAuthenticated)
+
   const drawerRef = useRef<HTMLDivElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
   const [expandedCategoryId, setExpandedCategoryId] = useState<string | null>(null)
+
+  const handleLogout = useCallback(async () => {
+    await dispatch(performLogout())
+    router.push('/login')
+  }, [dispatch, router])
 
   const navTree = resolveStorefrontNavigation(locale)
   const categories = navTree.categories
@@ -170,22 +184,52 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
                 </span>
               )}
             </Link>
-            <Link
-              href="/login"
-              className="text-foreground hover:bg-muted flex h-11 items-center gap-3 px-4 text-sm transition-colors"
-              onClick={onClose}
-            >
-              <LogIn className="h-4 w-4" aria-hidden="true" />
-              {tAuth('loginTitle')}
-            </Link>
-            <Link
-              href="/register"
-              className="text-foreground hover:bg-muted flex h-11 items-center gap-3 px-4 text-sm transition-colors"
-              onClick={onClose}
-            >
-              <UserPlus className="h-4 w-4" aria-hidden="true" />
-              {tAuth('registerTitle')}
-            </Link>
+            {isAuthenticated && user ? (
+              <>
+                <div className="px-4 py-2 border-b border-border bg-muted/30">
+                  <p className="text-foreground text-sm font-semibold truncate">{user.fullName}</p>
+                  <p className="text-subdued-text text-xs truncate">{user.email}</p>
+                </div>
+                <Link
+                  href="/profile"
+                  className="text-foreground hover:bg-muted flex h-11 items-center gap-3 px-4 text-sm font-semibold transition-colors"
+                  onClick={onClose}
+                >
+                  <User className="h-4 w-4" aria-hidden="true" />
+                  {tHeader('profile')}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose()
+                    handleLogout()
+                  }}
+                  className="text-destructive-strong hover:bg-muted flex h-11 w-full items-center gap-3 px-4 text-sm font-semibold transition-colors text-left"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                  {tHeader('logout')}
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="text-foreground hover:bg-muted flex h-11 items-center gap-3 px-4 text-sm transition-colors"
+                  onClick={onClose}
+                >
+                  <LogIn className="h-4 w-4" aria-hidden="true" />
+                  {tAuth('loginTitle')}
+                </Link>
+                <Link
+                  href="/register"
+                  className="text-foreground hover:bg-muted flex h-11 items-center gap-3 px-4 text-sm transition-colors"
+                  onClick={onClose}
+                >
+                  <UserPlus className="h-4 w-4" aria-hidden="true" />
+                  {tAuth('registerTitle')}
+                </Link>
+              </>
+            )}
           </div>
         </nav>
       </div>

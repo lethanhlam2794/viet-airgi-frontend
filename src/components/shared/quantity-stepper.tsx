@@ -27,31 +27,31 @@ export function QuantityStepper({
   const isSm = size === 'sm'
 
   return (
-    <div className="flex items-center gap-1">
+    <div className={`inline-flex items-center rounded-lg border border-border bg-surface-subtle/50 shadow-2xs overflow-hidden transition-all duration-200 ${isSm ? 'h-8' : 'h-10'}`}>
       <Button
-        variant="outline"
+        variant="ghost"
         size="icon"
-        className={isSm ? 'h-8 w-8' : 'h-10 w-10'}
+        className={`h-full rounded-none border-none hover:bg-surface-muted transition-colors disabled:opacity-30 disabled:hover:bg-transparent ${isSm ? 'w-8' : 'w-10'}`}
         onClick={() => onChange(Math.max(min, value - step))}
         disabled={disabled || value <= min}
         aria-label={ariaDecrementLabel}
       >
-        <Minus className={isSm ? 'h-3.5 w-3.5' : 'h-4 w-4'} />
+        <Minus className={isSm ? 'h-3 w-3 text-content' : 'h-3.5 w-3.5 text-content'} />
       </Button>
 
-      <span className={`inline-flex items-center justify-center text-sm font-medium tabular-nums ${isSm ? 'h-8 w-10' : 'h-10 w-16'}`}>
+      <span className={`inline-flex items-center justify-center text-sm font-semibold text-content-strong tabular-nums select-none ${isSm ? 'w-8' : 'w-12'}`}>
         {value}
       </span>
 
       <Button
-        variant="outline"
+        variant="ghost"
         size="icon"
-        className={isSm ? 'h-8 w-8' : 'h-10 w-10'}
+        className={`h-full rounded-none border-none hover:bg-surface-muted transition-colors disabled:opacity-30 disabled:hover:bg-transparent ${isSm ? 'w-8' : 'w-10'}`}
         onClick={() => onChange(Math.min(max, value + step))}
         disabled={disabled || value >= max}
         aria-label={ariaIncrementLabel}
       >
-        <Plus className={isSm ? 'h-3.5 w-3.5' : 'h-4 w-4'} />
+        <Plus className={isSm ? 'h-3 w-3 text-content' : 'h-3.5 w-3.5 text-content'} />
       </Button>
     </div>
   )

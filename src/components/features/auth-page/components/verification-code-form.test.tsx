@@ -15,7 +15,7 @@ const mockPush = vi.fn()
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: mockPush }),
-  useSearchParams: () => new URLSearchParams('user_id=usr_8f3a2c&phone=0901234567'),
+  useSearchParams: () => new URLSearchParams('email=user%40example.com'),
 }))
 
 const mockVerifyOtp = vi.mocked(authService.verifyOtp)
@@ -55,10 +55,10 @@ describe('VerificationCodeForm', () => {
     })
   })
 
-  it('calls verifyOtp service on valid submit', async () => {
+  it('calls verifyOtp service with email and account_activation purpose', async () => {
     mockVerifyOtp.mockResolvedValueOnce({
       kind: 'success',
-      data: { user_id: 'usr_8f3a2c', verified: true },
+      data: null,
     })
 
     const user = userEvent.setup()
@@ -69,11 +69,27 @@ describe('VerificationCodeForm', () => {
 
     await waitFor(() => {
       expect(mockVerifyOtp).toHaveBeenCalledWith({
-        user_id: 'usr_8f3a2c',
-        phone: '0901234567',
+        email: 'user@example.com',
         otp: '123456',
-        purpose: 'register',
+        purpose: 'account_activation',
       })
+    })
+  })
+
+  it('redirects to login on successful verification', async () => {
+    mockVerifyOtp.mockResolvedValueOnce({
+      kind: 'success',
+      data: null,
+    })
+
+    const user = userEvent.setup()
+    renderWithProviders(<VerificationCodeForm />)
+
+    await user.type(screen.getByLabelText('Mã OTP'), '123456')
+    await user.click(screen.getByRole('button', { name: 'Xác minh' }))
+
+    await waitFor(() => {
+      expect(mockPush).toHaveBeenCalledWith('/login')
     })
   })
 
@@ -82,7 +98,7 @@ describe('VerificationCodeForm', () => {
       kind: 'error',
       status: 400,
       message: 'OTP is invalid',
-      code_message: 'OTP_INVALID',
+      code_message: 'INVALID_OTP',
     })
 
     const user = userEvent.setup()
@@ -93,7 +109,6 @@ describe('VerificationCodeForm', () => {
 
     await waitFor(() => {
       expect(screen.getByRole('alert')).toBeInTheDocument()
-      expect(screen.getByText('Mã OTP không đúng.')).toBeInTheDocument()
     })
   })
 

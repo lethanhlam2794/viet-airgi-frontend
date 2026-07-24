@@ -8,6 +8,11 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
+    env: {
+      NEXT_PUBLIC_API_URL: 'https://api.vietagri.test',
+      NEXT_PUBLIC_SITE_URL: 'https://vietagri.test',
+      NEXT_PUBLIC_CDN_URL: 'https://cdn.vietagri.test',
+    },
     include: ['src/**/*.test.{ts,tsx}'],
     coverage: {
       provider: 'v8',

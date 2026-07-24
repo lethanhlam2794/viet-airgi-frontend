@@ -28,20 +28,23 @@ export function RegisterForm() {
       email: '',
       password: '',
       full_name: '',
+      countryCode: 'VN',
     },
   })
 
   const onSubmit = async (values: RegisterFormValues) => {
     setStatus({ kind: 'loading' })
 
-    const result = await authService.register(values)
+    const result = await authService.register({
+      email: values.email,
+      password: values.password,
+      fullName: values.full_name,
+      phone: values.phone || undefined,
+      countryCode: values.countryCode || undefined,
+    })
 
     if (result.kind === 'success') {
-      const params = new URLSearchParams({
-        user_id: result.data.user_id,
-        phone: result.data.phone,
-      })
-      router.push(`/verify-code?${params.toString()}`)
+      router.push(`/verify-code?email=${encodeURIComponent(values.email)}`)
       return
     }
 
@@ -60,6 +63,22 @@ export function RegisterForm() {
         kind={status.kind === 'loading' ? 'loading' : status.kind === 'error' ? 'error' : 'idle'}
         message={status.message}
       />
+
+      <div>
+        <label htmlFor="country" className="text-foreground mb-1 block text-sm font-medium">
+          {t('countryLabel') || 'Quốc gia/Vùng lãnh thổ'}
+        </label>
+        <select
+          id="country"
+          className="border-border bg-surface text-foreground w-full rounded-md border px-3 py-2 text-sm outline-none focus:border-primary-green-strong focus:ring-primary-green-strong focus:ring-1"
+          disabled={isSubmitting}
+          {...register('countryCode')}
+        >
+          <option value="VN">Việt Nam</option>
+          <option value="US">United States</option>
+          <option value="JP">Japan</option>
+        </select>
+      </div>
 
       <div>
         <label htmlFor="full_name" className="text-foreground mb-1 block text-sm font-medium">

@@ -6,19 +6,35 @@ import { useLocale, useTranslations } from 'next-intl'
 import { selectCartItemCount } from '@/store/cart/cart-selectors'
 import Image from 'next/image'
 import { ChevronDown, FileText, Menu, Search, ShoppingCart, Smartphone, User } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
+import { Link, useRouter } from '@/i18n/navigation'
 import { MobileNavigation } from '@/components/layout/mobile-navigation'
 import { AllCategoriesNavigation } from '@/components/layout/all-categories-navigation'
 import { LocaleSwitcher } from '@/components/layout/locale-switcher'
+import { useAppDispatch } from '@/store/hooks'
+import { performLogout } from '@/store/auth/auth-slice'
+import { selectAuthUser, selectIsAuthenticated } from '@/store/auth/auth-selectors'
 
 export function SiteHeader() {
   const locale = useLocale()
   const t = useTranslations('header')
+  const authT = useTranslations('auth')
+  const router = useRouter()
+  const dispatch = useAppDispatch()
+
   const cartItemCount = useSelector(selectCartItemCount)
+  const user = useSelector(selectAuthUser)
+  const isAuthenticated = useSelector(selectIsAuthenticated)
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [userMenuOpen, setUserMenuOpen] = useState(false)
 
   const handleMenuClose = useCallback(() => setMobileMenuOpen(false), [])
+
+  const handleLogout = useCallback(async () => {
+    await dispatch(performLogout())
+    router.push('/login')
+  }, [dispatch, router])
 
   return (
     <header className="border-border bg-surface sticky top-0 z-40 w-full border-b" role="banner">
@@ -33,7 +49,7 @@ export function SiteHeader() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
             >
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <Menu className="h-6 w-6" aria-hidden="true" />
             </button>
 
             <a
@@ -74,7 +90,7 @@ export function SiteHeader() {
               className="bg-primary-green-strong text-on-color flex h-full w-14 shrink-0 items-center justify-center"
               aria-label={t('search')}
             >
-              <Search className="h-5 w-5" aria-hidden="true" />
+              <Search className="h-6 w-6" aria-hidden="true" />
             </button>
           </form>
 
@@ -85,7 +101,7 @@ export function SiteHeader() {
               onClick={() => setSearchOpen((open) => !open)}
               aria-label={t('search')}
             >
-              <Search className="h-5 w-5" aria-hidden="true" />
+              <Search className="h-6 w-6" aria-hidden="true" />
             </button>
 
             <span className="text-primary-green-strong hidden min-h-11 items-center gap-2 px-2 text-center text-xs font-medium lg:flex">
@@ -98,7 +114,7 @@ export function SiteHeader() {
               className="relative flex h-11 w-11 items-center justify-center rounded-md"
               aria-label={t('cart')}
             >
-              <ShoppingCart className="h-5 w-5" aria-hidden="true" />
+              <ShoppingCart className="h-6 w-6" aria-hidden="true" />
               {cartItemCount > 0 && (
                 <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-secondary-gold px-1 text-[11px] font-bold text-white leading-none" aria-live="polite">
                   {cartItemCount > 99 ? '99+' : cartItemCount}
@@ -108,14 +124,60 @@ export function SiteHeader() {
 
             <LocaleSwitcher />
 
-            <Link
-              href="/login"
-              className="flex min-h-11 items-center gap-2 rounded-md px-2 text-xs"
-              aria-label={t('account')}
-            >
-              <User className="h-5 w-5" aria-hidden="true" />
-              <span className="hidden lg:inline">{t('account')}</span>
-            </Link>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setUserMenuOpen((open) => !open)}
+                className="hover:text-primary-green-strong flex min-h-11 items-center gap-1.5 rounded-md px-2 text-xs font-semibold"
+                aria-label="User menu"
+                aria-expanded={userMenuOpen}
+              >
+                <User className="h-6 w-6" aria-hidden="true" />
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              </button>
+              {userMenuOpen && (
+                <>
+                  <div className="fixed inset-0 z-40" onClick={() => setUserMenuOpen(false)} />
+                  <div className="bg-surface border-border absolute right-0 mt-2 w-56 origin-top-right rounded-md border shadow-lg ring-1 ring-black/5 focus:outline-none z-50 py-1 animate-in fade-in slide-in-from-top-2 duration-150">
+                    {isAuthenticated && user ? (
+                      <>
+                        <div className="px-4 py-2 border-b border-border">
+                          <p className="text-foreground text-sm font-semibold truncate">{user.fullName}</p>
+                          <p className="text-subdued-text text-xs truncate">{user.email}</p>
+                        </div>
+                        <Link
+                          href="/profile"
+                          onClick={() => setUserMenuOpen(false)}
+                          className="hover:bg-muted text-foreground block px-4 py-2 text-sm transition-colors"
+                        >
+                          {t('profile')}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setUserMenuOpen(false)
+                            handleLogout()
+                          }}
+                          className="hover:bg-muted text-destructive-strong w-full text-left block px-4 py-2 text-sm transition-colors border-t border-border"
+                        >
+                          {t('logout')}
+                        </button>
+                      </>
+                    ) : (
+                      <div className="p-3">
+                        <Link
+                          href="/login"
+                          onClick={() => setUserMenuOpen(false)}
+                          className="bg-primary-green-strong text-on-color hover:bg-primary-green-active block w-full rounded-md py-2 text-center text-sm font-semibold transition-colors"
+                        >
+                          {authT('loginButton')}
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
 
@@ -135,7 +197,7 @@ export function SiteHeader() {
               className="bg-primary-green-strong text-on-color flex h-full w-12 items-center justify-center"
               aria-label={t('search')}
             >
-              <Search className="h-5 w-5" aria-hidden="true" />
+              <Search className="h-6 w-6" aria-hidden="true" />
             </button>
           </form>
         )}

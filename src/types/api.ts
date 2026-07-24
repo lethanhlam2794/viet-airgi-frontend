@@ -3,6 +3,7 @@ export interface ApiError {
   message: string
   code?: string
   code_message?: string
+  errors?: Record<string, string[]>
 }
 
 export interface ApiResponse<T> {

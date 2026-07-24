@@ -9,6 +9,7 @@ describe('makeStore', () => {
     expect(state).toHaveProperty('cart')
     expect(state).toHaveProperty('filter')
     expect(state).toHaveProperty('ui')
+    expect(state).toHaveProperty('auth')
     expect(state).toHaveProperty('api')
   })
 
@@ -32,5 +33,6 @@ describe('makeStore', () => {
     expect(typeof state.cart.isOpen).toBe('boolean')
     expect(typeof state.ui.mobileMenuOpen).toBe('boolean')
     expect(typeof state.ui.searchOpen).toBe('boolean')
+    expect(typeof state.auth.status).toBe('string')
   })
 })

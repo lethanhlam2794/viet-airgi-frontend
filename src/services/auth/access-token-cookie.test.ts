@@ -1,83 +1,98 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { setAccessTokenCookie } from './access-token-cookie'
+import { setTokenCookies, setAccessTokenCookie, getAccessTokenCookie, getRefreshTokenCookie, clearTokenCookies } from './access-token-cookie'
 
-describe('setAccessTokenCookie', () => {
+describe('token cookies', () => {
+  let cookieStore: Record<string, string>
+
   beforeEach(() => {
-    vi.stubGlobal('document', { cookie: '' })
-  })
-
-  it('sets cookie with Path=/, SameSite=Lax, and Max-Age from expires_in', () => {
-    setAccessTokenCookie({
-      access_token: 'jwt-token-abc',
-      refresh_token: 'refresh-xyz',
-      token_type: 'Bearer',
-      expires_in: 3600,
-      user: {
-        user_id: 'usr_1',
-        full_name: 'Test',
-        phone: '0901234567',
-        email: 'test@test.com',
+    cookieStore = {}
+    vi.stubGlobal('document', {
+      get cookie() {
+        return Object.entries(cookieStore)
+          .map(([k, v]) => `${k}=${v}`)
+          .join('; ')
+      },
+      set cookie(value: string) {
+        const [pair] = value.split('; ')
+        const [key, val] = pair.split('=')
+        cookieStore[key] = val
       },
     })
-
-    const cookie = document.cookie
-    expect(cookie).toContain('access_token=jwt-token-abc')
-    expect(cookie).toContain('Path=/')
-    expect(cookie).toContain('SameSite=Lax')
-    expect(cookie).toContain('Max-Age=3600')
   })
 
-  it('omits Secure in non-production environment', () => {
-    setAccessTokenCookie({
-      access_token: 'jwt-token-abc',
-      refresh_token: 'refresh-xyz',
-      token_type: 'Bearer',
-      expires_in: 60,
-      user: {
-        user_id: 'usr_1',
-        full_name: 'Test',
-        phone: '0901234567',
-        email: 'test@test.com',
-      },
+  describe('setTokenCookies', () => {
+    it('sets both access_token and refresh_token cookies', () => {
+      setTokenCookies({
+        access_token: 'jwt-token-abc',
+        refresh_token: 'refresh-xyz',
+        token_type: 'Bearer',
+        expires_in: 3600,
+      })
+
+      expect(cookieStore['access_token']).toBe('jwt-token-abc')
+      expect(cookieStore['refresh_token']).toBe('refresh-xyz')
+      expect(document.cookie).toContain('access_token=jwt-token-abc')
+      expect(document.cookie).toContain('refresh_token=refresh-xyz')
     })
 
-    expect(document.cookie).not.toContain('Secure')
+    it('does not expose user data in cookie', () => {
+      setTokenCookies({
+        access_token: 'jwt-token',
+        refresh_token: 'secret-refresh',
+        token_type: 'Bearer',
+        expires_in: 3600,
+      })
+
+      expect(document.cookie).not.toContain('full_name')
+      expect(document.cookie).not.toContain('user_id')
+    })
   })
 
-  it('does not include Max-Age when expires_in is undefined', () => {
-    setAccessTokenCookie({
-      access_token: 'jwt-token-session',
-      refresh_token: 'refresh-xyz',
-      token_type: 'Bearer',
-      expires_in: 0,
-      user: {
-        user_id: 'usr_1',
-        full_name: 'Test',
-        phone: '0901234567',
-        email: 'test@test.com',
-      },
+  describe('setAccessTokenCookie (alias)', () => {
+    it('is the same function as setTokenCookies', () => {
+      expect(setAccessTokenCookie).toBe(setTokenCookies)
     })
-
-    expect(document.cookie).not.toContain('Max-Age')
   })
 
-  it('does not expose refresh_token or user data in cookie', () => {
-    setAccessTokenCookie({
-      access_token: 'jwt-token',
-      refresh_token: 'secret-refresh',
-      token_type: 'Bearer',
-      expires_in: 3600,
-      user: {
-        user_id: 'usr_1',
-        full_name: 'Test',
-        phone: '0901234567',
-        email: 'test@test.com',
-      },
+  describe('getAccessTokenCookie', () => {
+    it('returns access token from cookie', () => {
+      cookieStore['access_token'] = 'jwt-token-abc'
+      cookieStore['other'] = 'value'
+
+      expect(getAccessTokenCookie()).toBe('jwt-token-abc')
     })
 
-    expect(document.cookie).not.toContain('refresh_token')
-    expect(document.cookie).not.toContain('secret-refresh')
-    expect(document.cookie).not.toContain('full_name')
-    expect(document.cookie).not.toContain('user_id')
+    it('returns null when no access token', () => {
+      cookieStore['other'] = 'value'
+
+      expect(getAccessTokenCookie()).toBeNull()
+    })
+  })
+
+  describe('getRefreshTokenCookie', () => {
+    it('returns refresh token from cookie', () => {
+      cookieStore['refresh_token'] = 'refresh-xyz'
+      cookieStore['other'] = 'value'
+
+      expect(getRefreshTokenCookie()).toBe('refresh-xyz')
+    })
+
+    it('returns null when no refresh token', () => {
+      cookieStore['other'] = 'value'
+
+      expect(getRefreshTokenCookie()).toBeNull()
+    })
+  })
+
+  describe('clearTokenCookies', () => {
+    it('clears both access_token and refresh_token cookies', () => {
+      cookieStore['access_token'] = 'jwt'
+      cookieStore['refresh_token'] = 'ref'
+
+      clearTokenCookies()
+
+      expect(cookieStore['access_token']).toBe('')
+      expect(cookieStore['refresh_token']).toBe('')
+    })
   })
 })

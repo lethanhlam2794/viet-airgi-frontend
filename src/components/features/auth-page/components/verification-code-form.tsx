@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { authService } from '@/services/auth/auth-service'
+import { OTP_PURPOSE } from '@/services/auth/auth-types'
 import { verifyOtpSchema, type VerifyOtpFormValues } from '@/validationSchema/auth-schema'
 import { AuthStatus } from './auth-status'
 
@@ -17,8 +18,7 @@ export function VerificationCodeForm() {
   const searchParams = useSearchParams()
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
 
-  const user_id = searchParams.get('user_id') ?? ''
-  const phone = searchParams.get('phone') ?? ''
+  const email = searchParams.get('email') ?? ''
 
   const {
     register,
@@ -30,18 +30,21 @@ export function VerificationCodeForm() {
   })
 
   const onSubmit = async (values: VerifyOtpFormValues) => {
-    if (!user_id || !phone) {
+    if (!email) {
       setStatus({ kind: 'error', message: t('networkError') })
       return
     }
 
     setStatus({ kind: 'loading' })
 
+    if (process.env.NODE_ENV === 'development') {
+      console.log('[DEV] OTP verify payload:', { email, otp: values.otp, purpose: OTP_PURPOSE.ACCOUNT_ACTIVATION })
+    }
+
     const result = await authService.verifyOtp({
-      user_id,
-      phone,
+      email,
       otp: values.otp,
-      purpose: 'register',
+      purpose: OTP_PURPOSE.ACCOUNT_ACTIVATION,
     })
 
     if (result.kind === 'success') {

@@ -12,17 +12,7 @@ export function AuthStatus({ kind, message }: AuthStatusProps) {
 
   if (kind === 'idle') return null
 
-  if (kind === 'loading') {
-    return (
-      <div
-        className="bg-muted text-subdued-text rounded-md px-4 py-3 text-center text-sm"
-        role="status"
-        aria-live="polite"
-      >
-        {t('processing')}
-      </div>
-    )
-  }
+  if (kind === 'loading') return null
 
   if (kind === 'success' && message) {
     return (

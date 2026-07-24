@@ -2,9 +2,13 @@ import { describe, it, expect, vi } from 'vitest'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { SiteHeader } from '@/components/layout/site-header'
-import { renderWithProviders } from '@/test/render-with-providers'
+import { renderWithProviders, makeStore } from '@/test/render-with-providers'
+import { setUser } from '@/store/auth/auth-slice'
 
 vi.mock('@/i18n/navigation', () => ({
+  useRouter: () => ({
+    push: vi.fn(),
+  }),
   Link: ({
     href,
     children,
@@ -14,6 +18,7 @@ vi.mock('@/i18n/navigation', () => ({
     children: React.ReactNode
     className?: string
     'aria-label'?: string
+    onClick?: () => void
   }) => (
     <a href={href} {...props}>
       {children}
@@ -32,17 +37,56 @@ describe('SiteHeader', () => {
     expect(screen.getByRole('banner')).toBeInTheDocument()
   })
 
-  it('has accessible cart and account links', () => {
+  it('has accessible cart and user menu dropdown when unauthenticated', () => {
     renderWithProviders(<SiteHeader />)
     expect(screen.getByLabelText('Giỏ hàng')).toBeInTheDocument()
-    expect(screen.getByLabelText('Tài khoản')).toBeInTheDocument()
+    expect(screen.getByLabelText('User menu')).toBeInTheDocument()
   })
 
-  it('account link navigates to login page', () => {
+  it('opens login dropdown and contains a link to login page when unauthenticated', async () => {
+    const user = userEvent.setup()
     renderWithProviders(<SiteHeader />)
-    const accountLink = screen.getByLabelText('Tài khoản')
-    expect(accountLink.tagName).toBe('A')
-    expect(accountLink).toHaveAttribute('href', '/login')
+    
+    // Toggle dropdown
+    const userMenuButton = screen.getByLabelText('User menu')
+    await user.click(userMenuButton)
+
+    const loginLink = screen.getByRole('link', { name: 'Đăng nhập' })
+    expect(loginLink).toBeInTheDocument()
+    expect(loginLink).toHaveAttribute('href', '/login')
+  })
+
+  it('renders user menu when authenticated', async () => {
+    const userEventInstance = userEvent.setup()
+    const store = makeStore()
+    
+    // Authenticate store
+    store.dispatch(
+      setUser({
+        id: 'usr_123',
+        email: 'test@example.com',
+        fullName: 'Nguyen Van A',
+        phone: '0901234567',
+        role: 'buyer',
+        status: 'active',
+        countryCode: 'VN',
+      })
+    )
+
+    renderWithProviders(<SiteHeader />, { store })
+
+    // Button should be visible but user name shouldn't be directly on the header
+    expect(screen.getByLabelText('User menu')).toBeInTheDocument()
+    expect(screen.queryByText('Nguyen Van A')).not.toBeInTheDocument()
+
+    // Click to open dropdown
+    await userEventInstance.click(screen.getByLabelText('User menu'))
+
+    // Verify dropdown items
+    expect(screen.getByText('Nguyen Van A')).toBeInTheDocument()
+    expect(screen.getByText('test@example.com')).toBeInTheDocument()
+    expect(screen.getByText('Thông tin cá nhân')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Đăng xuất' })).toBeInTheDocument()
   })
 
   it('renders the desktop request action', () => {
